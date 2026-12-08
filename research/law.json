@@ -1,6 +1,9 @@
 {
   "domain": "law",
   "title": "Law",
+  "tab": "Law",
+  "order": 3,
+  "updated": "2026-12",
   "summary": "Legal work is mostly reading, comparing and drafting text, so AI is now built into the tools lawyers use for research, contract review, due diligence and first drafts, and Claude sits underneath several of the big legal platforms. The tension is that law runs on accuracy and confidentiality: a fluent but invented citation, or client information typed into the wrong tool, can mean sanctions, lost privilege or a regulator referral, and the lawyer, not the software, carries the responsibility.",
   "claude_uses": [
     {

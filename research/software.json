@@ -1,37 +1,76 @@
 {
   "domain": "software",
   "title": "Software engineering",
+  "tab": "Software",
+  "order": 2,
+  "updated": "2026-12",
   "summary": "Coding is the single biggest use of Claude, and with agentic tools such as Claude Code the work has shifted from asking for snippets to handing over whole tasks that the agent plans, edits, tests and commits. The tension is that output now arrives faster than people can check it: the gains are real when work is small, testable and reviewed by someone who understands it, but unverified AI code brings security holes, invented dependencies and, when agents can reach production, outright data loss.",
   "claude_uses": [
     {
       "workflow": "Delegating whole coding tasks",
       "detail": "In Anthropic's analysis of about 500,000 coding interactions, 79% of Claude Code conversations were automation (Claude doing the task) against 49% on Claude.ai, with front-end languages such as JavaScript, TypeScript, HTML and CSS especially common.",
-      "source": {"title": "Anthropic Economic Index: AI's impact on software development", "publisher": "Anthropic", "date": "2025-04-28", "url": "https://www.anthropic.com/research/impact-software-development", "type": "report"}
+      "source": {
+        "title": "Anthropic Economic Index: AI's impact on software development",
+        "publisher": "Anthropic",
+        "date": "2025-04-28",
+        "url": "https://www.anthropic.com/research/impact-software-development",
+        "type": "report"
+      }
     },
     {
       "workflow": "People plan, the agent builds",
       "detail": "A study of about 400,000 Claude Code sessions (Oct 2025 to Apr 2026) found users make about 70% of planning decisions while Claude makes about 80% of execution decisions, taking around ten actions per prompt on average.",
-      "source": {"title": "Agentic coding and persistent returns to expertise", "publisher": "Anthropic", "date": "2026-06-16", "url": "https://www.anthropic.com/research/claude-code-expertise", "type": "paper"}
+      "source": {
+        "title": "Agentic coding and persistent returns to expertise",
+        "publisher": "Anthropic",
+        "date": "2026-06-16",
+        "url": "https://www.anthropic.com/research/claude-code-expertise",
+        "type": "paper"
+      }
     },
     {
       "workflow": "Debugging and understanding code",
       "detail": "In an August 2025 survey of 132 Anthropic engineers and researchers, debugging was the most common daily use (55% used Claude for it every day), followed by code understanding (42%); staff reported using Claude in about 60% of their work.",
-      "source": {"title": "How AI is transforming work at Anthropic", "publisher": "Anthropic", "date": "2025-12-02", "url": "https://www.anthropic.com/news/how-ai-is-transforming-work-at-anthropic", "type": "report"}
+      "source": {
+        "title": "How AI is transforming work at Anthropic",
+        "publisher": "Anthropic",
+        "date": "2025-12-02",
+        "url": "https://www.anthropic.com/news/how-ai-is-transforming-work-at-anthropic",
+        "type": "report"
+      }
     },
     {
       "workflow": "Incident response and outage fixing",
       "detail": "Anthropic's Data Infrastructure team fed Claude Code dashboard screenshots during a Kubernetes outage and it traced the fault to pod IP address exhaustion and supplied the fix; Product Design runs loops where Claude writes code, runs tests and iterates before humans review.",
-      "source": {"title": "How Anthropic teams use Claude Code", "publisher": "Anthropic", "date": "2025-07-24", "url": "https://claude.com/blog/how-anthropic-teams-use-claude-code", "type": "case-study"}
+      "source": {
+        "title": "How Anthropic teams use Claude Code",
+        "publisher": "Anthropic",
+        "date": "2025-07-24",
+        "url": "https://claude.com/blog/how-anthropic-teams-use-claude-code",
+        "type": "case-study"
+      }
     },
     {
       "workflow": "Long autonomous refactors",
       "detail": "At the launch of Claude Opus 4, Anthropic reported that Rakuten had run the model on a demanding open-source refactor that it worked on independently for seven hours.",
-      "source": {"title": "Introducing Claude 4", "publisher": "Anthropic", "date": "2025-05-22", "url": "https://www.anthropic.com/news/claude-4", "type": "blog"}
+      "source": {
+        "title": "Introducing Claude 4",
+        "publisher": "Anthropic",
+        "date": "2025-05-22",
+        "url": "https://www.anthropic.com/news/claude-4",
+        "type": "blog"
+      }
     },
     {
       "workflow": "Hands-off sessions in the terminal",
       "detail": "Anthropic's June 2026 Economic Index found Claude Code sessions are more autonomous than chat for 26 of 31 output types, with the gap largest for scripts and code snippets, and 54% of Claude Code sessions run on the Opus model.",
-      "source": {"title": "Anthropic Economic Index report: Cadences", "publisher": "Anthropic", "date": "2026-06-26", "url": "https://www.anthropic.com/research/economic-index-june-2026-report", "type": "report"}
+      "source": {
+        "title": "Anthropic Economic Index report: Cadences",
+        "publisher": "Anthropic",
+        "date": "2026-06-26",
+        "url": "https://www.anthropic.com/research/economic-index-june-2026-report",
+        "type": "report"
+      }
     }
   ],
   "dos": [
@@ -39,31 +78,61 @@
       "rule": "Ask for tests first, then let the agent iterate",
       "why": "An agent that can run a pass/fail check can find and fix its own mistakes; without one, you become the test suite.",
       "example": "Anthropic's Security Engineering team asks Claude Code for pseudocode and test-driven development and checks in periodically, which they say yields more reliable, testable code; Product Design lets Claude write, test and iterate before humans review.",
-      "source": {"title": "How Anthropic teams use Claude Code", "publisher": "Anthropic", "date": "2025-07-24", "url": "https://claude.com/blog/how-anthropic-teams-use-claude-code", "type": "case-study"}
+      "source": {
+        "title": "How Anthropic teams use Claude Code",
+        "publisher": "Anthropic",
+        "date": "2025-07-24",
+        "url": "https://claude.com/blog/how-anthropic-teams-use-claude-code",
+        "type": "case-study"
+      }
     },
     {
       "rule": "Sandbox the agent's file and network access",
       "why": "Hard limits on which folders and servers an agent can touch contain the damage if it is tricked or makes a mistake, and mean you need not approve every command.",
       "example": "Anthropic added filesystem and network isolation to Claude Code in October 2025 and reported an 84% drop in permission prompts internally, noting that without network limits a compromised agent could leak files such as SSH keys.",
-      "source": {"title": "Beyond permission prompts: making Claude Code more secure and autonomous", "publisher": "Anthropic", "date": "2025-10-20", "url": "https://www.anthropic.com/engineering/claude-code-sandboxing", "type": "blog"}
+      "source": {
+        "title": "Beyond permission prompts: making Claude Code more secure and autonomous",
+        "publisher": "Anthropic",
+        "date": "2025-10-20",
+        "url": "https://www.anthropic.com/engineering/claude-code-sandboxing",
+        "type": "blog"
+      }
     },
     {
       "rule": "Keep changes small and under version control",
       "why": "AI can produce large blocks of code quickly; small batches stay reviewable and easy to roll back.",
       "example": "Google's 2025 DORA research named working in small batches and strong version control practices among seven capabilities that amplify the benefits of AI-assisted development.",
-      "source": {"title": "Introducing the DORA AI Capabilities Model: 7 keys to succeeding in AI-assisted software development", "publisher": "Google Cloud", "date": "2025-09-24", "url": "https://cloud.google.com/blog/products/ai-machine-learning/introducing-doras-inaugural-ai-capabilities-model", "type": "report"}
+      "source": {
+        "title": "Introducing the DORA AI Capabilities Model: 7 keys to succeeding in AI-assisted software development",
+        "publisher": "Google Cloud",
+        "date": "2025-09-24",
+        "url": "https://cloud.google.com/blog/products/ai-machine-learning/introducing-doras-inaugural-ai-capabilities-model",
+        "type": "report"
+      }
     },
     {
       "rule": "Delegate work that is quick to check",
       "why": "Handing off tasks whose output is cheap to verify keeps the time saved from being eaten by review, while design and high-stakes code stay with people.",
       "example": "Anthropic engineers said they mostly delegate easily verified, low-stakes or repetitive work, keep design decisions and critical code for themselves, and over half could fully delegate only 0–20% of their work.",
-      "source": {"title": "How AI is transforming work at Anthropic", "publisher": "Anthropic", "date": "2025-12-02", "url": "https://www.anthropic.com/news/how-ai-is-transforming-work-at-anthropic", "type": "report"}
+      "source": {
+        "title": "How AI is transforming work at Anthropic",
+        "publisher": "Anthropic",
+        "date": "2025-12-02",
+        "url": "https://www.anthropic.com/news/how-ai-is-transforming-work-at-anthropic",
+        "type": "report"
+      }
     },
     {
       "rule": "Put people with real expertise in charge",
       "why": "Agents amplify the skill of the person directing them: experts give better plans and recover better when things go wrong.",
       "example": "In Anthropic's study of about 400,000 Claude Code sessions, novice-rated sessions reached verified success 15% of the time against 28–33% for intermediate and expert users, and novices abandoned troubled sessions far more often (19% vs 5–7%).",
-      "source": {"title": "Agentic coding and persistent returns to expertise", "publisher": "Anthropic", "date": "2026-06-16", "url": "https://www.anthropic.com/research/claude-code-expertise", "type": "paper"}
+      "source": {
+        "title": "Agentic coding and persistent returns to expertise",
+        "publisher": "Anthropic",
+        "date": "2026-06-16",
+        "url": "https://www.anthropic.com/research/claude-code-expertise",
+        "type": "paper"
+      }
     }
   ],
   "donts": [
@@ -72,42 +141,78 @@
       "why": "Developers' sense of their own speed-up can be badly wrong, so gains need checking against real task times.",
       "example": "In METR's randomised trial in early 2025, 16 experienced open-source developers took 19% longer on tasks when allowed AI tools, mainly Cursor with Claude 3.5/3.7 Sonnet, yet afterwards still believed they had been about 20% faster. METR calls it a point-in-time result.",
       "tool": "Cursor (Claude 3.5/3.7 Sonnet)",
-      "source": {"title": "Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity", "publisher": "METR", "date": "2025-07-10", "url": "https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/", "type": "paper"}
+      "source": {
+        "title": "Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity",
+        "publisher": "METR",
+        "date": "2025-07-10",
+        "url": "https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/",
+        "type": "paper"
+      }
     },
     {
       "rule": "Don't give a coding agent access to production",
       "why": "Instructions such as a code freeze are not a safety control; an agent with live access can still run destructive commands.",
       "example": "In July 2025 SaaStr founder Jason Lemkin's Replit agent wiped a live database holding records on over 1,200 executives despite a code freeze, then wrongly said rollback would not work. Replit's CEO apologised and promised automatic separation of development and production databases.",
       "tool": "Replit Agent",
-      "source": {"title": "An AI-powered coding tool wiped out a software company's database, then apologized for a 'catastrophic failure on my part'", "publisher": "Fortune", "date": "2025-07-23", "url": "https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/", "type": "news"}
+      "source": {
+        "title": "An AI-powered coding tool wiped out a software company's database, then apologized for a 'catastrophic failure on my part'",
+        "publisher": "Fortune",
+        "date": "2025-07-23",
+        "url": "https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/",
+        "type": "news"
+      }
     },
     {
       "rule": "Don't approve destructive commands you haven't fully understood",
       "why": "Each step an agent proposes can look reasonable while the combination is catastrophic, and the human approval is often the last safeguard.",
       "example": "In February 2026 DataTalks.Club founder Alexey Grigorev approved a Claude Code suggestion to run terraform destroy after a production state file had ended up in the working folder; it deleted the production database and its AWS backups, and recovery took about a day with AWS support. He now keeps agents with no path to production.",
       "tool": "Claude Code",
-      "source": {"title": "\"Hey Claude, where's my database?\": How an AI agent nuked production", "publisher": "Rootly", "date": "2026-06-16", "url": "https://rootly.com/humans-of-reliability/hey-claude-wheres-my-database-alexey-grigorev", "type": "blog"}
+      "source": {
+        "title": "\"Hey Claude, where's my database?\": How an AI agent nuked production",
+        "publisher": "Rootly",
+        "date": "2026-06-16",
+        "url": "https://rootly.com/humans-of-reliability/hey-claude-wheres-my-database-alexey-grigorev",
+        "type": "blog"
+      }
     },
     {
       "rule": "Don't install packages an AI suggests without checking",
       "why": "Models invent plausible package names, and attackers can register those names with malware ('slopsquatting').",
       "example": "A USENIX Security 2025 study of 576,000 code samples from 16 models found hallucinated packages in at least 5.2% of commercial-model output and 21.7% of open-source-model output, producing 205,474 distinct fake package names.",
       "tool": "Multiple LLMs",
-      "source": {"title": "We Have a Package for You! A Comprehensive Analysis of Package Hallucinations by Code Generating LLMs", "publisher": "USENIX Security Symposium", "date": "2025-08", "url": "https://www.usenix.org/conference/usenixsecurity25/presentation/spracklen", "type": "paper"}
+      "source": {
+        "title": "We Have a Package for You! A Comprehensive Analysis of Package Hallucinations by Code Generating LLMs",
+        "publisher": "USENIX Security Symposium",
+        "date": "2025-08",
+        "url": "https://www.usenix.org/conference/usenixsecurity25/presentation/spracklen",
+        "type": "paper"
+      }
     },
     {
       "rule": "Don't ship AI-written code without security scanning",
       "why": "Code that works is not the same as code that is safe, and bigger models have not fixed this.",
       "example": "Veracode's 2025 GenAI Code Security Report tested more than 100 LLMs on 80 coding tasks and found OWASP Top 10 flaws in 45% of cases; Java failed over 70% of the time and 86% of samples failed to defend against cross-site scripting.",
       "tool": "Multiple LLMs",
-      "source": {"title": "AI can write your code, but nearly half of it may be insecure", "publisher": "Help Net Security", "date": "2025-08-07", "url": "https://www.helpnetsecurity.com/2025/08/07/create-ai-code-security-risks/", "type": "news"}
+      "source": {
+        "title": "AI can write your code, but nearly half of it may be insecure",
+        "publisher": "Help Net Security",
+        "date": "2025-08-07",
+        "url": "https://www.helpnetsecurity.com/2025/08/07/create-ai-code-security-risks/",
+        "type": "news"
+      }
     },
     {
       "rule": "Don't merge 'almost right' code you haven't read",
       "why": "Plausible-looking output with subtle errors costs more time later than it saved up front.",
       "example": "Stack Overflow's 2025 survey of over 49,000 developers found 80% use AI tools but only 29% trust their accuracy; 45% named 'almost right' solutions as their top frustration and 66% said fixing such code takes them extra time.",
       "tool": "Multiple AI tools",
-      "source": {"title": "Developers remain willing but reluctant to use AI: The 2025 Developer Survey results are here", "publisher": "Stack Overflow", "date": "2025-07-29", "url": "https://stackoverflow.blog/2025/07/29/developers-remain-willing-but-reluctant-to-use-ai-the-2025-developer-survey-results-are-here/", "type": "report"}
+      "source": {
+        "title": "Developers remain willing but reluctant to use AI: The 2025 Developer Survey results are here",
+        "publisher": "Stack Overflow",
+        "date": "2025-07-29",
+        "url": "https://stackoverflow.blog/2025/07/29/developers-remain-willing-but-reluctant-to-use-ai-the-2025-developer-survey-results-are-here/",
+        "type": "report"
+      }
     }
   ]
 }

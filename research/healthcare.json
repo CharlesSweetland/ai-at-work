@@ -1,6 +1,9 @@
 {
   "domain": "healthcare",
   "title": "Healthcare",
+  "tab": "Healthcare",
+  "order": 4,
+  "updated": "2026-12",
   "summary": "In healthcare AI is doing most good in the paperwork around care: summarising charts, drafting notes and clinical documents, handling prior authorisations, and pointing clinicians to evidence, and health systems and drug companies now run Claude for exactly these jobs. The tension is that errors here can harm patients: notes can contain invented or missing details, people trust confident answers too readily, and patient data pasted into the wrong tool is a breach, so the gains depend on approved tools, informed patients and a clinician who checks and signs off.",
   "claude_uses": [
     {

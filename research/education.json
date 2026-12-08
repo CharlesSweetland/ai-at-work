@@ -1,6 +1,9 @@
 {
   "domain": "education",
   "title": "Teaching & learning",
+  "tab": "Education",
+  "order": 5,
+  "updated": "2026-12",
   "summary": "Students use Claude mainly to explain concepts and draft or polish coursework, while teachers use it most to build curricula, lesson plans and interactive materials. The key tension is that the same tool that can tutor brilliantly can also do the thinking for the learner: well-designed AI tutors have doubled learning gains in trials, but unguarded chatbots and full delegation leave students worse off when the AI is taken away, and attempts to police it with AI detectors have wrongly accused students.",
   "claude_uses": [
     {

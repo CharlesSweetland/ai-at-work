@@ -1,6 +1,9 @@
 {
   "domain": "consulting",
   "title": "Finance, consulting & professional services",
+  "tab": "Finance & consulting",
+  "order": 7,
+  "updated": "2026-12",
   "summary": "Banks, insurers, investment funds and the big professional services firms are among the heaviest institutional adopters of Claude, using it for research, financial modelling in Excel, underwriting review, and back-office work such as trade accounting and client onboarding. The evidence shows big gains on tasks that suit the tools and real harm when people trust output on tasks that don't, as the Deloitte reports with invented references made plain. Regulators and professional bodies are clear that existing duties of care, confidentiality and accountability apply in full: the professional, not the tool, signs the work.",
   "claude_uses": [
     {

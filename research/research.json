@@ -1,37 +1,76 @@
 {
   "domain": "research",
   "title": "Academic & scientific research",
+  "tab": "Research",
+  "order": 1,
+  "updated": "2026-12",
   "summary": "Scientists mostly use Claude to analyse data and draft manuscripts, and increasingly run agents that pull from lab systems, literature databases and analysis pipelines to take on whole stretches of a project. The tension is accountability: AI can cut weeks of work to hours, but invented references, chatbot-written peer reviews and unchecked figures are already slipping into the record, and journals and funders hold the human researcher responsible for every word, number and citation.",
   "claude_uses": [
     {
       "workflow": "Data analysis and manuscript drafting",
       "detail": "In 207,049 scientific sessions (Aug to Sep 2026), drafting manuscripts was the most common single task on Claude (18.6% of sessions), while data analysis made up about a third of Claude sessions and nearly half of Claude Code sessions. Ideation and hypothesis generation were rare, even though surveyed scientists rated them the most important part of their work.",
-      "source": {"title": "How researchers use Claude", "publisher": "Anthropic", "date": "2026-11-05", "url": "https://anthropic.com/research/how-researchers-use-claude", "type": "report"}
+      "source": {
+        "title": "How researchers use Claude",
+        "publisher": "Anthropic",
+        "date": "2026-11-05",
+        "url": "https://anthropic.com/research/how-researchers-use-claude",
+        "type": "report"
+      }
     },
     {
       "workflow": "Systematic review data extraction",
       "detail": "Across six live systematic reviews, Claude (versions 2.1, 3 Opus and 3.5 Sonnet) produced first-pass data extractions that a human then checked. This AI-assisted method was slightly more accurate than human-only extraction (91.0% vs 89.0%) and saved a median of 41 minutes per study.",
-      "source": {"title": "Artificial intelligence-assisted data extraction with a large language model: a study within reviews (Annals of Internal Medicine 178(12):1763-1771)", "publisher": "RTI International (publication record)", "date": "2025", "url": "https://www.rti.org/publication/artificial-intelligence-assisted-data-extraction-with-a-large-lan", "type": "paper"}
+      "source": {
+        "title": "Artificial intelligence-assisted data extraction with a large language model: a study within reviews (Annals of Internal Medicine 178(12):1763-1771)",
+        "publisher": "RTI International (publication record)",
+        "date": "2025",
+        "url": "https://www.rti.org/publication/artificial-intelligence-assisted-data-extraction-with-a-large-lan",
+        "type": "paper"
+      }
     },
     {
       "workflow": "Interpreting gene screens",
       "detail": "The Cheeseman lab at the Whitehead Institute built MozzareLLM, a Claude-based system that reads clusters of genes from CRISPR knockout experiments, names the shared biological process, flags poorly studied genes and gives a confidence level. The lab says it replaces hundreds of hours of interpretation and caught findings its lead scientist had missed.",
-      "source": {"title": "How scientists are using Claude to accelerate research and discovery", "publisher": "Anthropic", "date": "2026-01-15", "url": "https://anthropic.com/news/accelerating-scientific-research", "type": "case-study"}
+      "source": {
+        "title": "How scientists are using Claude to accelerate research and discovery",
+        "publisher": "Anthropic",
+        "date": "2026-01-15",
+        "url": "https://anthropic.com/news/accelerating-scientific-research",
+        "type": "case-study"
+      }
     },
     {
       "workflow": "Agentic biomedical analysis",
       "detail": "Stanford's Biomni agent, powered by Claude, picks from hundreds of biology tools and datasets based on plain-English requests. In early trials it ran a genome-wide association study in about 20 minutes and analysed 450+ wearable-data files in 35 minutes, work estimated to take an expert three weeks.",
-      "source": {"title": "How scientists are using Claude to accelerate research and discovery", "publisher": "Anthropic", "date": "2026-01-15", "url": "https://anthropic.com/news/accelerating-scientific-research", "type": "case-study"}
+      "source": {
+        "title": "How scientists are using Claude to accelerate research and discovery",
+        "publisher": "Anthropic",
+        "date": "2026-01-15",
+        "url": "https://anthropic.com/news/accelerating-scientific-research",
+        "type": "case-study"
+      }
     },
     {
       "workflow": "Long-form literature reviews",
       "detail": "Using Anthropic's Claude Science workbench, the Allen Institute's Jérôme Lecoq built a set of about 20 skills that write long reviews; he reports about ten reviews of over 100 pages each, a job that previously could take up to two years apiece. The workbench keeps the code behind each figure and runs a reviewer agent that checks citations and calculations.",
-      "source": {"title": "Claude Science, an AI workbench for scientists, is now available", "publisher": "Anthropic", "date": "2026-06-30", "url": "https://anthropic.com/news/claude-science-ai-workbench", "type": "blog"}
+      "source": {
+        "title": "Claude Science, an AI workbench for scientists, is now available",
+        "publisher": "Anthropic",
+        "date": "2026-06-30",
+        "url": "https://anthropic.com/news/claude-science-ai-workbench",
+        "type": "blog"
+      }
     },
     {
       "workflow": "Working inside lab systems",
       "detail": "Claude for Life Sciences added connectors to Benchling (lab notebooks and experiment records), PubMed, Wiley's Scholar Gateway, BioRender and 10x Genomics, so researchers can query their own experiments and the literature in one place. Named users include Sanofi, Novo Nordisk, the Broad Institute and Stanford.",
-      "source": {"title": "Claude for Life Sciences", "publisher": "Anthropic", "date": "2025-10-20", "url": "https://www.anthropic.com/news/claude-for-life-sciences", "type": "blog"}
+      "source": {
+        "title": "Claude for Life Sciences",
+        "publisher": "Anthropic",
+        "date": "2025-10-20",
+        "url": "https://www.anthropic.com/news/claude-for-life-sciences",
+        "type": "blog"
+      }
     }
   ],
   "dos": [
@@ -39,37 +78,73 @@
       "rule": "Disclose which AI tool you used, and why",
       "why": "Medical journal editors treat AI use as something readers and reviewers are entitled to know about, and AI tools cannot be listed as authors because they cannot take responsibility for the work.",
       "example": "The ICMJE recommendations, followed by thousands of journals, ask authors, reviewers and editors to state which tool was used and for what purpose at every stage of publishing.",
-      "source": {"title": "Recommendations, Part V: Use of Artificial Intelligence in Publishing", "publisher": "International Committee of Medical Journal Editors (ICMJE)", "date": "2026", "url": "https://icmje.acponline.org/recommendations/browse/artificial-intelligence/", "type": "policy"}
+      "source": {
+        "title": "Recommendations, Part V: Use of Artificial Intelligence in Publishing",
+        "publisher": "International Committee of Medical Journal Editors (ICMJE)",
+        "date": "2026",
+        "url": "https://icmje.acponline.org/recommendations/browse/artificial-intelligence/",
+        "type": "policy"
+      }
     },
     {
       "rule": "Have a human verify every AI-extracted data point",
       "why": "AI is fast at first-pass extraction but still makes errors; pairing it with a human checker gives speed without losing accuracy.",
       "example": "In a prospective trial across six systematic reviews, Claude extracted data and a reviewer checked it; the combined approach matched or beat humans working alone on accuracy and cut a median of 41 minutes per study.",
-      "source": {"title": "Artificial intelligence-assisted data extraction with a large language model: a study within reviews (Annals of Internal Medicine)", "publisher": "RTI International (publication record)", "date": "2025", "url": "https://www.rti.org/publication/artificial-intelligence-assisted-data-extraction-with-a-large-lan", "type": "paper"}
+      "source": {
+        "title": "Artificial intelligence-assisted data extraction with a large language model: a study within reviews (Annals of Internal Medicine)",
+        "publisher": "RTI International (publication record)",
+        "date": "2025",
+        "url": "https://www.rti.org/publication/artificial-intelligence-assisted-data-extraction-with-a-large-lan",
+        "type": "paper"
+      }
     },
     {
       "rule": "Declare substantive AI use in funding applications",
       "why": "Funders now distinguish light editing from substantive help such as idea generation, data analysis or drafting, and expect the latter to be declared and checked.",
       "example": "UKRI's 2024 policy lets applicants use generative AI but requires them to declare substantive use, check outputs for fabrication or plagiarism, and never generate a whole application or section without human involvement.",
-      "source": {"title": "Use of generative artificial intelligence in application preparation and assessment", "publisher": "UK Research and Innovation (UKRI)", "date": "2024-09-23", "url": "https://www.ukri.org/publications/generative-artificial-intelligence-in-application-and-assessment-policy/use-of-generative-artificial-intelligence-in-application-preparation-and-assessment/", "type": "policy"}
+      "source": {
+        "title": "Use of generative artificial intelligence in application preparation and assessment",
+        "publisher": "UK Research and Innovation (UKRI)",
+        "date": "2024-09-23",
+        "url": "https://www.ukri.org/publications/generative-artificial-intelligence-in-application-and-assessment-policy/use-of-generative-artificial-intelligence-in-application-preparation-and-assessment/",
+        "type": "policy"
+      }
     },
     {
       "rule": "Validate AI analyses independently before you publish",
       "why": "An AI pipeline can produce plausible results quickly; an independent check is what turns a fast result into a trustworthy one.",
       "example": "At the UCSF Brain Tumor Center, Stephen Francis's group used Claude Science for glioma germline work in about a tenth of the usual time, and then validated the results independently.",
-      "source": {"title": "Claude Science, an AI workbench for scientists, is now available", "publisher": "Anthropic", "date": "2026-06-30", "url": "https://anthropic.com/news/claude-science-ai-workbench", "type": "case-study"}
+      "source": {
+        "title": "Claude Science, an AI workbench for scientists, is now available",
+        "publisher": "Anthropic",
+        "date": "2026-06-30",
+        "url": "https://anthropic.com/news/claude-science-ai-workbench",
+        "type": "case-study"
+      }
     },
     {
       "rule": "Teach the AI your field's expert procedure explicitly",
       "why": "A general model's default approach can differ from how specialists actually work, so writing down the expert method and giving it to the AI makes its output closer to what an expert would do.",
       "example": "When Claude's approach to rare-disease diagnosis differed from a clinician's, the Biomni team and the Undiagnosed Diseases Network documented the expert's process and taught it to Claude as a reusable skill.",
-      "source": {"title": "How scientists are using Claude to accelerate research and discovery", "publisher": "Anthropic", "date": "2026-01-15", "url": "https://anthropic.com/news/accelerating-scientific-research", "type": "case-study"}
+      "source": {
+        "title": "How scientists are using Claude to accelerate research and discovery",
+        "publisher": "Anthropic",
+        "date": "2026-01-15",
+        "url": "https://anthropic.com/news/accelerating-scientific-research",
+        "type": "case-study"
+      }
     },
     {
       "rule": "Keep the code and sources behind every AI output",
       "why": "Reproducibility depends on being able to show exactly how a figure or claim was produced, and on catching citations or numbers that don't match their source.",
       "example": "Anthropic's Claude Science attaches the exact code and environment to each figure and runs a reviewer agent that checks citations and calculations and flags figures that don't match their code.",
-      "source": {"title": "Claude Science, an AI workbench for scientists, is now available", "publisher": "Anthropic", "date": "2026-06-30", "url": "https://anthropic.com/news/claude-science-ai-workbench", "type": "blog"}
+      "source": {
+        "title": "Claude Science, an AI workbench for scientists, is now available",
+        "publisher": "Anthropic",
+        "date": "2026-06-30",
+        "url": "https://anthropic.com/news/claude-science-ai-workbench",
+        "type": "blog"
+      }
     }
   ],
   "donts": [
@@ -78,42 +153,78 @@
       "why": "Language models produce citations that look real but point to papers that don't exist or don't say what is claimed, and peer reviewers often miss them.",
       "example": "In January 2026 the detection firm GPTZero reported more than 100 hallucinated citations across at least 53 papers accepted at NeurIPS 2025, each of which had passed review by several experts. NeurIPS said the papers' findings were not necessarily invalid but that it was monitoring LLM use.",
       "tool": "Unknown",
-      "source": {"title": "NeurIPS, one of the world's top academic AI conferences, accepted research papers with 100+ AI-hallucinated citations, new report claims", "publisher": "Fortune", "date": "2026-01-21", "url": "https://fortune.com/2026/01/21/neurips-ai-conferences-research-papers-hallucinations/", "type": "news"}
+      "source": {
+        "title": "NeurIPS, one of the world's top academic AI conferences, accepted research papers with 100+ AI-hallucinated citations, new report claims",
+        "publisher": "Fortune",
+        "date": "2026-01-21",
+        "url": "https://fortune.com/2026/01/21/neurips-ai-conferences-research-papers-hallucinations/",
+        "type": "news"
+      }
     },
     {
       "rule": "Don't let a chatbot write your peer review",
       "why": "Review is meant to be expert human judgement; AI-written reviews tend to be long, vague and sometimes cite things that don't exist, which undermines trust in the whole process.",
       "example": "After scanning 75,800 reviews for ICLR 2026, Pangram Labs estimated that about 21% were fully AI-generated and over half showed some AI use. The figure is a detector estimate, not an audited count.",
       "tool": "Unknown",
-      "source": {"title": "Pangram predicts 21% of ICLR reviews are AI-generated", "publisher": "Pangram Labs", "date": "2025-11", "url": "https://pangram.com/blog/pangram-predicts-21-of-iclr-reviews-are-ai-generated", "type": "blog"}
+      "source": {
+        "title": "Pangram predicts 21% of ICLR reviews are AI-generated",
+        "publisher": "Pangram Labs",
+        "date": "2025-11",
+        "url": "https://pangram.com/blog/pangram-predicts-21-of-iclr-reviews-are-ai-generated",
+        "type": "blog"
+      }
     },
     {
       "rule": "Don't upload confidential manuscripts or grant applications to AI",
       "why": "Material under review belongs to its authors, and public AI tools give no guarantee about where pasted text is stored or reused.",
       "example": "Since June 2023 the US National Institutes of Health has banned its peer reviewers from using generative AI to analyse or draft critiques of applications, and requires them to sign a revised confidentiality agreement saying so.",
       "tool": "Any generative AI",
-      "source": {"title": "The Use of Generative Artificial Intelligence Technologies is Prohibited for the NIH Peer Review Process (NOT-OD-23-149)", "publisher": "National Institutes of Health", "date": "2023-06-23", "url": "https://grants.nih.gov/grants/guide/notice-files/NOT-OD-23-149.html", "type": "policy"}
+      "source": {
+        "title": "The Use of Generative Artificial Intelligence Technologies is Prohibited for the NIH Peer Review Process (NOT-OD-23-149)",
+        "publisher": "National Institutes of Health",
+        "date": "2023-06-23",
+        "url": "https://grants.nih.gov/grants/guide/notice-files/NOT-OD-23-149.html",
+        "type": "policy"
+      }
     },
     {
       "rule": "Don't paste chatbot output into a paper unread",
       "why": "Leftover chatbot phrasing shows that nobody, including co-authors, editors and reviewers, read the text closely, and invites scrutiny of everything else in the paper.",
       "example": "In March 2024 a published Elsevier paper was found to open its introduction with a stock ChatGPT line offering a possible introduction, and a second Elsevier paper contained a chatbot apology about lacking patient data. Both became widely shared examples of unread AI text in the literature.",
       "tool": "ChatGPT",
-      "source": {"title": "The latest 'crisis': is the research literature overrun with ChatGPT- and LLM-generated articles?", "publisher": "The Scholarly Kitchen", "date": "2024-03-20", "url": "https://scholarlykitchen.sspnet.org/2024/03/20/the-latest-crisis-is-the-research-literature-overrun-with-chatgpt-and-llm-generated-articles/", "type": "news"}
+      "source": {
+        "title": "The latest 'crisis': is the research literature overrun with ChatGPT- and LLM-generated articles?",
+        "publisher": "The Scholarly Kitchen",
+        "date": "2024-03-20",
+        "url": "https://scholarlykitchen.sspnet.org/2024/03/20/the-latest-crisis-is-the-research-literature-overrun-with-chatgpt-and-llm-generated-articles/",
+        "type": "news"
+      }
     },
     {
       "rule": "Don't publish AI-generated scientific figures",
       "why": "Image generators produce convincing-looking but anatomically or factually wrong diagrams with garbled labels, and many publishers now bar them.",
       "example": "In February 2024 Frontiers in Cell and Developmental Biology retracted a paper three days after publication because its Midjourney-generated figures, including an absurd rat diagram, contained nonsense labels and impossible anatomy, despite the authors disclosing the tool.",
       "tool": "Midjourney",
-      "source": {"title": "A ridiculous AI-generated rat penis made it into a peer-reviewed journal", "publisher": "Popular Science", "date": "2024-02-16", "url": "https://www.popsci.com/technology/ai-rat-journal/", "type": "news"}
+      "source": {
+        "title": "A ridiculous AI-generated rat penis made it into a peer-reviewed journal",
+        "publisher": "Popular Science",
+        "date": "2024-02-16",
+        "url": "https://www.popsci.com/technology/ai-rat-journal/",
+        "type": "news"
+      }
     },
     {
       "rule": "Don't trust 'AI scientist' output without checking",
       "why": "Fully automated research systems can generate whole papers cheaply, but their experiments, novelty claims and numbers need human checking.",
       "example": "An independent evaluation of Sakana's AI Scientist found 42% of its experiments failed because of coding errors, it labelled established ideas as new, and some papers contained hallucinated numerical results; the authors likened the output to a rushed undergraduate paper.",
       "tool": "Sakana AI Scientist",
-      "source": {"title": "Evaluating Sakana's AI Scientist: Bold Claims, Mixed Results, and a Promising Future?", "publisher": "arXiv (Beel, Kan & Baumgart; SIGIR Forum 2025)", "date": "2025-02-20", "url": "https://arxiv.org/abs/2502.14297", "type": "paper"}
+      "source": {
+        "title": "Evaluating Sakana's AI Scientist: Bold Claims, Mixed Results, and a Promising Future?",
+        "publisher": "arXiv (Beel, Kan & Baumgart; SIGIR Forum 2025)",
+        "date": "2025-02-20",
+        "url": "https://arxiv.org/abs/2502.14297",
+        "type": "paper"
+      }
     }
   ]
 }

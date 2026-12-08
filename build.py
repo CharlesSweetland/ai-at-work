@@ -1,93 +1,160 @@
 """Build docs/index.html from research/*.json.
 
-Run: python build.py
+    python build.py
+
+Every research/*.json file except overview.json is one workflow tab, ordered by its
+"order" field. The build checks every file first and stops if anything is missing.
+See CONTRIBUTING.md for the file format.
 """
 import html
 import json
+import sys
+from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).parent
 RESEARCH = ROOT / "research"
 OUT = ROOT / "docs" / "index.html"
+REPO_URL = "https://github.com/CharlesSweetland/ai-at-work"
 
-DOMAIN_ORDER = ["research", "software", "law", "healthcare", "education",
-                "journalism", "consulting", "security"]
-SHORT = {"research": "Research", "software": "Software", "law": "Law", "healthcare": "Healthcare",
-         "education": "Education", "journalism": "Journalism", "consulting": "Finance & consulting",
-         "security": "Cybersecurity"}
-REPO_URL ="https://github.com/CharlesSweetland/ai-at-work"
-UPDATED = "December 2026"
+MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+LONG_MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August",
+               "September", "October", "November", "December"]
+SOURCE_TYPES = {"paper", "news", "report", "policy", "case-study", "blog"}
 
 e = lambda s: html.escape(str(s or ""), quote=True)
 
-MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
-
-def nice_date(d):
-    d = str(d or "")
-    parts = d.split("-")
+def nice_date(d, long=False):
+    parts = str(d or "").split("-")
     try:
         if len(parts) >= 2:
-            return f"{MONTHS[int(parts[1]) - 1]} {parts[0]}"
+            return f"{(LONG_MONTHS if long else MONTHS)[int(parts[1]) - 1]} {parts[0]}"
     except (ValueError, IndexError):
         pass
-    return d
+    return str(d or "")
 
 
-def cite(src, all_sources):
-    if not src or not src.get("url"):
-        return ""
-    url = src["url"]
-    if url not in all_sources:
-        all_sources[url] = src
-    meta = " · ".join(x for x in [e(src.get("publisher")), e(nice_date(src.get("date")))] if x)
-    kind = e(src.get("type", ""))
-    return (f'<a class="cite" href="{e(url)}" target="_blank" rel="noopener">'
-            f'<span class="cite-kind">{kind}</span>'
-            f'<span class="cite-title">{e(src.get("title"))}</span>'
-            f'<span class="cite-meta">{meta}</span></a>')
+# ---------------------------------------------------------------- validation
+
+def validate(name, d, errors, warnings):
+    def need(obj, key, where):
+        if not str(obj.get(key) or "").strip():
+            errors.append(f"{name}: {where} is missing '{key}'")
+
+    def check_source(src, where):
+        if not isinstance(src, dict):
+            errors.append(f"{name}: {where} has no source")
+            return
+        for k in ("title", "publisher", "url"):
+            need(src, k, f"{where} source")
+        if src.get("url") and not str(src["url"]).startswith("http"):
+            errors.append(f"{name}: {where} source url is not a web address")
+        if src.get("type") and src["type"] not in SOURCE_TYPES:
+            warnings.append(f"{name}: {where} source type '{src['type']}' is not one of {sorted(SOURCE_TYPES)}")
+        if not src.get("date"):
+            warnings.append(f"{name}: {where} source has no date")
+
+    if name == "overview":
+        for i, x in enumerate(d.get("headline_findings", []), 1):
+            need(x, "finding", f"finding {i}")
+            check_source(x.get("source"), f"finding {i}")
+        for sect in ("cross_cutting_dos", "cross_cutting_donts"):
+            for i, x in enumerate(d.get(sect, []), 1):
+                need(x, "rule", f"{sect} {i}"); need(x, "why", f"{sect} {i}")
+                check_source(x.get("source"), f"{sect} {i}")
+        return
+
+    for k in ("domain", "title", "tab", "order", "updated", "summary"):
+        if d.get(k) in (None, ""):
+            errors.append(f"{name}: missing top-level '{k}'")
+    if d.get("domain") and d["domain"] != name:
+        errors.append(f"{name}: 'domain' is '{d['domain']}' but the file is {name}.json")
+    for i, x in enumerate(d.get("claude_uses", []), 1):
+        need(x, "workflow", f"claude_uses {i}"); need(x, "detail", f"claude_uses {i}")
+        check_source(x.get("source"), f"claude_uses {i}")
+    for i, x in enumerate(d.get("dos", []), 1):
+        for k in ("rule", "why", "example"):
+            need(x, k, f"dos {i}")
+        check_source(x.get("source"), f"dos {i}")
+    for i, x in enumerate(d.get("donts", []), 1):
+        for k in ("rule", "why", "example"):
+            need(x, k, f"donts {i}")
+        if x.get("rule") and not x["rule"].startswith(("Don't", "Don’t")):
+            warnings.append(f"{name}: donts {i} rule does not start with \"Don't\"")
+        check_source(x.get("source"), f"donts {i}")
+    for sect in ("claude_uses", "dos", "donts"):
+        if not d.get(sect):
+            warnings.append(f"{name}: '{sect}' is empty")
 
 
 def load():
-    domains = []
-    for key in DOMAIN_ORDER:
-        p = RESEARCH / f"{key}.json"
-        if p.exists():
-            domains.append(json.loads(p.read_text(encoding="utf-8")))
-    ov = RESEARCH / "overview.json"
-    overview = json.loads(ov.read_text(encoding="utf-8")) if ov.exists() else {}
+    errors, warnings, domains, overview = [], [], [], {}
+    for p in sorted(RESEARCH.glob("*.json")):
+        try:
+            d = json.loads(p.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as ex:
+            errors.append(f"{p.name}: not valid JSON ({ex})")
+            continue
+        validate(p.stem, d, errors, warnings)
+        if p.stem == "overview":
+            overview = d
+        else:
+            domains.append(d)
+    domains.sort(key=lambda d: (d.get("order", 999), d.get("title", "")))
+    for w in warnings:
+        print("warning:", w)
+    if errors:
+        for x in errors:
+            print("ERROR:", x)
+        sys.exit(f"\n{len(errors)} error(s): fix them and run again. Nothing was written.")
     return domains, overview
 
 
-def claude_badge(text):
+# ---------------------------------------------------------------- rendering
+
+def is_claude(text):
     return "claude" in str(text or "").lower()
 
 
-def render_domain(d, srcs):
-    key = e(d["domain"])
-    uses = "".join(
-        f'<li class="use"><h4>{e(u.get("workflow"))}</h4><p>{e(u.get("detail"))}</p>{cite(u.get("source"), srcs)}</li>'
-        for u in d.get("claude_uses", []))
-    dos = "".join(
-        f'<li class="rule do"><h4><span class="mark" aria-hidden="true">✓</span>{e(x.get("rule"))}</h4>'
-        f'<p>{e(x.get("why"))}</p>'
-        f'<p class="example"><b>Example.</b> {e(x.get("example"))}</p>{cite(x.get("source"), srcs)}</li>'
-        for x in d.get("dos", []))
-    donts = ""
-    for x in d.get("donts", []):
+class Page:
+    def __init__(self):
+        self.sources = {}
+
+    def cite(self, src):
+        url = src["url"]
+        self.sources.setdefault(url, src)
+        meta = " · ".join(x for x in [e(src.get("publisher")), e(nice_date(src.get("date")))] if x)
+        return (f'<a class="cite" href="{e(url)}" target="_blank" rel="noopener">'
+                f'<span class="cite-kind">{e(src.get("type", "source"))}</span>'
+                f'<span class="cite-title">{e(src.get("title"))}</span>'
+                f'<span class="cite-meta">{meta}</span></a>')
+
+    def rule(self, x, kind, label=None):
+        mark = "✓" if kind == "do" else "✕"
         tool = x.get("tool") or ""
-        badge = (f'<span class="tool{" tool-claude" if claude_badge(tool) else ""}">{e(tool)}</span>'
-                 if tool and tool.lower() != "unknown" else "")
-        donts += (f'<li class="rule dont" data-claude="{"1" if claude_badge(tool) else "0"}">'
-                  f'<h4><span class="mark" aria-hidden="true">✕</span>{e(x.get("rule"))}</h4>'
-                  f'<p>{e(x.get("why"))}</p>'
-                  f'<p class="example"><b>What happened.</b> {e(x.get("example"))} {badge}</p>'
-                  f'{cite(x.get("source"), srcs)}</li>')
-    return f'''
-<section class="domain" id="{key}">
-  <header class="domain-head">
-    <p class="eyebrow">Workflow</p>
-    <h2>{e(d.get("title"))}</h2>
+        badge = ""
+        if kind == "dont" and tool and tool.lower() != "unknown":
+            badge = f' <span class="tool{" tool-claude" if is_claude(tool) else ""}">{e(tool)}</span>'
+        example = (f'<p class="example"><b>{label}</b> {e(x.get("example"))}{badge}</p>'
+                   if x.get("example") else "")
+        return (f'<li class="card rule {kind}"><h4><span class="mark" aria-hidden="true">{mark}</span>'
+                f'{e(x.get("rule"))}</h4><p>{e(x.get("why"))}</p>{example}{self.cite(x["source"])}</li>')
+
+    def domain_panel(self, d):
+        k = e(d["domain"])
+        uses = "".join(
+            f'<li class="card use"><h4>{e(u["workflow"])}</h4><p>{e(u["detail"])}</p>{self.cite(u["source"])}</li>'
+            for u in d.get("claude_uses", []))
+        dos = "".join(self.rule(x, "do", "Example.") for x in d.get("dos", []))
+        donts = "".join(self.rule(x, "dont", "What happened.") for x in d.get("donts", []))
+        counts = (f'{len(d.get("claude_uses", []))} uses · {len(d.get("dos", []))} do’s · '
+                  f'{len(d.get("donts", []))} don’ts · updated {nice_date(d.get("updated"), long=True)}')
+        return f'''
+<section class="panel" id="panel-{k}" data-tab="{k}" role="tabpanel" aria-labelledby="tab-{k}">
+  <header class="panel-head">
+    <p class="eyebrow">{e(counts)}</p>
+    <h2>{e(d["title"])}</h2>
     <p class="lede">{e(d.get("summary"))}</p>
   </header>
   <h3 class="sub">How Claude is being used</h3>
@@ -98,35 +165,75 @@ def render_domain(d, srcs):
   </div>
 </section>'''
 
+    def overview_panel(self, ov, domains):
+        findings = "".join(f'<li class="card finding"><p>{e(f["finding"])}</p>{self.cite(f["source"])}</li>'
+                           for f in ov.get("headline_findings", []))
+        gdos = "".join(self.rule(x, "do") for x in ov.get("cross_cutting_dos", []))
+        gdonts = "".join(self.rule(x, "dont") for x in ov.get("cross_cutting_donts", []))
+        tiles = "".join(
+            f'<li><a class="tile" href="#{e(d["domain"])}"><h4>{e(d["title"])}</h4>'
+            f'<p>{e(d.get("summary", "").split(". ")[0].rstrip("."))}.</p>'
+            f'<span class="tile-n">{len(d.get("claude_uses", []))} uses · {len(d.get("dos", []))} do’s · '
+            f'{len(d.get("donts", []))} don’ts →</span></a></li>'
+            for d in domains)
+        return f'''
+<section class="panel" id="panel-overview" data-tab="overview" role="tabpanel" aria-labelledby="tab-overview">
+  <h3 class="sub">Pick a workflow</h3>
+  <ul class="tiles">{tiles}</ul>
+  <header class="panel-head">
+    <p class="eyebrow">Across all work</p>
+    <h2>The big picture</h2>
+    <p class="lede">What Anthropic’s own usage research says about how people use Claude at work.</p>
+  </header>
+  <ul class="findings">{findings}</ul>
+  <div class="dd">
+    <div><h3 class="sub sub-do">Do, whatever the job</h3><ul class="rules">{gdos}</ul></div>
+    <div><h3 class="sub sub-dont">Don’t, whatever the job</h3><ul class="rules">{gdonts}</ul></div>
+  </div>
+</section>'''
 
-def render(domains, overview):
-    srcs = {}
-    nav = "".join(f'<a href="#{e(d["domain"])}">{e(SHORT.get(d["domain"], d["title"]))}</a>' for d in domains)
-    findings = "".join(
-        f'<li><p>{e(f.get("finding"))}</p>{cite(f.get("source"), srcs)}</li>'
-        for f in overview.get("headline_findings", []))
-    gdos = "".join(
-        f'<li class="rule do"><h4><span class="mark" aria-hidden="true">✓</span>{e(x.get("rule"))}</h4><p>{e(x.get("why"))}</p>{cite(x.get("source"), srcs)}</li>'
-        for x in overview.get("cross_cutting_dos", []))
-    gdonts = "".join(
-        f'<li class="rule dont"><h4><span class="mark" aria-hidden="true">✕</span>{e(x.get("rule"))}</h4><p>{e(x.get("why"))}</p>{cite(x.get("source"), srcs)}</li>'
-        for x in overview.get("cross_cutting_donts", []))
-    body = "".join(render_domain(d, srcs) for d in domains)
+    def method_panel(self):
+        items = sorted(self.sources.values(),
+                       key=lambda s: (str(s.get("publisher", "")).lower(), str(s.get("title", ""))))
+        src = "".join(
+            f'<li><a href="{e(s["url"])}" target="_blank" rel="noopener">{e(s.get("title"))}</a> '
+            f'<span class="muted">— {", ".join(x for x in [e(s.get("publisher")), e(nice_date(s.get("date")))] if x)}</span></li>'
+            for s in items)
+        return f'''
+<section class="panel" id="panel-sources" data-tab="sources" role="tabpanel" aria-labelledby="tab-sources">
+  <header class="panel-head">
+    <p class="eyebrow">Read this before relying on it</p>
+    <h2>How this was put together</h2>
+  </header>
+  <ul class="method">
+    <li>Sources were found by web search and each link was checked when it was added. Anthropic’s own reports and customer stories are a vendor talking about its product: useful for <i>how</i> Claude is used, not proof that it works.</li>
+    <li>The cautionary cases involve many AI tools, not only Claude. Where a case names a tool, the card says which. A tool’s mistake usually says more about the workflow around it than about the tool.</li>
+    <li>This is a guide, not legal, medical or financial advice. Check your own regulator, employer and publisher policies, which change often.</li>
+    <li>The research and drafting were done with Claude and then reviewed. This is a living guide: workflows and cases are added over time. Corrections and suggestions are welcome as <a href="{REPO_URL}/issues">issues</a>, and the <a href="{REPO_URL}/blob/main/CONTRIBUTING.md">contributing guide</a> explains the standard each entry has to meet.</li>
+  </ul>
+  <h2 class="src-h">Sources ({len(self.sources)})</h2>
+  <ul class="sources">{src}</ul>
+</section>'''
 
-    n_dos = sum(len(d.get("dos", [])) for d in domains)
-    n_donts = sum(len(d.get("donts", [])) for d in domains)
-    n_uses = sum(len(d.get("claude_uses", [])) for d in domains)
 
-    src_items = sorted(srcs.values(), key=lambda s: (str(s.get("publisher", "")).lower(), str(s.get("title", ""))))
-    src_list = "".join(
-        f'<li><a href="{e(s["url"])}" target="_blank" rel="noopener">{e(s.get("title"))}</a> '
-        f'<span class="muted">— {", ".join(x for x in [e(s.get("publisher")), e(nice_date(s.get("date")))] if x)}</span></li>'
-        for s in src_items)
+def render(domains, ov):
+    pg = Page()
+    panels = pg.overview_panel(ov, domains) + "".join(pg.domain_panel(d) for d in domains)
+    panels += pg.method_panel()  # last, so it lists every source
 
-    return TEMPLATE.format(
-        nav=nav, findings=findings, gdos=gdos, gdonts=gdonts, body=body,
-        n_domains=len(domains), n_dos=n_dos, n_donts=n_donts, n_uses=n_uses,
-        n_sources=len(srcs), sources=src_list, repo=REPO_URL, updated=UPDATED)
+    tabs = [("overview", "Overview")] + [(d["domain"], d["tab"]) for d in domains] + [("sources", "Sources")]
+    tabbar = "".join(f'<a role="tab" id="tab-{e(k)}" href="#{e(k)}" aria-controls="panel-{e(k)}">{e(t)}</a>'
+                     for k, t in tabs)
+    updated = max([str(d.get("updated", "")) for d in domains] + [""])
+    n = lambda key: sum(len(d.get(key, [])) for d in domains)
+
+    return (TEMPLATE
+            .replace("{{tabs}}", tabbar).replace("{{panels}}", panels)
+            .replace("{{updated}}", nice_date(updated, long=True))
+            .replace("{{n_domains}}", str(len(domains))).replace("{{n_uses}}", str(n("claude_uses")))
+            .replace("{{n_dos}}", str(n("dos"))).replace("{{n_donts}}", str(n("donts")))
+            .replace("{{n_sources}}", str(len(pg.sources))).replace("{{repo}}", REPO_URL)
+            .replace("{{year}}", str(date.today().year)))
 
 
 TEMPLATE = r'''<!DOCTYPE html>
@@ -134,162 +241,197 @@ TEMPLATE = r'''<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI at work: the do’s, the don’ts, and how Claude is really used</title>
-<meta name="description" content="Evidence-backed do’s and don’ts for using AI across research, software, law, healthcare, education, journalism, consulting and security — with real cases and how Claude is used in each workflow.">
+<title>AI at work: the do’s, the don’ts, and how Claude is really used · Springhead Data</title>
+<meta name="description" content="A Springhead Data field guide: evidence-backed do’s and don’ts for using AI across research, software, law, healthcare, education, journalism, consulting and security, with real cases and how Claude is used in each workflow.">
+<meta property="og:title" content="AI at work: the do’s, the don’ts, and how Claude is really used">
+<meta property="og:description" content="Evidence-backed do’s and don’ts for AI across eight kinds of work. A Springhead Data field guide.">
+<link rel="icon" type="image/png" href="brand/springhead-icon.png">
+<script>document.documentElement.classList.add('js')</script>
 <style>
-:root {{
-  --bg:#f7f5f0; --paper:#fffdf8; --ink:#1d1c1a; --muted:#6b675f; --line:#e3ded3;
-  --do:#1f6b45; --do-bg:#e8f2ec; --dont:#a63a22; --dont-bg:#f8e9e4; --accent:#b4572c;
-  --serif: "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
-  --sans: ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-}}
-@media (prefers-color-scheme: dark) {{
-  :root {{ --bg:#16150f; --paper:#1f1d18; --ink:#ece8df; --muted:#a39e93; --line:#35322b;
-    --do:#7fc79e; --do-bg:#1d2b23; --dont:#ee9a83; --dont-bg:#33201b; --accent:#e49a6f; }}
-}}
-* {{ box-sizing:border-box; }}
-html {{ scroll-behavior:smooth; scroll-padding-top:64px; }}
-body {{ margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 var(--sans); }}
-a {{ color:inherit; }}
-.wrap {{ max-width:1120px; margin:0 auto; padding:0 24px; }}
-.hero {{ padding:72px 0 40px; border-bottom:1px solid var(--line); }}
-.hero .eyebrow {{ color:var(--accent); }}
-h1 {{ font:600 clamp(2.1rem,5vw,3.5rem)/1.08 var(--serif); margin:.2em 0 .4em; max-width:18ch; letter-spacing:-.01em; }}
-.hero p.dek {{ font-size:1.2rem; color:var(--muted); max-width:62ch; margin:0 0 28px; }}
-.stats {{ display:flex; flex-wrap:wrap; gap:28px; margin:0; padding:0; list-style:none; }}
-.stats b {{ display:block; font:600 1.9rem/1 var(--serif); }}
-.stats span {{ color:var(--muted); font-size:.85rem; }}
-.eyebrow {{ text-transform:uppercase; letter-spacing:.12em; font-size:.75rem; font-weight:600; color:var(--muted); margin:0; }}
-nav.toc {{ position:sticky; top:0; z-index:5; background:color-mix(in srgb,var(--bg) 92%,transparent); backdrop-filter:blur(6px); border-bottom:1px solid var(--line); }}
-nav.toc .wrap {{ display:flex; gap:6px; overflow-x:auto; scrollbar-width:none; padding-top:10px; padding-bottom:10px; align-items:center; }}
-nav.toc a {{ white-space:nowrap; text-decoration:none; font-size:.88rem; padding:6px 12px; border-radius:999px; border:1px solid var(--line); background:var(--paper); }}
-nav.toc a:hover, nav.toc a.on {{ border-color:var(--ink); }}
-nav.toc input {{ margin-left:auto; min-width:180px; font:inherit; font-size:.88rem; padding:6px 12px; border-radius:999px; border:1px solid var(--line); background:var(--paper); color:var(--ink); }}
-section {{ padding:56px 0; border-bottom:1px solid var(--line); }}
-h2 {{ font:600 clamp(1.7rem,3.4vw,2.4rem)/1.15 var(--serif); margin:.15em 0 .35em; }}
-.lede {{ font-size:1.1rem; max-width:70ch; color:var(--ink); }}
-h3.sub {{ font:600 .8rem/1 var(--sans); text-transform:uppercase; letter-spacing:.12em; margin:36px 0 14px; color:var(--muted); }}
-h3.sub-do {{ color:var(--do); }} h3.sub-dont {{ color:var(--dont); }}
-ul {{ list-style:none; margin:0; padding:0; }}
-.findings {{ display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:14px; }}
-.findings li {{ background:var(--paper); border:1px solid var(--line); border-radius:10px; padding:18px; display:flex; flex-direction:column; justify-content:space-between; gap:12px; }}
-.findings p {{ margin:0; font-family:var(--serif); font-size:1.05rem; line-height:1.45; }}
-.uses {{ display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:14px; }}
-.use {{ background:var(--paper); border:1px solid var(--line); border-left:3px solid var(--accent); border-radius:8px; padding:16px 18px; display:flex; flex-direction:column; gap:8px; }}
-.use h4 {{ margin:0; font-size:1rem; }}
-.use p {{ margin:0; font-size:.95rem; }}
-.dd {{ display:grid; grid-template-columns:1fr 1fr; gap:28px; }}
-@media (max-width:820px) {{ .dd {{ grid-template-columns:1fr; }} }}
-.rules {{ display:flex; flex-direction:column; gap:12px; }}
-.rule {{ border-radius:10px; padding:16px 18px; border:1px solid var(--line); background:var(--paper); }}
-.rule h4 {{ margin:0 0 6px; font-size:1.02rem; display:flex; gap:10px; align-items:baseline; }}
-.rule .mark {{ flex:none; width:22px; height:22px; border-radius:50%; display:inline-grid; place-items:center; font-size:.75rem; font-weight:700; transform:translateY(2px); }}
-.do .mark {{ background:var(--do-bg); color:var(--do); }}
-.dont .mark {{ background:var(--dont-bg); color:var(--dont); }}
-.do {{ border-top:3px solid var(--do); }} .dont {{ border-top:3px solid var(--dont); }}
-.rule p {{ margin:0 0 8px; font-size:.95rem; }}
-.rule .example {{ color:var(--muted); }}
-.rule .example b {{ color:var(--ink); font-weight:600; }}
-.tool {{ display:inline-block; font-size:.72rem; font-weight:600; padding:1px 8px; border-radius:999px; border:1px solid var(--line); color:var(--muted); white-space:nowrap; }}
-.tool-claude {{ border-color:var(--accent); color:var(--accent); }}
-a.cite {{ display:flex; flex-direction:column; gap:1px; text-decoration:none; font-size:.82rem; border-top:1px dashed var(--line); padding-top:8px; margin-top:auto; }}
-a.cite:hover .cite-title {{ text-decoration:underline; }}
-.cite-kind {{ text-transform:uppercase; letter-spacing:.1em; font-size:.66rem; font-weight:700; color:var(--accent); }}
-.cite-title {{ font-weight:600; }}
-.cite-meta {{ color:var(--muted); }}
-.method {{ max-width:72ch; }}
-.method li {{ margin:0 0 10px; padding-left:18px; position:relative; }}
-.method li::before {{ content:"—"; position:absolute; left:0; color:var(--muted); }}
-.sources {{ columns:2 340px; column-gap:36px; font-size:.88rem; }}
-.sources li {{ break-inside:avoid; margin:0 0 8px; }}
-.muted {{ color:var(--muted); }}
-footer {{ padding:40px 0 64px; color:var(--muted); font-size:.88rem; }}
-.hide {{ display:none !important; }}
+/* Springhead Data brand: ink #1D1D1B, teal #8FC9CB, blue #60B4D0, eggshell #EFF0E7;
+   derived deep blue #2A758E, muted #5F605B. Teal and blue are decorative and never carry text on light. */
+:root {
+  --page:#EFF0E7; --surface:#FAFAF6; --ink:#1D1D1B; --ink2:#5F605B; --muted:#85867F; --line:#DCDDD2;
+  --accent:#2A758E; --teal:#8FC9CB; --blue:#60B4D0;
+  --do:#2A758E; --do-bg:#DDEDEE; --dont:#A9432B; --dont-bg:#F3E1DA;
+  --sans:"Helvetica Neue",Helvetica,Arial,"Liberation Sans",sans-serif;
+}
+img.mk-dark { display:none !important; }
+@media (prefers-color-scheme: dark) {
+  :root { --page:#1A1A19; --surface:#232320; --ink:#EFF0E7; --ink2:#A6A89D; --muted:#85867F; --line:#36372F;
+    --accent:#8FC9CB; --do:#8FC9CB; --do-bg:#1F3335; --dont:#E8957F; --dont-bg:#3A231D; }
+  img.mk-light { display:none !important; } img.mk-dark { display:block !important; }
+}
+* { box-sizing:border-box; }
+body { margin:0; background:var(--page); color:var(--ink); font:400 16px/1.55 var(--sans); -webkit-font-smoothing:antialiased; }
+a { color:var(--accent); }
+.wrap { max-width:1120px; margin:0 auto; padding:0 24px; }
+.brandbar { display:flex; align-items:center; justify-content:space-between; gap:16px; padding-top:22px; padding-bottom:18px; border-bottom:1px solid var(--line); }
+.brandbar img { height:44px; width:auto; display:block; }
+.eyebrow { text-transform:uppercase; letter-spacing:.13em; font-size:.72rem; font-weight:700; color:var(--accent); margin:0; }
+.hero { padding-top:44px; padding-bottom:32px; }
+h1 { font:700 clamp(2rem,4.6vw,3.2rem)/1.08 var(--sans); letter-spacing:-.02em; margin:.25em 0 .4em; max-width:20ch; }
+.dek { font-size:1.15rem; color:var(--ink2); max-width:64ch; margin:0 0 26px; }
+.stats { display:flex; flex-wrap:wrap; gap:30px; list-style:none; margin:0; padding:0; }
+.stats li { border-left:3px solid var(--teal); padding-left:12px; }
+.stats b { display:block; font-size:1.8rem; line-height:1; font-weight:700; }
+.stats span { color:var(--ink2); font-size:.82rem; }
+.tabbar { position:sticky; top:0; z-index:5; background:var(--page); border-bottom:1px solid var(--line); }
+.tabbar .wrap { display:flex; align-items:center; gap:12px; }
+.tabs { display:flex; gap:2px; overflow-x:auto; scrollbar-width:none; flex:1; }
+.tabs a { white-space:nowrap; text-decoration:none; color:var(--ink2); font-size:.9rem; font-weight:500; padding:14px 9px 12px; border-bottom:3px solid transparent; }
+.tabs a:hover { color:var(--ink); }
+.tabs a[aria-selected="true"] { color:var(--ink); font-weight:700; border-bottom-color:var(--blue); }
+.tabbar input { flex:none; width:170px; font:inherit; font-size:.88rem; padding:7px 12px; border-radius:8px; border:1px solid var(--line); background:var(--surface); color:var(--ink); }
+@media (max-width:760px) { .tabbar .wrap { flex-wrap:wrap; gap:0; } .tabs { flex:1 0 100%; } .tabbar input { width:100%; margin:10px 0 0; order:-1; } .brandbar .eyebrow { display:none; } }
+main { padding-top:36px; padding-bottom:56px; }
+.panel { padding-bottom:24px; }
+.js .panel { display:none; } .js .panel.on { display:block; }
+.js.searching .panel { display:block; } .js.searching .panel.empty { display:none; }
+.panel-head { margin:0 0 6px; }
+.panel + .panel { border-top:1px solid var(--line); padding-top:32px; }
+.js:not(.searching) .panel + .panel { border-top:0; padding-top:0; }
+h2 { font:700 clamp(1.6rem,3vw,2.2rem)/1.15 var(--sans); letter-spacing:-.01em; margin:.2em 0 .35em; }
+.lede { font-size:1.08rem; max-width:72ch; margin:0; }
+h3.sub { font-size:.76rem; text-transform:uppercase; letter-spacing:.13em; font-weight:700; color:var(--ink2); margin:34px 0 14px; }
+h3.sub-do { color:var(--do); } h3.sub-dont { color:var(--dont); }
+ul { list-style:none; margin:0; padding:0; }
+.card { background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:16px 18px; display:flex; flex-direction:column; gap:8px; }
+.card h4 { margin:0; font-size:1rem; line-height:1.35; }
+.card p { margin:0; font-size:.94rem; }
+.tiles { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:12px; margin-bottom:44px; }
+.tile { display:flex; flex-direction:column; gap:8px; height:100%; text-decoration:none; color:var(--ink); background:var(--surface); border:1px solid var(--line); border-top:3px solid var(--teal); border-radius:10px; padding:16px 18px; }
+.tile:hover { border-color:var(--ink2); border-top-color:var(--blue); }
+.tile h4 { margin:0; font-size:1.05rem; }
+.tile p { margin:0; font-size:.88rem; color:var(--ink2); flex:1; }
+.tile-n { font-size:.78rem; font-weight:700; color:var(--accent); }
+.findings { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:12px; margin-top:22px; }
+.finding p { font-size:1rem; line-height:1.45; }
+.uses { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:12px; }
+.use { border-left:3px solid var(--teal); }
+.dd { display:grid; grid-template-columns:1fr 1fr; gap:28px; }
+@media (max-width:820px) { .dd { grid-template-columns:1fr; } }
+.rules { display:flex; flex-direction:column; gap:12px; }
+.rule h4 { display:flex; gap:10px; align-items:baseline; }
+.mark { flex:none; width:22px; height:22px; border-radius:50%; display:inline-grid; place-items:center; font-size:.74rem; font-weight:700; transform:translateY(2px); }
+.do { border-top:3px solid var(--do); } .do .mark { background:var(--do-bg); color:var(--do); }
+.dont { border-top:3px solid var(--dont); } .dont .mark { background:var(--dont-bg); color:var(--dont); }
+.example { color:var(--ink2); } .example b { color:var(--ink); }
+.tool { display:inline-block; font-size:.7rem; font-weight:700; padding:1px 8px; border-radius:999px; border:1px solid var(--line); color:var(--ink2); white-space:nowrap; }
+.tool-claude { border-color:var(--accent); color:var(--accent); }
+a.cite { display:flex; flex-direction:column; gap:1px; text-decoration:none; color:var(--ink); font-size:.8rem; border-top:1px dashed var(--line); padding-top:8px; margin-top:auto; }
+a.cite:hover .cite-title { text-decoration:underline; }
+.cite-kind { text-transform:uppercase; letter-spacing:.1em; font-size:.64rem; font-weight:700; color:var(--accent); }
+.cite-title { font-weight:700; }
+.cite-meta { color:var(--ink2); }
+.method { max-width:74ch; margin-top:14px; }
+.method li { margin:0 0 10px; padding-left:18px; position:relative; }
+.method li::before { content:""; position:absolute; left:0; top:.65em; width:8px; height:3px; background:var(--teal); }
+.src-h { margin-top:36px; }
+.sources { columns:2 340px; column-gap:36px; font-size:.86rem; margin-top:12px; }
+.sources li { break-inside:avoid; margin:0 0 8px; }
+.muted { color:var(--ink2); }
+.hide { display:none !important; }
+.searchnote { display:none; color:var(--ink2); font-size:.9rem; margin:0 0 18px; }
+.searching .searchnote { display:block; }
+.searching .tiles, .searching h3.sub:has(+ .tiles) { display:none; }
+footer { border-top:1px solid var(--line); padding:26px 0 56px; color:var(--ink2); font-size:.86rem; }
+footer .wrap { display:flex; justify-content:space-between; align-items:flex-end; gap:24px; }
+footer p { margin:0 0 4px; max-width:640px; }
+footer img { height:32px; width:auto; display:block; flex:none; }
+@media (max-width:720px) { footer .wrap { flex-direction:column; align-items:flex-start; } }
 </style>
 </head>
 <body>
-<header class="hero">
-  <div class="wrap">
-    <p class="eyebrow">A field guide · updated {updated}</p>
-    <h1>AI at work: the do’s, the don’ts, and how Claude is really used</h1>
-    <p class="dek">Eight kinds of work, each with what people are actually doing with Claude, the habits that pay off, and the mistakes that made the news. Every point links to a paper, policy, report or news story.</p>
-    <ul class="stats">
-      <li><b>{n_domains}</b><span>workflows</span></li>
-      <li><b>{n_uses}</b><span>ways Claude is used</span></li>
-      <li><b>{n_dos}</b><span>do’s</span></li>
-      <li><b>{n_donts}</b><span>don’ts, with real cases</span></li>
-      <li><b>{n_sources}</b><span>sources</span></li>
-    </ul>
-  </div>
+<div class="wrap brandbar">
+  <a href="#overview" aria-label="Springhead Data"><img class="mk-light" src="brand/springhead-logo.png" alt="Springhead Data Analytics"><img class="mk-dark" src="brand/springhead-logo-light.png" alt="Springhead Data Analytics"></a>
+  <span class="eyebrow">A field guide · updated {{updated}}</span>
+</div>
+
+<header class="wrap hero">
+  <p class="eyebrow">Springhead Data · AI in practice</p>
+  <h1>AI at work: the do’s, the don’ts, and how Claude is really used</h1>
+  <p class="dek">Pick a kind of work to see what people are actually doing with Claude, the habits that pay off, and the mistakes that made the news. Every point links to a paper, policy, report or news story.</p>
+  <ul class="stats">
+    <li><b>{{n_domains}}</b><span>workflows</span></li>
+    <li><b>{{n_uses}}</b><span>ways Claude is used</span></li>
+    <li><b>{{n_dos}}</b><span>do’s</span></li>
+    <li><b>{{n_donts}}</b><span>don’ts, with real cases</span></li>
+    <li><b>{{n_sources}}</b><span>sources</span></li>
+  </ul>
 </header>
 
-<nav class="toc" aria-label="Sections">
+<nav class="tabbar" aria-label="Workflows">
   <div class="wrap">
-    <a href="#big-picture">Big picture</a>
-    {nav}
-    <a href="#sources">Sources</a>
-    <input id="q" type="search" placeholder="Filter, e.g. citations" aria-label="Filter the guide">
+    <div class="tabs" role="tablist">{{tabs}}</div>
+    <input id="q" type="search" placeholder="Search every tab" aria-label="Search every tab">
   </div>
 </nav>
 
-<main>
-<section id="big-picture">
-  <div class="wrap">
-    <p class="eyebrow">Across all work</p>
-    <h2>The big picture</h2>
-    <p class="lede">What Anthropic’s own usage research says about how people use Claude at work.</p>
-    <ul class="findings">{findings}</ul>
-    <div class="dd">
-      <div><h3 class="sub sub-do">Do, whatever the job</h3><ul class="rules">{gdos}</ul></div>
-      <div><h3 class="sub sub-dont">Don’t, whatever the job</h3><ul class="rules">{gdonts}</ul></div>
-    </div>
-  </div>
-</section>
-
-<div class="wrap">{body}</div>
-
-<section id="method">
-  <div class="wrap">
-    <p class="eyebrow">Read this before relying on it</p>
-    <h2>How this was put together</h2>
-    <ul class="method">
-      <li>Sources were gathered by web search in December 2026 and each link was checked at the time. Anthropic’s own reports and customer stories are a vendor talking about its product: useful for <i>how</i> Claude is used, not proof that it works.</li>
-      <li>The cautionary cases involve many AI tools, not only Claude. Where a case names a tool, the card says which. A tool’s mistake usually says more about the workflow around it than about that tool.</li>
-      <li>This is a guide, not legal, medical or financial advice. Check your own regulator, employer and publisher policies, which change often.</li>
-      <li>The research and first draft were produced with Claude and then checked. Corrections are welcome as issues or pull requests on <a href="{repo}">GitHub</a>.</li>
-    </ul>
-  </div>
-</section>
-
-<section id="sources">
-  <div class="wrap">
-    <p class="eyebrow">Every link in this guide</p>
-    <h2>Sources ({n_sources})</h2>
-    <ul class="sources">{sources}</ul>
-  </div>
-</section>
+<main class="wrap">
+  <p class="searchnote" id="searchnote" aria-live="polite"></p>
+  {{panels}}
 </main>
 
 <footer>
   <div class="wrap">
-    Text licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Source on <a href="{repo}">GitHub</a>. Not affiliated with Anthropic.
+    <div>
+      <p><b>Springhead Data Analytics.</b> Research and design by Springhead Data. A living guide, added to over time: suggest a case or correction on <a href="{{repo}}/issues">GitHub</a>.</p>
+      <p>Text and data <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT · the Springhead Data name and logo are not covered by either licence. Not affiliated with Anthropic.</p>
+    </div>
+    <img class="mk-light" src="brand/springhead-logo.png" alt=""><img class="mk-dark" src="brand/springhead-logo-light.png" alt="">
   </div>
 </footer>
 
 <script>
-(() => {{
+(() => {
+  const root = document.documentElement;
+  const panels = [...document.querySelectorAll('.panel')];
+  const tabs = [...document.querySelectorAll('.tabs a')];
+  const keys = panels.map(p => p.dataset.tab);
   const q = document.getElementById('q');
-  const cards = [...document.querySelectorAll('.rule, .use, .findings li')];
-  q.addEventListener('input', () => {{
+  const note = document.getElementById('searchnote');
+
+  function show(key, scroll) {
+    if (!keys.includes(key)) key = 'overview';
+    panels.forEach(p => p.classList.toggle('on', p.dataset.tab === key));
+    tabs.forEach(a => {
+      const on = a.getAttribute('href') === '#' + key;
+      a.setAttribute('aria-selected', on);
+      if (on) a.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    });
+    if (scroll) {
+      const top = document.querySelector('.tabbar').offsetTop;
+      if (window.scrollY > top) window.scrollTo({ top });
+    }
+  }
+  window.addEventListener('hashchange', () => { if (q.value) { q.value = ''; search(); } show(location.hash.slice(1), true); });
+  show(location.hash.slice(1), false);
+
+  function search() {
     const t = q.value.trim().toLowerCase();
-    cards.forEach(c => c.classList.toggle('hide', t && !c.textContent.toLowerCase().includes(t)));
-  }});
-  const links = [...document.querySelectorAll('nav.toc a')];
-  const obs = new IntersectionObserver(es => es.forEach(en => {{
-    if (en.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id));
-  }}), {{ rootMargin: '-40% 0px -55% 0px' }});
-  document.querySelectorAll('section[id]').forEach(s => obs.observe(s));
-}})();
+    root.classList.toggle('searching', !!t);
+    let total = 0;
+    panels.forEach(p => {
+      let n = 0;
+      p.querySelectorAll('.card').forEach(c => {
+        const hit = !t || c.textContent.toLowerCase().includes(t);
+        c.classList.toggle('hide', !hit);
+        if (hit && t) n++;
+      });
+      p.querySelectorAll('.dd > div, .uses, .findings').forEach(g => {
+        const h = g.matches('.dd > div') ? g : g.previousElementSibling;
+        const any = !t || g.querySelector('.card:not(.hide)');
+        g.classList.toggle('hide', !any);
+        if (h && h.matches('h3.sub') && !g.matches('.dd > div')) h.classList.toggle('hide', !any);
+      });
+      p.classList.toggle('empty', !!t && n === 0);
+      total += n;
+    });
+    note.textContent = t ? `${total} card${total === 1 ? '' : 's'} match “${q.value.trim()}” across every tab. Clear the search to go back to tabs.` : '';
+  }
+  q.addEventListener('input', search);
+})();
 </script>
 </body>
 </html>
@@ -298,4 +440,4 @@ footer {{ padding:40px 0 64px; color:var(--muted); font-size:.88rem; }}
 if __name__ == "__main__":
     domains, overview = load()
     OUT.write_text(render(domains, overview), encoding="utf-8")
-    print(f"wrote {OUT} ({len(domains)} domains)")
+    print(f"wrote {OUT.relative_to(ROOT)}: {len(domains)} workflow tabs")

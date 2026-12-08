@@ -1,6 +1,9 @@
 {
   "domain": "journalism",
   "title": "Journalism & media",
+  "tab": "Journalism",
+  "order": 6,
+  "updated": "2026-12",
   "summary": "Writing and editing are among the most common things people use Claude for, and newsrooms are now adopting it formally, mostly for drafting help, copy-editing, reformatting and sifting large document sets rather than writing finished stories. The rule of thumb across AP, the BBC, Reuters and the Guardian is the same: AI output is raw material, a named journalist checks every fact and quote, and audiences are told when AI played a part. The worst failures, from fake book lists to invented quotes, came from publishing AI text that nobody checked against the original source.",
   "claude_uses": [
     {
