@@ -88,13 +88,40 @@ def validate(name, d, errors, warnings):
             warnings.append(f"{name}: '{sect}' is empty")
 
 
+def norm(t):
+    return str(t or "").replace("’", "'").strip().lower()
+
+
+def resolve_playbook(pb, domains, overview, errors):
+    """Attach the actual do/don't card to each playbook evidence reference."""
+    by_key = {d["domain"]: d for d in domains}
+    for i, pr in enumerate(pb.get("principles", []), 1):
+        for ref in pr.get("evidence", []):
+            if ref["domain"] == "overview":
+                pools = [("do", overview.get("cross_cutting_dos", [])), ("dont", overview.get("cross_cutting_donts", []))]
+            elif ref["domain"] in by_key:
+                d = by_key[ref["domain"]]
+                pools = [("do", d.get("dos", [])), ("dont", d.get("donts", []))]
+            else:
+                errors.append(f"playbook: principle {i} cites unknown workflow '{ref['domain']}'")
+                continue
+            hit = [(k, x) for k, pool in pools for x in pool if norm(x.get("rule")).startswith(norm(ref["match"]))]
+            if not hit:
+                errors.append(f"playbook: principle {i} cites \"{ref['match']}\" but no {ref['domain']} card has that rule")
+            else:
+                ref["kind"], ref["item"] = hit[0]
+
+
 def load():
-    errors, warnings, domains, overview = [], [], [], {}
+    errors, warnings, domains, overview, playbook = [], [], [], {}, {}
     for p in sorted(RESEARCH.glob("*.json")):
         try:
             d = json.loads(p.read_text(encoding="utf-8"))
         except json.JSONDecodeError as ex:
             errors.append(f"{p.name}: not valid JSON ({ex})")
+            continue
+        if p.stem == "playbook":
+            playbook = d
             continue
         validate(p.stem, d, errors, warnings)
         if p.stem == "overview":
@@ -102,13 +129,14 @@ def load():
         else:
             domains.append(d)
     domains.sort(key=lambda d: (d.get("order", 999), d.get("title", "")))
+    resolve_playbook(playbook, domains, overview, errors)
     for w in warnings:
         print("warning:", w)
     if errors:
         for x in errors:
             print("ERROR:", x)
         sys.exit(f"\n{len(errors)} error(s): fix them and run again. Nothing was written.")
-    return domains, overview
+    return domains, overview, playbook
 
 
 # ---------------------------------------------------------------- rendering
@@ -178,6 +206,11 @@ class Page:
             for d in domains)
         return f'''
 <section class="panel" id="panel-overview" data-tab="overview" role="tabpanel" aria-labelledby="tab-overview">
+  <h3 class="sub">Start here</h3>
+  <ul class="tiles starts">
+    <li><a class="tile" href="#practice"><h4>Best practice: the playbook</h4><p>Five questions to ask before you start, how much checking each kind of task needs, and nine principles drawn from every case on this site.</p><span class="tile-n">Read the playbook →</span></a></li>
+    <li><a class="tile" href="hallucinations.html"><h4>Hallucination risk</h4><p>How often today’s models make things up, which kinds of work are riskiest, and how the tools compare.</p><span class="tile-n">See the risk page →</span></a></li>
+  </ul>
   <h3 class="sub">Pick a workflow</h3>
   <ul class="tiles">{tiles}</ul>
   <header class="panel-head">
@@ -190,6 +223,45 @@ class Page:
     <div><h3 class="sub sub-do">Do, whatever the job</h3><ul class="rules">{gdos}</ul></div>
     <div><h3 class="sub sub-dont">Don’t, whatever the job</h3><ul class="rules">{gdonts}</ul></div>
   </div>
+</section>'''
+
+    def playbook_panel(self, pb, domains):
+        titles = {d["domain"]: d.get("tab", d["title"]) for d in domains}
+        titles["overview"] = "Overview"
+        pre = "".join(f'<li class="card pre"><span class="pre-n">{i}</span><h4>{e(x["q"])}</h4><p>{e(x["hint"])}</p></li>'
+                      for i, x in enumerate(pb.get("preflight", []), 1))
+        ladder = "".join(f'<li class="card rung rung-{i}"><h4>{e(x["level"])}</h4><p class="muted">{e(x["examples"])}</p>'
+                         f'<p><b>Oversight.</b> {e(x["oversight"])}</p></li>'
+                         for i, x in enumerate(pb.get("ladder", []), 1))
+        principles = ""
+        for i, pr in enumerate(pb.get("principles", []), 1):
+            steps = "".join(f"<li>{e(t)}</li>" for t in pr.get("steps", []))
+            ev = ""
+            for ref in pr.get("evidence", []):
+                x, kind = ref["item"], ref["kind"]
+                src = x["source"]
+                self.sources.setdefault(src["url"], src)
+                ev += (f'<li class="ev ev-{kind}"><span class="mark" aria-hidden="true">{"✓" if kind == "do" else "✕"}</span>'
+                       f'<span><a class="ev-rule" href="#{e(ref["domain"])}">{e(x["rule"])}</a> '
+                       f'<span class="muted">· {e(titles.get(ref["domain"], ref["domain"]))} · </span>'
+                       f'<a class="ev-src" href="{e(src["url"])}" target="_blank" rel="noopener">{e(src.get("publisher"))}</a></span></li>')
+            principles += (f'<li class="card principle"><div class="pr-n">{i:02d}</div><div class="pr-body">'
+                           f'<h4>{e(pr["title"])}</h4><p>{e(pr["summary"])}</p>'
+                           f'<div class="pr-cols"><div><h5>In practice</h5><ul class="steps">{steps}</ul></div>'
+                           f'<div><h5>The evidence</h5><ul class="evs">{ev}</ul></div></div></div></li>')
+        return f'''
+<section class="panel" id="panel-practice" data-tab="practice" role="tabpanel" aria-labelledby="tab-practice">
+  <header class="panel-head">
+    <p class="eyebrow">{len(pb.get("principles", []))} principles · updated {nice_date(pb.get("updated"), long=True)}</p>
+    <h2>Best practice: the playbook</h2>
+    <p class="lede">{e(pb.get("intro"))}</p>
+  </header>
+  <h3 class="sub">Before you start: five questions</h3>
+  <ol class="preflight">{pre}</ol>
+  <h3 class="sub">Match the checking to the stakes</h3>
+  <ul class="ladder">{ladder}</ul>
+  <h3 class="sub">The principles</h3>
+  <ol class="principles">{principles}</ol>
 </section>'''
 
     def method_panel(self):
@@ -216,39 +288,31 @@ class Page:
 </section>'''
 
 
-def render(domains, ov):
+def render(domains, ov, pb):
     pg = Page()
-    panels = pg.overview_panel(ov, domains) + "".join(pg.domain_panel(d) for d in domains)
+    panels = pg.overview_panel(ov, domains) + (pg.playbook_panel(pb, domains) if pb else "") + "".join(pg.domain_panel(d) for d in domains)
     panels += pg.method_panel()  # last, so it lists every source
 
-    tabs = [("overview", "Overview")] + [(d["domain"], d["tab"]) for d in domains] + [("sources", "Sources")]
+    tabs = [("overview", "Overview")] + ([("practice", "Best practice")] if pb else []) + [(d["domain"], d["tab"]) for d in domains] + [("sources", "Sources")]
     tabbar = "".join(f'<a role="tab" id="tab-{e(k)}" href="#{e(k)}" aria-controls="panel-{e(k)}">{e(t)}</a>'
                      for k, t in tabs)
     updated = max([str(d.get("updated", "")) for d in domains] + [""])
     n = lambda key: sum(len(d.get(key, [])) for d in domains)
 
-    return (TEMPLATE
+    body = (GUIDE_BODY
             .replace("{{tabs}}", tabbar).replace("{{panels}}", panels)
             .replace("{{updated}}", nice_date(updated, long=True))
             .replace("{{n_domains}}", str(len(domains))).replace("{{n_uses}}", str(n("claude_uses")))
             .replace("{{n_dos}}", str(n("dos"))).replace("{{n_donts}}", str(n("donts")))
             .replace("{{n_sources}}", str(len(pg.sources))).replace("{{repo}}", REPO_URL)
             .replace("{{year}}", str(date.today().year)))
+    return shell("index.html", "AI at work: the do’s, the don’ts, and how Claude is really used",
+                 "A Springhead Data field guide: evidence-backed do’s and don’ts for using AI across research, software, "
+                 "law, healthcare, education, journalism, consulting and security, with real cases and how Claude is "
+                 "used in each workflow.", body, GUIDE_SCRIPT)
 
 
-TEMPLATE = r'''<!DOCTYPE html>
-<html lang="en-GB">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI at work: the do’s, the don’ts, and how Claude is really used · Springhead Data</title>
-<meta name="description" content="A Springhead Data field guide: evidence-backed do’s and don’ts for using AI across research, software, law, healthcare, education, journalism, consulting and security, with real cases and how Claude is used in each workflow.">
-<meta property="og:title" content="AI at work: the do’s, the don’ts, and how Claude is really used">
-<meta property="og:description" content="Evidence-backed do’s and don’ts for AI across eight kinds of work. A Springhead Data field guide.">
-<link rel="icon" type="image/png" href="brand/springhead-icon.png">
-<script>document.documentElement.classList.add('js')</script>
-<style>
-/* Springhead Data brand: ink #1D1D1B, teal #8FC9CB, blue #60B4D0, eggshell #EFF0E7;
+CSS = r"""/* Springhead Data brand: ink #1D1D1B, teal #8FC9CB, blue #60B4D0, eggshell #EFF0E7;
    derived deep blue #2A758E, muted #5F605B. Teal and blue are decorative and never carry text on light. */
 :root {
   --page:#EFF0E7; --surface:#FAFAF6; --ink:#1D1D1B; --ink2:#5F605B; --muted:#85867F; --line:#DCDDD2;
@@ -268,6 +332,32 @@ a { color:var(--accent); }
 .wrap { max-width:1120px; margin:0 auto; padding:0 24px; }
 .brandbar { display:flex; align-items:center; justify-content:space-between; gap:16px; padding-top:22px; padding-bottom:18px; border-bottom:1px solid var(--line); }
 .brandbar img { height:44px; width:auto; display:block; }
+.sitenav { display:flex; gap:4px; }
+.sitenav a { text-decoration:none; color:var(--ink2); font-size:.88rem; font-weight:600; padding:7px 12px; border-radius:8px; }
+.sitenav a:hover { color:var(--ink); background:var(--surface); }
+.sitenav a[aria-current="page"] { color:var(--ink); background:var(--surface); box-shadow:inset 0 -3px 0 var(--blue); }
+ol { list-style:none; margin:0; padding:0; }
+.preflight { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:12px; }
+.pre-n { font-size:1.6rem; font-weight:700; line-height:1; color:var(--teal); }
+.ladder { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+@media (max-width:820px) { .ladder { grid-template-columns:1fr; } }
+.rung { border-top:4px solid var(--teal); } .rung-2 { border-top-color:var(--blue); } .rung-3 { border-top-color:var(--accent); }
+.principles { display:flex; flex-direction:column; gap:14px; }
+.principle { flex-direction:row; gap:18px; padding:20px 22px; }
+.pr-n { font-size:2rem; font-weight:700; line-height:1; color:var(--teal); flex:none; width:2.2ch; }
+.pr-body { display:flex; flex-direction:column; gap:10px; flex:1; min-width:0; }
+.pr-body > h4 { font-size:1.15rem; }
+.pr-body > p { max-width:80ch; }
+.pr-cols { display:grid; grid-template-columns:1fr 1.3fr; gap:24px; margin-top:4px; }
+@media (max-width:820px) { .pr-cols { grid-template-columns:1fr; } .principle { flex-direction:column; gap:8px; } }
+h5 { margin:0 0 8px; font-size:.7rem; text-transform:uppercase; letter-spacing:.13em; color:var(--ink2); }
+.steps li { position:relative; padding-left:16px; margin:0 0 6px; font-size:.92rem; }
+.steps li::before { content:""; position:absolute; left:0; top:.6em; width:7px; height:3px; background:var(--teal); }
+.evs li { display:flex; gap:8px; align-items:baseline; margin:0 0 7px; font-size:.86rem; }
+.evs .mark { width:18px; height:18px; font-size:.62rem; transform:translateY(3px); }
+.ev-do .mark { background:var(--do-bg); color:var(--do); } .ev-dont .mark { background:var(--dont-bg); color:var(--dont); }
+.ev-rule { color:var(--ink); font-weight:600; text-decoration:none; } .ev-rule:hover { text-decoration:underline; }
+.ev-src { font-size:.8rem; }
 .eyebrow { text-transform:uppercase; letter-spacing:.13em; font-size:.72rem; font-weight:700; color:var(--accent); margin:0; }
 .hero { padding-top:44px; padding-bottom:32px; }
 h1 { font:700 clamp(2rem,4.6vw,3.2rem)/1.08 var(--sans); letter-spacing:-.02em; margin:.25em 0 .4em; max-width:20ch; }
@@ -283,7 +373,7 @@ h1 { font:700 clamp(2rem,4.6vw,3.2rem)/1.08 var(--sans); letter-spacing:-.02em; 
 .tabs a:hover { color:var(--ink); }
 .tabs a[aria-selected="true"] { color:var(--ink); font-weight:700; border-bottom-color:var(--blue); }
 .tabbar input { flex:none; width:170px; font:inherit; font-size:.88rem; padding:7px 12px; border-radius:8px; border:1px solid var(--line); background:var(--surface); color:var(--ink); }
-@media (max-width:760px) { .tabbar .wrap { flex-wrap:wrap; gap:0; } .tabs { flex:1 0 100%; } .tabbar input { width:100%; margin:10px 0 0; order:-1; } .brandbar .eyebrow { display:none; } }
+@media (max-width:760px) { .sitenav a { padding:6px 8px; font-size:.82rem; } .tabbar .wrap { flex-wrap:wrap; gap:0; } .tabs { flex:1 0 100%; } .tabbar input { width:100%; margin:10px 0 0; order:-1; } .brandbar .eyebrow { display:none; } }
 main { padding-top:36px; padding-bottom:56px; }
 .panel { padding-bottom:24px; }
 .js .panel { display:none; } .js .panel.on { display:block; }
@@ -335,20 +425,62 @@ a.cite:hover .cite-title { text-decoration:underline; }
 .searchnote { display:none; color:var(--ink2); font-size:.9rem; margin:0 0 18px; }
 .searching .searchnote { display:block; }
 .searching .tiles, .searching h3.sub:has(+ .tiles) { display:none; }
+.starts { margin-bottom:28px; } .starts .tile { border-top-color:var(--accent); }
 footer { border-top:1px solid var(--line); padding:26px 0 56px; color:var(--ink2); font-size:.86rem; }
 footer .wrap { display:flex; justify-content:space-between; align-items:flex-end; gap:24px; }
 footer p { margin:0 0 4px; max-width:640px; }
 footer img { height:32px; width:auto; display:block; flex:none; }
 @media (max-width:720px) { footer .wrap { flex-direction:column; align-items:flex-start; } }
+"""
+
+FOOTER = """
+<footer>
+  <div class="wrap">
+    <div>
+      <p><b>Springhead Data Analytics.</b> Research and design by Springhead Data. A living guide, added to over time: suggest a case or correction on <a href="{{repo}}/issues">GitHub</a>.</p>
+      <p>Text and data <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT · the Springhead Data name and logo are not covered by either licence. Not affiliated with Anthropic.</p>
+    </div>
+    <img class="mk-light" src="brand/springhead-logo.png" alt=""><img class="mk-dark" src="brand/springhead-logo-light.png" alt="">
+  </div>
+</footer>"""
+
+PAGES = [("index.html", "Field guide"), ("hallucinations.html", "Hallucination risk")]
+BUILT_PAGES = {"index.html"}  # pages added here as they are built, so the nav never links to a missing page
+
+
+def shell(filename, title, description, body, script="", extra_css=""):
+    current = ' aria-current="page"'
+    nav = "".join(f'<a href="{f}"{current if f == filename else ""}>{e(t)}</a>'
+                  for f, t in PAGES if f in BUILT_PAGES or f == filename)
+    return f"""<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(title)} · Springhead Data</title>
+<meta name="description" content="{e(description)}">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(description)}">
+<link rel="icon" type="image/png" href="brand/springhead-icon.png">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+{CSS}{extra_css}
 </style>
 </head>
 <body>
 <div class="wrap brandbar">
-  <a href="#overview" aria-label="Springhead Data"><img class="mk-light" src="brand/springhead-logo.png" alt="Springhead Data Analytics"><img class="mk-dark" src="brand/springhead-logo-light.png" alt="Springhead Data Analytics"></a>
-  <span class="eyebrow">A field guide · updated {{updated}}</span>
+  <a href="index.html" aria-label="Springhead Data"><img class="mk-light" src="brand/springhead-logo.png" alt="Springhead Data Analytics"><img class="mk-dark" src="brand/springhead-logo-light.png" alt="Springhead Data Analytics"></a>
+  <nav class="sitenav" aria-label="Pages">{nav}</nav>
 </div>
+{body}
+{FOOTER.replace("{{repo}}", REPO_URL)}
+{script}
+</body>
+</html>
+"""
 
-<header class="wrap hero">
+
+GUIDE_BODY = r"""<header class="wrap hero">
   <p class="eyebrow">Springhead Data · AI in practice</p>
   <h1>AI at work: the do’s, the don’ts, and how Claude is really used</h1>
   <p class="dek">Pick a kind of work to see what people are actually doing with Claude, the habits that pay off, and the mistakes that made the news. Every point links to a paper, policy, report or news story.</p>
@@ -373,17 +505,9 @@ footer img { height:32px; width:auto; display:block; flex:none; }
   {{panels}}
 </main>
 
-<footer>
-  <div class="wrap">
-    <div>
-      <p><b>Springhead Data Analytics.</b> Research and design by Springhead Data. A living guide, added to over time: suggest a case or correction on <a href="{{repo}}/issues">GitHub</a>.</p>
-      <p>Text and data <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT · the Springhead Data name and logo are not covered by either licence. Not affiliated with Anthropic.</p>
-    </div>
-    <img class="mk-light" src="brand/springhead-logo.png" alt=""><img class="mk-dark" src="brand/springhead-logo-light.png" alt="">
-  </div>
-</footer>
+"""
 
-<script>
+GUIDE_SCRIPT = r"""<script>
 (() => {
   const root = document.documentElement;
   const panels = [...document.querySelectorAll('.panel')];
@@ -433,11 +557,32 @@ footer img { height:32px; width:auto; display:block; flex:none; }
   q.addEventListener('input', search);
 })();
 </script>
-</body>
-</html>
-'''
+"""
+
+def build_hallucinations(bench, tasks):
+    import hallucinations as hp
+    pg = Page()
+    helpers = {"e": e, "cite": pg.cite, "nice_date": nice_date, "repo": REPO_URL,
+               "register": lambda src: pg.sources.setdefault(src["url"], src)}
+    body, script = hp.render(bench, tasks, helpers)
+    html_out = shell("hallucinations.html", "Hallucination risk: which models, and which work",
+                     "How often AI models make things up, across the main benchmarks and by kind of work: legal citations, "
+                     "references, medical answers, news, code and more. A Springhead Data guide.",
+                     body, script, extra_css=hp.CSS)
+    (OUT.parent / "hallucinations.html").write_text(html_out, encoding="utf-8")
+    return len(bench["benchmarks"]), len(tasks["tasks"])
+
 
 if __name__ == "__main__":
-    domains, overview = load()
-    OUT.write_text(render(domains, overview), encoding="utf-8")
+    import hallucinations as hp
+    bench, tasks = hp.load()
+    if bench and tasks:
+        BUILT_PAGES.add("hallucinations.html")
+    domains, overview, playbook = load()
+    OUT.write_text(render(domains, overview, playbook), encoding="utf-8")
     print(f"wrote {OUT.relative_to(ROOT)}: {len(domains)} workflow tabs")
+    if bench and tasks:
+        nb, nt = build_hallucinations(bench, tasks)
+        print(f"wrote docs/hallucinations.html: {nb} benchmarks, {nt} kinds of work")
+    else:
+        print("skipped docs/hallucinations.html: research/hallucination/ data not found")

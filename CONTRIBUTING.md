@@ -62,3 +62,22 @@ Aim for 4–6 items in each of `claude_uses`, `dos` and `donts`. The build picks
 ## Suggesting without editing
 
 Open an issue with the link and a sentence on which workflow it belongs to.
+
+## The best-practice playbook
+
+`research/playbook.json` holds the Best practice tab: the pre-flight questions, the oversight ladder and the principles. Each principle's `evidence` points to existing do/don't cards by workflow and rule text:
+
+```json
+{"domain": "law", "match": "Don't file citations you have not read yourself"}
+```
+
+`match` only needs to be the start of the rule. If a rule is renamed or removed, the build stops and names the broken reference. Use `"domain": "overview"` for the cross-cutting rules.
+
+## The hallucination risk page
+
+`docs/hallucinations.html` is built from two files in `research/hallucination/`:
+
+- `benchmarks.json` holds the model leaderboards. Each benchmark has `results` (model, lab, value), its metric, whether lower is better, a data date, caveats and a source. To refresh a benchmark, update its `results` and `data_date`. Which benchmarks are charted, and in which group, is set in `GROUPS` at the top of `hallucinations.py`; any others appear under "More benchmarks".
+- `tasks.json` holds error rates by kind of work. Each task has `cost_of_error` (high/medium/low), `detectability` (hard/moderate/easy), a reason for each, and `findings` (tool, `lab`, `rate_low`/`rate_high` as numbers, `rate_text`, metric, sample, source). Use `lab` values from: OpenAI, Anthropic, Google, Microsoft, Perplexity, xAI, Meta, DeepSeek, Specialist, Multiple, Human. Set the rates to `null` for figures that aren't error rates; they're listed but not scored.
+
+The risk ranking is computed from those fields. The method is explained on the page.

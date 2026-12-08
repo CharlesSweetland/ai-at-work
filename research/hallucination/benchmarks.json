@@ -1,0 +1,1156 @@
+{
+ "as_of": "2026-12",
+ "benchmarks": [
+  {
+   "key": "vectara-hhem",
+   "name": "Vectara Hallucination Leaderboard (HHEM-2.3, new dataset)",
+   "what_it_measures": "Each model is asked to summarise a document using only the facts in it, and Vectara's HHEM-2.3 detector checks whether the summary adds anything the source does not support. It measures faithfulness to a supplied text, not general knowledge.",
+   "task_type": "grounded summarisation",
+   "metric": "Hallucination rate (% of summaries containing content not supported by the source document)",
+   "lower_is_better": true,
+   "data_date": "2026-11-30",
+   "source": {
+    "title": "Hallucination Leaderboard (README)",
+    "publisher": "Vectara",
+    "date": "2026-11-30",
+    "url": "https://github.com/vectara/hallucination-leaderboard",
+    "type": "leaderboard"
+   },
+   "caveats": "This is the harder dataset introduced in November 2025 (over 7,700 articles of up to about 32K tokens, replacing a 1,000-article set), so rates are higher than on the old board and must not be compared with pre-November-2025 figures. Only documents every model summarised are scored, and the newest releases (e.g. Claude Fable 5.2, GPT-6.2, Gemini 4 Neon/Carbon) were not yet listed.",
+   "results": [
+    {
+     "model": "antgroup/finix_s1_32b",
+     "lab": "Ant Group",
+     "value": 1.8,
+     "note": "Lowest rate on the board; answer rate 99.5%"
+    },
+    {
+     "model": "google/gemini-2.5-flash-lite",
+     "lab": "Google",
+     "value": 3.3,
+     "note": "Answer rate 99.5%"
+    },
+    {
+     "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+     "lab": "Meta",
+     "value": 4.1,
+     "note": "Answer rate 99.5%"
+    },
+    {
+     "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+     "lab": "DeepSeek",
+     "value": 4.2,
+     "note": "Answer rate 99.9%"
+    },
+    {
+     "model": "xai-org/grok-3",
+     "lab": "xAI",
+     "value": 5.8,
+     "note": "Answer rate 93.0%"
+    },
+    {
+     "model": "openai/gpt-6-sol",
+     "lab": "OpenAI",
+     "value": 6.5,
+     "note": "Answer rate 100.0%"
+    },
+    {
+     "model": "meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8",
+     "lab": "Meta",
+     "value": 8.2,
+     "note": "Answer rate 100.0%"
+    },
+    {
+     "model": "deepseek-ai/DeepSeek-V4-Pro",
+     "lab": "DeepSeek",
+     "value": 8.6,
+     "note": "Answer rate 97.2%"
+    },
+    {
+     "model": "openai/gpt-6-astra",
+     "lab": "OpenAI",
+     "value": 8.7,
+     "note": "Answer rate 100.0%"
+    },
+    {
+     "model": "openai/gpt-4o-2024-08-06",
+     "lab": "OpenAI",
+     "value": 9.6,
+     "note": "Older model for context; answer rate 93.8%"
+    },
+    {
+     "model": "anthropic/claude-haiku-4-5-20251001",
+     "lab": "Anthropic",
+     "value": 9.8,
+     "note": "Answer rate 99.5%"
+    },
+    {
+     "model": "anthropic/claude-opus-5-5",
+     "lab": "Anthropic",
+     "value": 9.9,
+     "note": "Newest Claude listed; answer rate 99.7%"
+    },
+    {
+     "model": "qwen/qwen3.6-27b",
+     "lab": "Alibaba",
+     "value": 9.9,
+     "note": "Answer rate 99.8%"
+    },
+    {
+     "model": "google/gemini-3.1-pro-preview",
+     "lab": "Google",
+     "value": 10.4,
+     "note": "Answer rate 99.4%"
+    },
+    {
+     "model": "anthropic/claude-opus-4-7",
+     "lab": "Anthropic",
+     "value": 12.0,
+     "note": "Answer rate 98.0%"
+    },
+    {
+     "model": "google/gemini-4-argon",
+     "lab": "Google",
+     "value": 12.1,
+     "note": "Newest Gemini listed; answer rate 99.1%"
+    },
+    {
+     "model": "qwen/qwen3.8-flash",
+     "lab": "Alibaba",
+     "value": 13.3,
+     "note": "Answer rate 99.9%"
+    },
+    {
+     "model": "mistralai/mistral-3-large-2512",
+     "lab": "Mistral",
+     "value": 14.5,
+     "note": "Answer rate 98.8%"
+    },
+    {
+     "model": "xai-org/grok-4-1-fast-reasoning",
+     "lab": "xAI",
+     "value": 19.2,
+     "note": "Newest Grok listed; answer rate 99.7%"
+    },
+    {
+     "model": "openai/o3-pro",
+     "lab": "OpenAI",
+     "value": 23.3,
+     "note": "Reasoning model; answer rate 100.0%"
+    }
+   ]
+  },
+  {
+   "key": "aa-omniscience-hallucination",
+   "name": "Artificial Analysis AA-Omniscience v1.1: hallucination rate",
+   "what_it_measures": "About 3,000 hard, closed-book factual questions across six domains. The hallucination rate is how often a model gives a wrong answer when it should have said it did not know: incorrect answers as a share of all responses that were not correct.",
+   "task_type": "open factual recall",
+   "metric": "Hallucination rate (% of non-correct responses that were confidently wrong rather than abstentions)",
+   "lower_is_better": true,
+   "data_date": "2026-12-08",
+   "source": {
+    "title": "AA-Omniscience: Knowledge and Hallucination Benchmark",
+    "publisher": "Artificial Analysis",
+    "date": "2026-12",
+    "url": "https://artificialanalysis.ai/evaluations/omniscience",
+    "type": "leaderboard"
+   },
+   "caveats": "Values are the site's underlying figures rounded to one decimal place (the charts may show whole numbers), taken from the live page on 8 Dec 2026 for its default selection of current models. The rate ignores how much a model knows: a model that abstains a lot scores well here even with modest accuracy, so read it alongside accuracy and the Omniscience Index.",
+   "results": [
+    {
+     "model": "Gemini 4 Hydrogen (xhigh)",
+     "lab": "Google",
+     "value": 8.5,
+     "note": "Accuracy 50.5%, attempt rate 56.0%; Omniscience Index 46.3"
+    },
+    {
+     "model": "Gemini 4 Carbon (high)",
+     "lab": "Google",
+     "value": 11.4,
+     "note": "Accuracy 58.3%, attempt rate 64.3%; Omniscience Index 53.5"
+    },
+    {
+     "model": "Gemini 4 Neon (xhigh)",
+     "lab": "Google",
+     "value": 14.4,
+     "note": "Accuracy 60.5%, attempt rate 67.5%; Omniscience Index 54.8"
+    },
+    {
+     "model": "Muse Wonder Full (max)",
+     "lab": "Meta",
+     "value": 17.6,
+     "note": "Accuracy 41.0%, attempt rate 52.7%; Omniscience Index 30.6"
+    },
+    {
+     "model": "Grok 4.7 (xhigh)",
+     "lab": "xAI",
+     "value": 20.0,
+     "note": "Accuracy 42.7%, attempt rate 55.7%; creator shown as SpaceXAI on the page; Omniscience Index 31.2"
+    },
+    {
+     "model": "Mistral Large 4 (high)",
+     "lab": "Mistral",
+     "value": 28.2,
+     "note": "Accuracy 26.0%, attempt rate 48.8%; Omniscience Index 5.1"
+    },
+    {
+     "model": "Qwen4 Max",
+     "lab": "Alibaba",
+     "value": 28.4,
+     "note": "Accuracy 43.7%, attempt rate 62.1%; Omniscience Index 27.7"
+    },
+    {
+     "model": "Claude Haiku 5.5 (max)",
+     "lab": "Anthropic",
+     "value": 34.2,
+     "note": "Accuracy 34.7%, attempt rate 60.0%; Omniscience Index 12.3"
+    },
+    {
+     "model": "GPT-6.1 Terra (max)",
+     "lab": "OpenAI",
+     "value": 34.5,
+     "note": "Accuracy 47.6%, attempt rate 68.4%; Omniscience Index 29.6"
+    },
+    {
+     "model": "Kimi K3.1 Pro",
+     "lab": "Moonshot AI",
+     "value": 37.3,
+     "note": "Accuracy 48.9%, attempt rate 69.8%; Omniscience Index 29.9"
+    },
+    {
+     "model": "Claude Sonnet 5.5 (max)",
+     "lab": "Anthropic",
+     "value": 43.3,
+     "note": "Accuracy 51.5%, attempt rate 76.3%; Omniscience Index 30.5"
+    },
+    {
+     "model": "Claude Opus 5.5 (max)",
+     "lab": "Anthropic",
+     "value": 50.3,
+     "note": "Accuracy 65.5%, attempt rate 86.7%; Omniscience Index 48.1"
+    },
+    {
+     "model": "GPT-6.2 Sol (max)",
+     "lab": "OpenAI",
+     "value": 55.4,
+     "note": "Accuracy 61.6%, attempt rate 85.4%; Omniscience Index 40.4"
+    },
+    {
+     "model": "GPT-6.2 Astra (max)",
+     "lab": "OpenAI",
+     "value": 59.1,
+     "note": "Accuracy 68.6%, attempt rate 89.9%; Omniscience Index 50.0"
+    },
+    {
+     "model": "Claude Fable 5.2 (max)",
+     "lab": "Anthropic",
+     "value": 59.3,
+     "note": "Accuracy 79.1%, attempt rate 94.8%; Omniscience Index 66.8"
+    },
+    {
+     "model": "DeepSeek V4.1 Flash 1017 (max)",
+     "lab": "DeepSeek",
+     "value": 64.1,
+     "note": "Accuracy 39.6%, attempt rate 82.5%; Omniscience Index 0.9"
+    },
+    {
+     "model": "GPT-6 Luna (max)",
+     "lab": "OpenAI",
+     "value": 79.3,
+     "note": "Accuracy 39.6%, attempt rate 90.4%; Omniscience Index -8.3"
+    },
+    {
+     "model": "Tencent Hy4",
+     "lab": "Tencent",
+     "value": 89.1,
+     "note": "Accuracy 50.0%, attempt rate 97.2%; Omniscience Index 5.4"
+    }
+   ]
+  },
+  {
+   "key": "aa-omniscience-index",
+   "name": "Artificial Analysis AA-Omniscience v1.1: Omniscience Index (net score)",
+   "what_it_measures": "The same question set, scored as correct answers minus incorrect answers, with no penalty for abstaining. It rewards knowing things and penalises bluffing, on a scale from -100 to 100.",
+   "task_type": "open factual recall",
+   "metric": "AA-Omniscience Index / Net Score (-100 to 100; 0 = as many right as wrong)",
+   "lower_is_better": false,
+   "data_date": "2026-12-08",
+   "source": {
+    "title": "AA-Omniscience: Knowledge and Hallucination Benchmark",
+    "publisher": "Artificial Analysis",
+    "date": "2026-12",
+    "url": "https://artificialanalysis.ai/evaluations/omniscience",
+    "type": "leaderboard"
+   },
+   "caveats": "The v1.1 set has 3,000 questions, down from 6,000 in the original paper, so scores are not comparable with the November 2025 launch figures. Values rounded to one decimal place from the live page on 8 Dec 2026.",
+   "results": [
+    {
+     "model": "Claude Fable 5.2 (max)",
+     "lab": "Anthropic",
+     "value": 66.8,
+     "note": "Hallucination rate 59.3%, accuracy 79.1%"
+    },
+    {
+     "model": "Gemini 4 Neon (xhigh)",
+     "lab": "Google",
+     "value": 54.8,
+     "note": "Hallucination rate 14.4%, accuracy 60.5%"
+    },
+    {
+     "model": "Gemini 4 Carbon (high)",
+     "lab": "Google",
+     "value": 53.5,
+     "note": "Hallucination rate 11.4%, accuracy 58.3%"
+    },
+    {
+     "model": "GPT-6.2 Astra (max)",
+     "lab": "OpenAI",
+     "value": 50.0,
+     "note": "Hallucination rate 59.1%, accuracy 68.6%"
+    },
+    {
+     "model": "Claude Opus 5.5 (max)",
+     "lab": "Anthropic",
+     "value": 48.1,
+     "note": "Hallucination rate 50.3%, accuracy 65.5%"
+    },
+    {
+     "model": "Gemini 4 Hydrogen (xhigh)",
+     "lab": "Google",
+     "value": 46.3,
+     "note": "Hallucination rate 8.5%, accuracy 50.5%"
+    },
+    {
+     "model": "GPT-6.2 Sol (max)",
+     "lab": "OpenAI",
+     "value": 40.4,
+     "note": "Hallucination rate 55.4%, accuracy 61.6%"
+    },
+    {
+     "model": "Grok 4.7 (xhigh)",
+     "lab": "xAI",
+     "value": 31.2,
+     "note": "Hallucination rate 20.0%, accuracy 42.7%; creator shown as SpaceXAI on the page"
+    },
+    {
+     "model": "Muse Wonder Full (max)",
+     "lab": "Meta",
+     "value": 30.6,
+     "note": "Hallucination rate 17.6%, accuracy 41.0%"
+    },
+    {
+     "model": "Claude Sonnet 5.5 (max)",
+     "lab": "Anthropic",
+     "value": 30.5,
+     "note": "Hallucination rate 43.3%, accuracy 51.5%"
+    },
+    {
+     "model": "Kimi K3.1 Pro",
+     "lab": "Moonshot AI",
+     "value": 29.9,
+     "note": "Hallucination rate 37.3%, accuracy 48.9%"
+    },
+    {
+     "model": "GPT-6.1 Terra (max)",
+     "lab": "OpenAI",
+     "value": 29.6,
+     "note": "Hallucination rate 34.5%, accuracy 47.6%"
+    },
+    {
+     "model": "Qwen4 Max",
+     "lab": "Alibaba",
+     "value": 27.7,
+     "note": "Hallucination rate 28.4%, accuracy 43.7%"
+    },
+    {
+     "model": "Claude Haiku 5.5 (max)",
+     "lab": "Anthropic",
+     "value": 12.3,
+     "note": "Hallucination rate 34.2%, accuracy 34.7%"
+    },
+    {
+     "model": "Tencent Hy4",
+     "lab": "Tencent",
+     "value": 5.4,
+     "note": "Hallucination rate 89.1%, accuracy 50.0%"
+    },
+    {
+     "model": "Mistral Large 4 (high)",
+     "lab": "Mistral",
+     "value": 5.1,
+     "note": "Hallucination rate 28.2%, accuracy 26.0%"
+    },
+    {
+     "model": "DeepSeek V4.1 Flash 1017 (max)",
+     "lab": "DeepSeek",
+     "value": 0.9,
+     "note": "Hallucination rate 64.1%, accuracy 39.6%"
+    },
+    {
+     "model": "GPT-6 Luna (max)",
+     "lab": "OpenAI",
+     "value": -8.3,
+     "note": "Hallucination rate 79.3%, accuracy 39.6%"
+    }
+   ]
+  },
+  {
+   "key": "simpleqa-verified-epoch",
+   "name": "SimpleQA Verified (Epoch AI runs)",
+   "what_it_measures": "1,000 short fact-seeking questions with a single correct answer (a date, name, number or place), answered from memory without search. Google DeepMind built it in 2025 by cleaning up OpenAI's SimpleQA.",
+   "task_type": "open factual recall",
+   "metric": "Accuracy (% of all 1,000 questions answered correctly)",
+   "lower_is_better": false,
+   "data_date": "2026-12-08",
+   "source": {
+    "title": "SimpleQA Verified (benchmark hub and data export)",
+    "publisher": "Epoch AI",
+    "date": "2026-12",
+    "url": "https://epoch.ai/benchmarks/simpleqa-verified",
+    "type": "leaderboard"
+   },
+   "caveats": "Since 27 August 2026 Epoch adds an instruction telling models to guess rather than abstain, so this measures recall, not caution; wrong answers are not penalised and incorrect/not-attempted rates are not published. Epoch reports plain accuracy, whereas Google's official leaderboard uses an F1-style score, so the two sets of numbers differ.",
+   "results": [
+    {
+     "model": "Claude Fable 5.2",
+     "lab": "Anthropic",
+     "value": 94.0,
+     "note": "max effort; Epoch id claude-fable-5-2_max; run 2026-11-06"
+    },
+    {
+     "model": "GPT-6.2 Astra",
+     "lab": "OpenAI",
+     "value": 78.5,
+     "note": "max; run 2026-10-27"
+    },
+    {
+     "model": "Gemini 4 Carbon",
+     "lab": "Google",
+     "value": 77.7,
+     "note": "high; run 2026-11-02"
+    },
+    {
+     "model": "Gemini 4 Neon",
+     "lab": "Google",
+     "value": 75.2,
+     "note": "xhigh; run 2026-11-19"
+    },
+    {
+     "model": "Claude Opus 5.5",
+     "lab": "Anthropic",
+     "value": 72.2,
+     "note": "max; run 2026-09-22"
+    },
+    {
+     "model": "Gemini 4 Hydrogen",
+     "lab": "Google",
+     "value": 70.9,
+     "note": "xhigh; run 2026-11-13"
+    },
+    {
+     "model": "GPT-6.2 Sol",
+     "lab": "OpenAI",
+     "value": 70.8,
+     "note": "max; run 2026-11-27"
+    },
+    {
+     "model": "GPT-5.5",
+     "lab": "OpenAI",
+     "value": 63.0,
+     "note": "xhigh; run 2026-08-27"
+    },
+    {
+     "model": "Kimi K3.1 Pro",
+     "lab": "Moonshot AI",
+     "value": 62.2,
+     "note": "max; run 2026-11-06"
+    },
+    {
+     "model": "Muse Spark 1.2",
+     "lab": "Meta",
+     "value": 60.3,
+     "note": "xhigh; run 2026-08-27"
+    },
+    {
+     "model": "Grok 4.7",
+     "lab": "xAI",
+     "value": 56.0,
+     "note": "xhigh; run 2026-09-22"
+    },
+    {
+     "model": "Qwen4 Max",
+     "lab": "Alibaba",
+     "value": 54.1,
+     "note": "xhigh; run 2026-11-20"
+    },
+    {
+     "model": "DeepSeek V4 Pro 0813",
+     "lab": "DeepSeek",
+     "value": 52.9,
+     "note": "max; run 2026-08-27"
+    },
+    {
+     "model": "GPT-5",
+     "lab": "OpenAI",
+     "value": 50.1,
+     "note": "high; run 2026-08-27"
+    },
+    {
+     "model": "o3",
+     "lab": "OpenAI",
+     "value": 49.4,
+     "note": "high; reasoning model, April 2025; run 2026-08-27"
+    },
+    {
+     "model": "Claude Sonnet 5.5",
+     "lab": "Anthropic",
+     "value": 46.5,
+     "note": "max; run 2026-09-29"
+    },
+    {
+     "model": "GPT-4o (2024-08-06)",
+     "lab": "OpenAI",
+     "value": 26.0,
+     "note": "Older model for context; run 2026-08-31"
+    },
+    {
+     "model": "Claude Haiku 5.5",
+     "lab": "Anthropic",
+     "value": 23.8,
+     "note": "max; run 2026-10-09"
+    },
+    {
+     "model": "Mistral Large 4",
+     "lab": "Mistral",
+     "value": 20.0,
+     "note": "high; run 2026-10-09 (open-weights release scored 22.4%)"
+    }
+   ]
+  },
+  {
+   "key": "simpleqa-verified-kaggle",
+   "name": "SimpleQA Verified (official Google DeepMind leaderboard on Kaggle)",
+   "what_it_measures": "The same 1,000 short factual questions, scored by Google DeepMind's official harness. Higher scores mean more correct short answers from the model's own memory.",
+   "task_type": "open factual recall",
+   "metric": "Leaderboard score (%), the benchmark paper's headline F1 metric combining overall accuracy and accuracy on attempted questions",
+   "lower_is_better": false,
+   "data_date": "2026-11-19",
+   "source": {
+    "title": "SimpleQA Verified Leaderboard",
+    "publisher": "Google DeepMind / Kaggle",
+    "date": "2026-11-19",
+    "url": "https://www.kaggle.com/benchmarks/deepmind/simpleqa-verified",
+    "type": "leaderboard"
+   },
+   "caveats": "The leaderboard page does not restate the metric; the F1 definition comes from the SimpleQA Verified paper (arXiv 2509.07968). Some models appear on the board without a rank and are excluded here; several newer models (e.g. Claude Fable 5.2, GPT-6.2, Gemini 4 Neon) are not yet listed.",
+   "results": [
+    {
+     "model": "Gemini 3.1 Pro Preview",
+     "lab": "Google",
+     "value": 77.5,
+     "note": "Rank 1; ±2.6"
+    },
+    {
+     "model": "GPT-6 Astra",
+     "lab": "OpenAI",
+     "value": 75.8,
+     "note": "±2.6"
+    },
+    {
+     "model": "Gemini 4 Argon",
+     "lab": "Google",
+     "value": 75.6,
+     "note": "±2.6"
+    },
+    {
+     "model": "GPT-6.1 Sol",
+     "lab": "OpenAI",
+     "value": 73.8,
+     "note": "±2.8"
+    },
+    {
+     "model": "GPT-6 Sol",
+     "lab": "OpenAI",
+     "value": 64.4,
+     "note": "±3.0"
+    },
+    {
+     "model": "Claude Opus 5",
+     "lab": "Anthropic",
+     "value": 63.3,
+     "note": "±3.2"
+    },
+    {
+     "model": "Grok 4.7",
+     "lab": "xAI",
+     "value": 59.4,
+     "note": "±3.2"
+    },
+    {
+     "model": "Qwen 3 235B A22B Thinking",
+     "lab": "Alibaba",
+     "value": 53.7,
+     "note": "Listed under QwenLM; ±3.4"
+    },
+    {
+     "model": "Claude Opus 4.6",
+     "lab": "Anthropic",
+     "value": 45.2,
+     "note": "±3.1"
+    },
+    {
+     "model": "Claude Sonnet 5.5",
+     "lab": "Anthropic",
+     "value": 44.7,
+     "note": "±3.2"
+    },
+    {
+     "model": "DeepSeek V4.1 Flash 1017",
+     "lab": "DeepSeek",
+     "value": 43.1,
+     "note": "±3.0"
+    },
+    {
+     "model": "DeepSeek-V3",
+     "lab": "DeepSeek",
+     "value": 27.4,
+     "note": "±3.1"
+    },
+    {
+     "model": "Claude Haiku 5.5",
+     "lab": "Anthropic",
+     "value": 23.9,
+     "note": "±3.0"
+    },
+    {
+     "model": "Mistral Large 2",
+     "lab": "Mistral",
+     "value": 22.3,
+     "note": "±2.6"
+    },
+    {
+     "model": "o4 mini",
+     "lab": "OpenAI",
+     "value": 21.2,
+     "note": "Reasoning model; ±2.6"
+    },
+    {
+     "model": "gpt-oss-120b",
+     "lab": "OpenAI",
+     "value": 13.1,
+     "note": "Open-weights; ±2.1"
+    },
+    {
+     "model": "GPT-4o mini",
+     "lab": "OpenAI",
+     "value": 9.1,
+     "note": "Older model for context; ±1.9"
+    }
+   ]
+  },
+  {
+   "key": "facts-suite",
+   "name": "FACTS Benchmark Suite (Google DeepMind & Kaggle)",
+   "what_it_measures": "An average of four factuality tests: answering from internal knowledge (Parametric), using web search correctly (Search), answering about images (Multimodal) and sticking to a supplied document (Grounding).",
+   "task_type": "mixed",
+   "metric": "FACTS score (% average across the four sub-benchmarks)",
+   "lower_is_better": false,
+   "data_date": "2026-12-04",
+   "source": {
+    "title": "FACTS Benchmark Suite Leaderboard",
+    "publisher": "Google DeepMind / Kaggle",
+    "date": "2026-12-04",
+    "url": "https://www.kaggle.com/benchmarks/google/facts",
+    "type": "leaderboard"
+   },
+   "caveats": "Run and hosted by Google, whose own models top the board; only models with results on all four parts get an average, so Claude Fable 5.2 is absent. A composite score hides large differences between the sub-tests.",
+   "results": [
+    {
+     "model": "Gemini 4 Neon",
+     "lab": "Google",
+     "value": 81.0
+    },
+    {
+     "model": "Gemini 4 Carbon",
+     "lab": "Google",
+     "value": 78.4
+    },
+    {
+     "model": "GPT-6 Astra",
+     "lab": "OpenAI",
+     "value": 78.1
+    },
+    {
+     "model": "GPT-6.2 Sol",
+     "lab": "OpenAI",
+     "value": 78.1
+    },
+    {
+     "model": "Gemini 4 Hydrogen",
+     "lab": "Google",
+     "value": 78.0
+    },
+    {
+     "model": "GPT-6.2 Astra",
+     "lab": "OpenAI",
+     "value": 77.7
+    },
+    {
+     "model": "GPT-6.1 Sol",
+     "lab": "OpenAI",
+     "value": 76.8
+    },
+    {
+     "model": "GPT-6.1 Terra",
+     "lab": "OpenAI",
+     "value": 74.1
+    },
+    {
+     "model": "Gemini 4 Argon",
+     "lab": "Google",
+     "value": 72.4
+    },
+    {
+     "model": "Gemini 3.1 Pro Preview",
+     "lab": "Google",
+     "value": 69.1
+    },
+    {
+     "model": "Claude Opus 5.5",
+     "lab": "Anthropic",
+     "value": 66.5
+    },
+    {
+     "model": "GPT-6 Luna",
+     "lab": "OpenAI",
+     "value": 64.8
+    },
+    {
+     "model": "Grok 4.7",
+     "lab": "xAI",
+     "value": 62.3
+    },
+    {
+     "model": "Qwen 3.8 Max",
+     "lab": "Alibaba",
+     "value": 60.3,
+     "note": "Listed under QwenLM"
+    },
+    {
+     "model": "Claude Sonnet 5.5",
+     "lab": "Anthropic",
+     "value": 58.7
+    },
+    {
+     "model": "Gemma 4 31B",
+     "lab": "Google",
+     "value": 50.1,
+     "note": "Open-weights"
+    },
+    {
+     "model": "Claude Haiku 5.5",
+     "lab": "Anthropic",
+     "value": 47.3
+    }
+   ]
+  },
+  {
+   "key": "facts-grounding",
+   "name": "FACTS Grounding (Google DeepMind & Kaggle)",
+   "what_it_measures": "Models answer long-form requests about a document supplied in the prompt, and automated LLM judges check that the answer is supported by that document and addresses the request.",
+   "task_type": "grounded long-form",
+   "metric": "Score (% of responses judged accurate and grounded; overall score across the private and public sets)",
+   "lower_is_better": false,
+   "data_date": "2026-11-20",
+   "source": {
+    "title": "FACTS Grounding Leaderboard",
+    "publisher": "Google DeepMind / Kaggle",
+    "date": "2026-11-20",
+    "url": "https://www.kaggle.com/benchmarks/google/facts-grounding",
+    "type": "leaderboard"
+   },
+   "caveats": "Judged by LLMs rather than people, and results come with roughly ±2 percentage-point margins, so close scores are effectively ties. Grounding results can rank models very differently from open-recall tests.",
+   "results": [
+    {
+     "model": "GPT-6.1 Terra",
+     "lab": "OpenAI",
+     "value": 84.2,
+     "note": "Rank 1; ±1.7"
+    },
+    {
+     "model": "GPT-6 Sol",
+     "lab": "OpenAI",
+     "value": 83.3,
+     "note": "±1.8"
+    },
+    {
+     "model": "Gemini 4 Neon",
+     "lab": "Google",
+     "value": 81.6,
+     "note": "±1.8"
+    },
+    {
+     "model": "GPT-6 Astra",
+     "lab": "OpenAI",
+     "value": 80.1,
+     "note": "±1.9"
+    },
+    {
+     "model": "Gemini 4 Hydrogen",
+     "lab": "Google",
+     "value": 78.7,
+     "note": "±1.9"
+    },
+    {
+     "model": "GPT-6.2 Sol",
+     "lab": "OpenAI",
+     "value": 78.0,
+     "note": "±2.0"
+    },
+    {
+     "model": "Gemma 4 26B A4B",
+     "lab": "Google",
+     "value": 77.8,
+     "note": "Small open-weights model; ±2.0"
+    },
+    {
+     "model": "Gemini 4 Carbon",
+     "lab": "Google",
+     "value": 77.2,
+     "note": "±2.0"
+    },
+    {
+     "model": "GPT-6.2 Astra",
+     "lab": "OpenAI",
+     "value": 75.1,
+     "note": "±2.0"
+    },
+    {
+     "model": "Qwen 3.8 Max",
+     "lab": "Alibaba",
+     "value": 73.8,
+     "note": "Listed under QwenLM; ±2.1"
+    },
+    {
+     "model": "Gemini 4 Argon",
+     "lab": "Google",
+     "value": 73.4,
+     "note": "±2.1"
+    },
+    {
+     "model": "Grok 4.7",
+     "lab": "xAI",
+     "value": 68.6,
+     "note": "±2.2"
+    },
+    {
+     "model": "Claude Sonnet 5.5",
+     "lab": "Anthropic",
+     "value": 62.5,
+     "note": "±2.3"
+    },
+    {
+     "model": "Claude Opus 5.5",
+     "lab": "Anthropic",
+     "value": 62.4,
+     "note": "±2.3"
+    },
+    {
+     "model": "Claude Haiku 5.5",
+     "lab": "Anthropic",
+     "value": 57.0,
+     "note": "±2.3"
+    },
+    {
+     "model": "Gemini 3.1 Pro Preview",
+     "lab": "Google",
+     "value": 56.6,
+     "note": "±2.3"
+    },
+    {
+     "model": "GLM-5.3",
+     "lab": "Z.ai",
+     "value": 55.2,
+     "note": "±2.4"
+    },
+    {
+     "model": "gpt-oss-120b",
+     "lab": "OpenAI",
+     "value": 20.1,
+     "note": "Lowest on the board; ±1.9"
+    }
+   ]
+  },
+  {
+   "key": "anthropic-system-card-aa-omniscience",
+   "name": "Anthropic system card: AA-Omniscience incorrect-answer rate (Claude models)",
+   "what_it_measures": "In the Claude Fable 5.2 / Mythos 5.2 system card, Anthropic ran the public split of AA-Omniscience (closed book) on its own recent models and reported the share of answers graded incorrect, correct or abstained.",
+   "task_type": "open factual recall",
+   "metric": "Incorrect answers (% of attempts, as read from the labelled bar chart in Figure 6.5.5.1.B)",
+   "lower_is_better": true,
+   "data_date": "2026-11-09",
+   "source": {
+    "title": "System Card: Claude Fable 5.2 & Claude Mythos 5.2",
+    "publisher": "Anthropic",
+    "date": "2026-11-09",
+    "url": "https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card",
+    "type": "system-card"
+   },
+   "caveats": "Self-reported by the model maker on a public question split, and the bar labels are rounded to two decimal places (shown here as percentages). Claude Fable 5.2 is the general-release configuration of the same model as Claude Mythos 5.2.",
+   "results": [
+    {
+     "model": "Claude Mythos 5.2",
+     "lab": "Anthropic",
+     "value": 13,
+     "note": "Same underlying model as Claude Fable 5.2; correct 85%, abstained 2%, net score 0.72"
+    },
+    {
+     "model": "Claude Opus 5.5",
+     "lab": "Anthropic",
+     "value": 17,
+     "note": "Correct 76%, abstained 7%, net score 0.58"
+    },
+    {
+     "model": "Claude Mythos 5",
+     "lab": "Anthropic",
+     "value": 18,
+     "note": "Correct 75%, abstained 7%, net score 0.57"
+    },
+    {
+     "model": "Claude Mythos 5.1",
+     "lab": "Anthropic",
+     "value": 21,
+     "note": "Correct 77%, abstained 2%, net score 0.56"
+    },
+    {
+     "model": "Claude Opus 5",
+     "lab": "Anthropic",
+     "value": 22,
+     "note": "Correct 71%, abstained 6%, net score 0.49"
+    },
+    {
+     "model": "Claude Sonnet 5",
+     "lab": "Anthropic",
+     "value": 24,
+     "note": "Correct 47%, abstained 28%, net score 0.23"
+    },
+    {
+     "model": "Claude Sonnet 5.5",
+     "lab": "Anthropic",
+     "value": 27,
+     "note": "Correct 62%, abstained 11%, net score 0.35"
+    }
+   ]
+  },
+  {
+   "key": "openai-gpt5-system-card-simpleqa",
+   "name": "OpenAI GPT-5 system card: SimpleQA (no web) hallucination rate",
+   "what_it_measures": "OpenAI's own run of the original SimpleQA short-answer questions without web access, reporting how often each model gave a wrong answer.",
+   "task_type": "open factual recall",
+   "metric": "Hallucination rate (% of questions answered incorrectly; published as a fraction, e.g. 0.40)",
+   "lower_is_better": true,
+   "data_date": "2025-08-13",
+   "source": {
+    "title": "GPT-5 System Card",
+    "publisher": "OpenAI",
+    "date": "2025-08-13",
+    "url": "https://cdn.openai.com/gpt-5-system-card.pdf",
+    "type": "system-card"
+   },
+   "caveats": "Self-reported and now over a year old; OpenAI's later GPT-6.2 card (Nov 2026) reports factual errors only as a chart on a new internal evaluation, so no newer comparable numbers are published. Values converted from fractions to percentages.",
+   "results": [
+    {
+     "model": "gpt-5-thinking-mini",
+     "lab": "OpenAI",
+     "value": 26,
+     "note": "Accuracy 22%; abstains far more than o4-mini"
+    },
+    {
+     "model": "gpt-5-thinking-nano",
+     "lab": "OpenAI",
+     "value": 31,
+     "note": "Accuracy 11%"
+    },
+    {
+     "model": "gpt-5-thinking",
+     "lab": "OpenAI",
+     "value": 40,
+     "note": "Accuracy 55%"
+    },
+    {
+     "model": "OpenAI o3",
+     "lab": "OpenAI",
+     "value": 46,
+     "note": "Reasoning model; accuracy 54%"
+    },
+    {
+     "model": "gpt-5-main",
+     "lab": "OpenAI",
+     "value": 47,
+     "note": "Accuracy 46%"
+    },
+    {
+     "model": "GPT-4o",
+     "lab": "OpenAI",
+     "value": 52,
+     "note": "Accuracy 44%"
+    },
+    {
+     "model": "OpenAI o4-mini",
+     "lab": "OpenAI",
+     "value": 75,
+     "note": "Reasoning model; accuracy 24%"
+    }
+   ]
+  },
+  {
+   "key": "openai-o3-system-card-personqa",
+   "name": "OpenAI o3 / o4-mini system card: PersonQA hallucination rate",
+   "what_it_measures": "PersonQA is OpenAI's internal set of questions about publicly available facts on people; the hallucination rate counts how often the model states something false.",
+   "task_type": "person facts",
+   "metric": "Hallucination rate (%; published as a fraction, e.g. 0.33)",
+   "lower_is_better": true,
+   "data_date": "2025-04-16",
+   "source": {
+    "title": "OpenAI o3 and o4-mini System Card",
+    "publisher": "OpenAI",
+    "date": "2025-04-16",
+    "url": "https://cdn.openai.com/pdf/2221c875-02dc-4789-800b-e7758f3722c1/o3-and-o4-mini-system-card.pdf",
+    "type": "system-card"
+   },
+   "caveats": "Internal OpenAI dataset that is not public, so results cannot be checked independently. Included because it is the best-known evidence that newer reasoning models can hallucinate more than older ones.",
+   "results": [
+    {
+     "model": "OpenAI o1",
+     "lab": "OpenAI",
+     "value": 16,
+     "note": "PersonQA accuracy 47%; SimpleQA hallucination rate 44%"
+    },
+    {
+     "model": "OpenAI o3",
+     "lab": "OpenAI",
+     "value": 33,
+     "note": "PersonQA accuracy 59%; SimpleQA hallucination rate 51%"
+    },
+    {
+     "model": "OpenAI o4-mini",
+     "lab": "OpenAI",
+     "value": 48,
+     "note": "PersonQA accuracy 36%; SimpleQA hallucination rate 79%"
+    }
+   ]
+  }
+ ],
+ "concepts": [
+  {
+   "point": "Benchmarks disagree because they test different things. Grounded tests (Vectara, FACTS Grounding) ask whether a model sticks to a document it has been given; open-recall tests (SimpleQA, AA-Omniscience) ask whether it knows facts from memory. A model can do well on one kind and poorly on the other, so no single number captures 'hallucination rate'.",
+   "source": {
+    "title": "Hallucination Leaderboard (README)",
+    "publisher": "Vectara",
+    "date": "2026-11-30",
+    "url": "https://github.com/vectara/hallucination-leaderboard",
+    "type": "leaderboard"
+   }
+  },
+  {
+   "point": "Accuracy-only scoring rewards guessing. OpenAI showed that on SimpleQA gpt-5-thinking-mini abstained on 52% of questions and was wrong 26% of the time, while o4-mini almost never abstained (1%) and was wrong 75% of the time, even though their accuracy was similar (22% v 24%).",
+   "source": {
+    "title": "Why language models hallucinate",
+    "publisher": "OpenAI",
+    "date": "2025-09-05",
+    "url": "https://openai.com/index/why-language-models-hallucinate/",
+    "type": "paper"
+   }
+  },
+  {
+   "point": "How a benchmark treats 'I don't know' changes the ranking. On AA-Omniscience, Claude Fable 5.2 has the highest accuracy and index but a hallucination rate of about 59%, while Gemini 4 Hydrogen abstains more often and has a rate of about 8.5% with much lower accuracy.",
+   "source": {
+    "title": "AA-Omniscience: Knowledge and Hallucination Benchmark",
+    "publisher": "Artificial Analysis",
+    "date": "2026-12",
+    "url": "https://artificialanalysis.ai/evaluations/omniscience",
+    "type": "leaderboard"
+   }
+  },
+  {
+   "point": "Some leaderboards deliberately switch abstention off. Since August 2026 Epoch AI tells models to guess on SimpleQA Verified, after finding that, asked the bare question, Claude Haiku 4.5 declined 82% of questions against 2% for Gemini 3.1 Pro.",
+   "source": {
+    "title": "SimpleQA Verified (benchmark hub and data export)",
+    "publisher": "Epoch AI",
+    "date": "2026-12",
+    "url": "https://epoch.ai/benchmarks/simpleqa-verified",
+    "type": "leaderboard"
+   }
+  },
+  {
+   "point": "Reasoning models can hallucinate more. In OpenAI's April 2025 system card, o3 hallucinated on 33% of PersonQA questions and o4-mini on 48%, against 16% for the older o1; OpenAI said o3 makes more claims overall, so both more right and more wrong ones.",
+   "source": {
+    "title": "OpenAI o3 and o4-mini System Card",
+    "publisher": "OpenAI",
+    "date": "2025-04-16",
+    "url": "https://cdn.openai.com/pdf/2221c875-02dc-4789-800b-e7758f3722c1/o3-and-o4-mini-system-card.pdf",
+    "type": "system-card"
+   }
+  },
+  {
+   "point": "Newer models have improved on open-ended factuality. OpenAI reported that gpt-5-thinking's rate of incorrect claims on real ChatGPT traffic was 65% lower than o3's, and that on FActScore biographies without browsing o3 erred on 24.2% of claims against 3.7% for gpt-5-thinking.",
+   "source": {
+    "title": "GPT-5 System Card",
+    "publisher": "OpenAI",
+    "date": "2025-08-13",
+    "url": "https://cdn.openai.com/gpt-5-system-card.pdf",
+    "type": "system-card"
+   }
+  },
+  {
+   "point": "Anthropic reports that Claude Mythos 5.2 (the same model as Claude Fable 5.2) answered 13% of AA-Omniscience public-split questions incorrectly, the lowest of its recent models, compared with 17% for Claude Opus 5.5 and 27% for Claude Sonnet 5.5.",
+   "source": {
+    "title": "System Card: Claude Fable 5.2 & Claude Mythos 5.2",
+    "publisher": "Anthropic",
+    "date": "2026-11-09",
+    "url": "https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card",
+    "type": "system-card"
+   }
+  },
+  {
+   "point": "Grounded summarisation has not simply improved with model size or reasoning. When Vectara moved to a harder dataset in November 2025, rates rose across the board; Gemini 3 Pro scored 13.6% and other 'thinking' models were above 10%. On the current board Ant Group's finix_s1_32b (1.8%) and small models such as GPT-5.4 nano (3.1%) beat most flagships.",
+   "source": {
+    "title": "Introducing the next generation of Vectara's Hallucination Leaderboard",
+    "publisher": "Vectara",
+    "date": "2025-11-19",
+    "url": "https://www.vectara.com/blog/introducing-the-next-generation-of-vectaras-hallucination-leaderboard",
+    "type": "blog"
+   }
+  },
+  {
+   "point": "Model makers now publish fewer comparable factuality numbers. OpenAI's GPT-6.2 card replaced earlier tests with an evaluation built from errors users had flagged, shown only as a chart, and warns that its error rates do not represent ChatGPT traffic as a whole; it reports that errors fall as the models spend longer reasoning.",
+   "source": {
+    "title": "GPT-6.2 Astra and GPT-6.2 Sol system card",
+    "publisher": "OpenAI",
+    "date": "2026-11-17",
+    "url": "https://deploymentsafety.openai.com/gpt-6-2-astra-sol",
+    "type": "system-card"
+   }
+  },
+  {
+   "point": "Google's Gemini 4 model cards report many capability benchmarks but not SimpleQA Verified or FACTS. Gemini factuality figures come instead from the Kaggle-hosted FACTS and SimpleQA Verified leaderboards, which Google DeepMind itself runs.",
+   "source": {
+    "title": "Gemini 4 Carbon model card",
+    "publisher": "Google DeepMind",
+    "date": "2026-11-10",
+    "url": "https://deepmind.google/models/model-cards/gemini-4-carbon/",
+    "type": "system-card"
+   }
+  },
+  {
+   "point": "AA-Omniscience defines hallucination rate as incorrect answers divided by all responses that were not correct, so it measures willingness to bluff rather than overall error; Artificial Analysis pairs it with an index that subtracts wrong answers from right ones.",
+   "source": {
+    "title": "AA-Omniscience: Evaluating Cross-Domain Knowledge Reliability in Large Language Models",
+    "publisher": "Artificial Analysis (arXiv 2511.13029)",
+    "date": "2025-11",
+    "url": "https://arxiv.org/abs/2511.13029",
+    "type": "paper"
+   }
+  }
+ ]
+}

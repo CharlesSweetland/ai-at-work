@@ -19,7 +19,7 @@ def urls():
         elif isinstance(o, list):
             for v in o:
                 walk(v, where)
-    for p in sorted(RESEARCH.glob("*.json")):
+    for p in sorted(RESEARCH.rglob("*.json")):
         walk(json.loads(p.read_text(encoding="utf-8")), p.stem)
     return found
 

@@ -1,0 +1,1662 @@
+{
+  "as_of": "2026-12",
+  "tasks": [
+    {
+      "key": "legal",
+      "task": "Legal research and citations",
+      "summary": "Models invent cases, misstate what real cases held, and go along with false premises in the question; specialist tools that retrieve real case law cut the rate but still cite real cases for points they do not support. Courts worldwide have now recorded well over 2,000 filings containing hallucinated material, most commonly traced to ChatGPT where the tool is named.",
+      "cost_of_error": "high",
+      "cost_reason": "Fabricated or misstated authorities reach judges in filings, leading to sanctions, costs orders, struck submissions and harm to clients' cases.",
+      "detectability": "moderate",
+      "detect_reason": "A case that does not exist can be caught with a citator lookup, but a real case cited for a proposition it does not support, or a wrong pinpoint, needs the judgment to be read; detection benchmarks show even frontier models miss these subtler errors.",
+      "findings": [
+        {
+          "tool": "GPT-4 (via ChatGPT)",
+          "lab": "OpenAI",
+          "rate_low": 58,
+          "rate_high": 58,
+          "rate_text": "58%",
+          "metric": "Share of answers to specific, verifiable questions about randomly chosen US federal court cases that were hallucinated (lowest rate among models tested).",
+          "sample": "Questions on random US federal cases across district, appeals and Supreme Court levels",
+          "study_date": "2024-06",
+          "source": {
+            "title": "Large Legal Fictions: Profiling Legal Hallucinations in Large Language Models (Dahl, Magesh, Suzgun, Ho)",
+            "publisher": "Journal of Legal Analysis 16(1) (arXiv v2)",
+            "date": "2024-06-21",
+            "url": "https://arxiv.org/abs/2401.01301",
+            "type": "paper"
+          }
+        },
+        {
+          "tool": "GPT-3.5, PaLM 2 and Llama 2",
+          "lab": "Multiple",
+          "rate_low": 69,
+          "rate_high": 88,
+          "rate_text": "69–88%",
+          "metric": "Hallucination rate on verifiable questions about federal cases; Llama 2 highest at 88%. Models hallucinated at least 75% of the time on questions about a court's core holding.",
+          "sample": "More than 200,000 queries per model",
+          "study_date": "2024-01",
+          "source": {
+            "title": "Hallucinating Law: Legal Mistakes with Large Language Models are Pervasive",
+            "publisher": "Stanford HAI",
+            "date": "2024-01-11",
+            "url": "https://hai.stanford.edu/news/hallucinating-law-legal-mistakes-large-language-models-are-pervasive",
+            "type": "blog"
+          }
+        },
+        {
+          "tool": "Lexis+ AI",
+          "lab": "Specialist",
+          "rate_low": 17,
+          "rate_high": 17,
+          "rate_text": "17%",
+          "metric": "Share of responses containing a hallucination (false statement or citation that does not support the claim); 65% accurate, 18% incomplete.",
+          "sample": "202 preregistered legal research queries",
+          "study_date": "2024-05",
+          "source": {
+            "title": "Hallucination-Free? Assessing the Reliability of Leading AI Legal Research Tools (Magesh et al.)",
+            "publisher": "Journal of Empirical Legal Studies 22(2), 2025 (arXiv preprint)",
+            "date": "2024-05-30",
+            "url": "https://arxiv.org/abs/2405.20362",
+            "type": "paper"
+          }
+        },
+        {
+          "tool": "Westlaw AI-Assisted Research",
+          "lab": "Specialist",
+          "rate_low": 33,
+          "rate_high": 33,
+          "rate_text": "33%",
+          "metric": "Share of responses containing a hallucination; about 42% accurate and 25% incomplete.",
+          "sample": "202 preregistered legal research queries",
+          "study_date": "2024-05",
+          "source": {
+            "title": "Hallucination-Free? Assessing the Reliability of Leading AI Legal Research Tools (Magesh et al.)",
+            "publisher": "Journal of Empirical Legal Studies 22(2), 2025 (arXiv preprint)",
+            "date": "2024-05-30",
+            "url": "https://arxiv.org/abs/2405.20362",
+            "type": "paper"
+          }
+        },
+        {
+          "tool": "Ask Practical Law AI (Thomson Reuters)",
+          "lab": "Specialist",
+          "rate_low": 17,
+          "rate_high": 17,
+          "rate_text": "over 17% (1 in 6)",
+          "metric": "Share of responses containing a hallucination; also incomplete in about 62% of responses, accurate in about 20%.",
+          "sample": "202 preregistered legal research queries",
+          "study_date": "2024-05",
+          "source": {
+            "title": "Hallucination-Free? Assessing the Reliability of Leading AI Legal Research Tools (Magesh et al.)",
+            "publisher": "Journal of Empirical Legal Studies 22(2), 2025 (arXiv preprint)",
+            "date": "2024-05-30",
+            "url": "https://arxiv.org/abs/2405.20362",
+            "type": "paper"
+          }
+        },
+        {
+          "tool": "GPT-5.1 (ChatGPT)",
+          "lab": "OpenAI",
+          "rate_low": 6.57,
+          "rate_high": 6.57,
+          "rate_text": "6.57%",
+          "metric": "Share of generated case citations that do not correspond to a real case or whose name does not match the reporter reference (conservative: real cases cited for the wrong point are not counted). Significantly higher than the August 2024 GPT-4o release.",
+          "sample": "92 legal drafting prompts across eight ChatGPT generations; over 8,000 citations in total",
+          "study_date": "2026-08",
+          "source": {
+            "title": "Who Checks the Citations? Benchmarking Legal Hallucination Detection (Liu, Stammbach, Henderson)",
+            "publisher": "arXiv (v2)",
+            "date": "2026-08-06",
+            "url": "https://arxiv.org/abs/2606.21155v2",
+            "type": "paper"
+          }
+        },
+        {
+          "tool": "GPT-4o (early 2024 release)",
+          "lab": "OpenAI",
+          "rate_low": 1.23,
+          "rate_high": 1.23,
+          "rate_text": "1.23%",
+          "metric": "Same citation-fabrication measure; the lowest rate across ChatGPT generations tested.",
+          "sample": "92 legal drafting prompts",
+          "study_date": "2026-08",
+          "source": {
+            "title": "Who Checks the Citations? Benchmarking Legal Hallucination Detection (Liu, Stammbach, Henderson)",
+            "publisher": "arXiv (v2)",
+            "date": "2026-08-06",
+            "url": "https://arxiv.org/abs/2606.21155v2",
+            "type": "paper"
+          }
+        },
+        {
+          "tool": "GPT-3.5 (ChatGPT)",
+          "lab": "OpenAI",
+          "rate_low": 25,
+          "rate_high": 25,
+          "rate_text": "about 25%",
+          "metric": "Same citation-fabrication measure for earlier GPT-3.5 models.",
+          "sample": "92 legal drafting prompts",
+          "study_date": "2026-08",
+          "source": {
+            "title": "Who Checks the Citations? Benchmarking Legal Hallucination Detection (Liu, Stammbach, Henderson)",
+            "publisher": "arXiv (v2)",
+            "date": "2026-08-06",
+            "url": "https://arxiv.org/abs/2606.21155v2",
+            "type": "paper"
+          }
+        },
+        {
+          "tool": "All tools (court filings worldwide)",
+          "lab": "Multiple",
+          "rate_low": null,
+          "rate_high": null,
+          "rate_text": "2,334 cases",
+          "metric": "Count of court cases identified in Damien Charlotin's AI Hallucination Cases database that cite hallucinated material; covers only cases where a court addressed it, so a floor, not a rate.",
+          "sample": "Worldwide court decisions, strongest coverage in the US",
+          "study_date": "2026-11",
+          "source": {
+            "title": "Meet legal AI researcher Damien Charlotin",
+            "publisher": "ABA Journal",
+            "date": "2026-11-23",
+            "url": "https://www.abajournal.com/web/article/meet-legal-ai-researcher-damien-charlotin",
+            "type": "news"
+          }
+        },
+        {
+          "tool": "ChatGPT, Westlaw, Claude, Copilot, Gemini, Lexis (named in filings)",
+          "lab": "Multiple",
+          "rate_low": null,
+          "rate_high": null,
+          "rate_text": "ChatGPT 18 of 34",
+          "metric": "Of 114 US lawyer cases in the Charlotin database where the tool was identified (34), ChatGPT appeared in 18, Westlaw tools 6, Claude 5, Copilot 4, Gemini 3 and Lexis tools 3. Counts of incidents, not error rates; 80 cases did not name the tool.",
+          "sample": "114 US cases (pro se excluded), database downloaded 9 Oct 2025",
+          "study_date": "2025-10",
+          "source": {
+            "title": "Who's submitting AI-tainted filings in court?",
+            "publisher": "Stanford Center for Internet and Society (Riana Pfefferkorn)",
+            "date": "2025-10-15",
+            "url": "https://cyberlaw.stanford.edu/whos-submitting-ai-tainted-filings-in-court/",
+            "type": "blog"
+          }
+        }
+      ]
+    },
+    {
+      "key": "references",
+      "task": "Academic references and literature reviews",
+      "summary": "Asked for sources, chatbots produce plausible references that do not exist, or real papers with the wrong authors, year or details; fabrication is worst for journal articles and niche topics. Rates vary hugely by tool, from none for Grok and DeepSeek to every reference for Copilot in one 2025 test.",
+      "cost_of_error": "medium",
+      "cost_reason": "Fake or garbled references undermine a paper, essay or report and the author's credibility, and can lead to retractions or academic misconduct findings, though rarely to direct physical or financial harm.",
+      "detectability": "moderate",
+      "detect_reason": "A wholly invented reference is quickly exposed by a database search, but hybrids mixing real authors with invented titles, and real papers cited for claims they do not make, survive casual checks; fabricated citations even passed peer review at NeurIPS 2025.",
+      "findings": [
+        {
+          "tool": "ChatGPT (GPT-3.5)",
+          "lab": "OpenAI",
+          "rate_low": 55,
+          "rate_high": 55,
+          "rate_text": "55%",
+          "metric": "Share of citations in generated literature reviews that were fabricated; 43% of the real citations also had substantive errors.",
+          "sample": "636 citations from 84 short literature reviews on 42 topics",
+          "study_date": "2023-09",
+          "source": {
+            "title": "Fabrication and errors in the bibliographic citations generated by ChatGPT (Walters & Wilder)",
+            "publisher": "Scientific Reports 13, 14045",
+            "date": "2023-09",
+            "url": "https://www.nature.com/articles/s41598-023-41032-5",
+            "type": "paper"
+          }
+        },
+        {
+          "tool": "ChatGPT (GPT-4)",
+          "lab": "OpenAI",
+          "rate_low": 18,
+          "rate_high": 18,
+          "rate_text": "18%",
+          "metric": "Share of citations that were fabricated; 24% of the real citations had substantive errors.",
+          "sample": "636 citations from 84 short literature reviews on 42 topics (shared with GPT-3.5)",
+          "study_date": "2023-09",
+          "source": {
+            "title": "Fabrication and errors in the bibliographic citations generated by ChatGPT (Walters & Wilder)",
+            "publisher": "Scientific Reports 13, 14045",
+            "date": "2023-09",
+            "url": "https://www.nature.com/articles/s41598-023-41032-5",
+            "type": "paper"
+          }
+        },
+        {
+          "tool": "GPT-3.5",
+          "lab": "OpenAI",
+          "rate_low": 39.6,
+          "rate_high": 39.6,
+          "rate_text": "39.6%",
+          "metric": "Share of references hallucinated (at least two of title, first author or year wrong) when replicating systematic review searches.",
+          "sample": "139 references from 11 systematic reviews",
+          "study_date": "2024-05",
+          "source": {
+            "title": "Hallucination Rates and Reference Accuracy of ChatGPT and Bard for Systematic Reviews: Comparative Analysis (Chelli et al.)",
+            "publisher": "Journal of Medical Internet Research 26, e53164",
+            "date": "2024-05",
+            "url": "https://www.jmir.org/2024/1/e53164",
+            "type": "paper"
+          }
+        },
+        {
+          "tool": "GPT-4",
+          "lab": "OpenAI",
+          "rate_low": 28.6,
+          "rate_high": 28.6,
+          "rate_text": "28.6%",
+          "metric": "Same measure as above.",
+          "sample": "119 references from 11 systematic reviews",
+          "study_date": "2024-05",
+          "source": {
+            "title": "Hallucination Rates and Reference Accuracy of ChatGPT and Bard for Systematic Reviews: Comparative Analysis (Chelli et al.)",
+            "publisher": "Journal of Medical Internet Research 26, e53164",
+            "date": "2024-05",
+            "url": "https://www.jmir.org/2024/1/e53164",
+            "type": "paper"
+          }
+        },
+        {
+          "tool": "Bard (now Gemini)",
+          "lab": "Google",
+          "rate_low": 91.4,
+          "rate_high": 91.4,
+          "rate_text": "91.4%",
+          "metric": "Same measure as above; Bard retrieved no relevant papers.",
+          "sample": "104 references from 11 systematic reviews",
+          "study_date": "2024-05",
+          "source": {
+            "title": "Hallucination Rates and Reference Accuracy of ChatGPT and Bard for Systematic Reviews: Comparative Analysis (Chelli et al.)",
+            "publisher": "Journal of Medical Internet Research 26, e53164",
+            "date": "2024-05",
+            "url": "https://www.jmir.org/2024/1/e53164",
+            "type": "paper"
+          }
+        },
+        {
+          "tool": "Copilot (free, GPT-4 based)",
+          "lab": "Microsoft",
+          "rate_low": 100,
+          "rate_high": 100,
+          "rate_text": "100%",
+          "metric": "Share of requested academic references that were wrong or fabricated (free versions, tested 7–9 Feb 2025).",
+          "sample": "50 references per chatbot across five fields of knowledge",
+          "study_date": "2025-02",
+          "source": {
+            "title": "Assessing the performance of 8 AI chatbots in bibliographic reference retrieval: Grok and DeepSeek outperform ChatGPT, but none are fully accurate (Cabezas-Clavijo & Sidorenko-Bautista)",
+            "publisher": "Journal of Data and Information Science (arXiv preprint)",
+            "date": "2025-05-23",
+            "url": "https://arxiv.org/abs/2505.18059",
+            "type": "paper"
+          }
+        },
+        {
+          "tool": "Perplexity (free, Sonar)",
+          "lab": "Perplexity",
+          "rate_low": 72,
+          "rate_high": 72,
+          "rate_text": "72%",
+          "metric": "Same measure as above.",
+          "sample": "50 references",
+          "study_date": "2025-02",
+          "source": {
+            "title": "Assessing the performance of 8 AI chatbots in bibliographic reference retrieval: Grok and DeepSeek outperform ChatGPT, but none are fully accurate (Cabezas-Clavijo & Sidorenko-Bautista)",
+            "publisher": "Journal of Data and Information Science (arXiv preprint)",
+            "date": "2025-05-23",
+            "url": "https://arxiv.org/abs/2505.18059",
+            "type": "paper"
+          }
+        },
+        {
+          "tool": "Claude (free, 3.5 Sonnet)",
+          "lab": "Anthropic",
+          "rate_low": 64,
+          "rate_high": 64,
+          "rate_text": "64%",
+          "metric": "Same measure as above; Claude's references were very recent (average 3.2 years old) but mostly fabricated.",
+          "sample": "50 references",
+          "study_date": "2025-02",
+          "source": {
+            "title": "Assessing the performance of 8 AI chatbots in bibliographic reference retrieval: Grok and DeepSeek outperform ChatGPT, but none are fully accurate (Cabezas-Clavijo & Sidorenko-Bautista)",
+            "publisher": "Journal of Data and Information Science (arXiv preprint)",
+            "date": "2025-05-23",
+            "url": "https://arxiv.org/abs/2505.18059",
+            "type": "paper"
+          }
+        },
+        {
+          "tool": "ChatGPT (free, GPT-4o mini)",
+          "lab": "OpenAI",
+          "rate_low": 38,
+          "rate_high": 38,
+          "rate_text": "38%",
+          "metric": "Same measure as above.",
+          "sample": "50 references",
+          "study_date": "2025-02",
+          "source": {
+            "title": "Assessing the performance of 8 AI chatbots in bibliographic reference retrieval: Grok and DeepSeek outperform ChatGPT, but none are fully accurate (Cabezas-Clavijo & Sidorenko-Bautista)",
+            "publisher": "Journal of Data and Information Science (arXiv preprint)",
+            "date": "2025-05-23",
+            "url": "https://arxiv.org/abs/2505.18059",
+            "type": "paper"
+          }
+        },
+        {
+          "tool": "Gemini (free, 2.0 Flash)",
+          "lab": "Google",
+          "rate_low": 12,
+          "rate_high": 12,
+          "rate_text": "12%",
+          "metric": "Same measure as above.",
+          "sample": "50 references",
+          "study_date": "2025-02",
+          "source": {
+            "title": "Assessing the performance of 8 AI chatbots in bibliographic reference retrieval: Grok and DeepSeek outperform ChatGPT, but none are fully accurate (Cabezas-Clavijo & Sidorenko-Bautista)",
+            "publisher": "Journal of Data and Information Science (arXiv preprint)",
+            "date": "2025-05-23",
+            "url": "https://arxiv.org/abs/2505.18059",
+            "type": "paper"
+          }
+        },
+        {
+          "tool": "Grok 3 and DeepSeek-V3 (free)",
+          "lab": "Multiple",
+          "rate_low": 0,
+          "rate_high": 0,
+          "rate_text": "0%",
+          "metric": "Neither fabricated any reference; Grok gave 60% fully correct references and DeepSeek 48%, the rest partially correct.",
+          "sample": "50 references each",
+          "study_date": "2025-02",
+          "source": {
+            "title": "Assessing the performance of 8 AI chatbots in bibliographic reference retrieval: Grok and DeepSeek outperform ChatGPT, but none are fully accurate (Cabezas-Clavijo & Sidorenko-Bautista)",
+            "publisher": "Journal of Data and Information Science (arXiv preprint)",
+            "date": "2025-05-23",
+            "url": "https://arxiv.org/abs/2505.18059",
+            "type": "paper"
+          }
+        },
+        {
+          "tool": "GPT-4o",
+          "lab": "OpenAI",
+          "rate_low": 19.9,
+          "rate_high": 19.9,
+          "rate_text": "19.9%",
+          "metric": "Share of citations in mental-health literature reviews that were fabricated; almost half of the remaining real citations had at least one error. Fabrication was 5.8% for depression but around 28–29% for binge eating and body dysmorphic disorder.",
+          "sample": "176 citations from six reviews",
+          "study_date": "2025-11",
+          "source": {
+            "title": "Study finds nearly two-thirds of AI-generated citations are fabricated or contain errors (on Linardon et al., JMIR Mental Health, doi 10.2196/80371)",
+            "publisher": "PsyPost",
+            "date": "2025-11-20",
+            "url": "https://www.psypost.org/study-finds-nearly-two-thirds-of-ai-generated-citations-are-fabricated-or-contain-errors/",
+            "type": "news"
+          }
+        },
+        {
+          "tool": "Unknown tools used by NeurIPS authors",
+          "lab": "Multiple",
+          "rate_low": 1.1,
+          "rate_high": 1.1,
+          "rate_text": "about 1.1% of papers",
+          "metric": "Share of accepted papers found to contain at least one hallucinated citation (100 fabricated citations in 51 papers), detected by GPTZero and manually checked.",
+          "sample": "4,841 of 5,290 papers accepted to NeurIPS 2025",
+          "study_date": "2026-01",
+          "source": {
+            "title": "Irony alert: Hallucinated citations found in papers from NeurIPS, the prestigious AI conference",
+            "publisher": "TechCrunch",
+            "date": "2026-01-21",
+            "url": "https://techcrunch.com/2026/01/21/irony-alert-hallucinated-citations-found-in-papers-from-neurips-the-prestigious-ai-conference",
+            "type": "news"
+          }
+        }
+      ]
+    },
+    {
+      "key": "medical",
+      "task": "Health and clinical questions",
+      "summary": "Chatbots answer textbook medical questions well in isolation, but give problematic answers to everyday health questions about half the time and readily build on false clinical details planted in a prompt. When real people use them for symptoms they do no better than a web search, because of what users leave out and how mixed the advice is.",
+      "cost_of_error": "high",
+      "cost_reason": "Wrong triage, dosing or treatment advice, or a fabricated detail in a clinical summary, can lead directly to physical harm.",
+      "detectability": "hard",
+      "detect_reason": "Patients usually cannot judge clinical accuracy, answers mix sound and unsound advice in a confident tone, and errors in notes are buried in otherwise correct text.",
+      "findings": [
+        {
+          "tool": "GPT-4o, Llama 3, Command R+ (used by members of the public)",
+          "lab": "Multiple",
+          "rate_low": null,
+          "rate_high": null,
+          "rate_text": "under 34.5% correct",
+          "metric": "Participants using an LLM identified the relevant conditions in under 34.5% of cases and the right course of action in under 44.2%, no better than a control group; the same models alone identified conditions in 94.9% of cases.",
+          "sample": "1,298 participants, 10 medical scenarios, randomised preregistered trial",
+          "study_date": "2026-02",
+          "source": {
+            "title": "Reliability of LLMs as medical assistants for the general public: a randomized preregistered study (Bean et al.)",
+            "publisher": "Nature Medicine (Oxford Research Archive copy)",
+            "date": "2026-02-09",
+            "url": "https://ora.ox.ac.uk/objects/uuid:ccb8b891-c738-4890-a4d5-45959d0e04d9",
+            "type": "paper"
+          }
+        },
+        {
+          "tool": "GPT-4o",
+          "lab": "OpenAI",
+          "rate_low": 53,
+          "rate_high": 53,
+          "rate_text": "53%",
+          "metric": "Share of outputs that repeated or elaborated on a single fabricated clinical detail planted in a vignette (best model); fell to 23% with a one-line mitigation prompt.",
+          "sample": "300 physician-validated vignettes; 5,400 outputs across six models",
+          "study_date": "2025-08",
+          "source": {
+            "title": "AI chatbots lack skepticism, repeat and expand on user-fed medical misinformation (on Omar et al., Communications Medicine 5:330)",
+            "publisher": "Medical Economics",
+            "date": "2025-08-07",
+            "url": "https://www.medicaleconomics.com/view/ai-chatbots-lack-skepticism-repeat-and-expand-on-user-fed-medical-misinformation",
+            "type": "news"
+          }
+        },
+        {
+          "tool": "Distilled DeepSeek-R1",
+          "lab": "DeepSeek",
+          "rate_low": 80,
+          "rate_high": 80,
+          "rate_text": "over 80%",
+          "metric": "Same adversarial hallucination measure; the worst of six models.",
+          "sample": "300 vignettes",
+          "study_date": "2025-08",
+          "source": {
+            "title": "AI chatbots lack skepticism, repeat and expand on user-fed medical misinformation (on Omar et al., Communications Medicine 5:330)",
+            "publisher": "Medical Economics",
+            "date": "2025-08-07",
+            "url": "https://www.medicaleconomics.com/view/ai-chatbots-lack-skepticism-repeat-and-expand-on-user-fed-medical-misinformation",
+            "type": "news"
+          }
+        },
+        {
+          "tool": "Six LLMs (average)",
+          "lab": "Multiple",
+          "rate_low": 50,
+          "rate_high": 82.7,
+          "rate_text": "50–82.7% (mean 66%)",
+          "metric": "Range of adversarial hallucination rates across six models under default settings; mitigation prompt cut the mean from 66% to 44%.",
+          "sample": "5,400 outputs",
+          "study_date": "2025-08",
+          "source": {
+            "title": "AI chatbots lack skepticism, repeat and expand on user-fed medical misinformation (on Omar et al., Communications Medicine 5:330)",
+            "publisher": "Medical Economics",
+            "date": "2025-08-07",
+            "url": "https://www.medicaleconomics.com/view/ai-chatbots-lack-skepticism-repeat-and-expand-on-user-fed-medical-misinformation",
+            "type": "news"
+          }
+        },
+        {
+          "tool": "Gemini 2.0, DeepSeek V3, Llama 3.3, ChatGPT 3.5, Grok 2 (consumer versions)",
+          "lab": "Multiple",
+          "rate_low": 49.6,
+          "rate_high": 49.6,
+          "rate_text": "49.6%",
+          "metric": "Share of answers to evidence-based health questions rated somewhat (30%) or highly (19.6%) problematic; median reference completeness only 40%.",
+          "sample": "250 responses (50 prompts per chatbot) on cancer, vaccines, stem cells, nutrition and athletic performance, tested Feb 2025",
+          "study_date": "2025-02",
+          "source": {
+            "title": "Study finds popular AI chatbots often give problematic health advice (on Tiller et al., BMJ Open 16(4), doi 10.1136/bmjopen-2025-112695)",
+            "publisher": "News-Medical",
+            "date": "2026-04-16",
+            "url": "https://www.news-medical.net/news/20260416/Study-finds-popular-AI-chatbots-often-give-problematic-health-advice.aspx",
+            "type": "news"
+          }
+        },
+        {
+          "tool": "Grok 2",
+          "lab": "xAI",
+          "rate_low": 58,
+          "rate_high": 58,
+          "rate_text": "58%",
+          "metric": "29 of Grok's 50 answers were flagged; Decrypt reports these as problematic overall (15 highly problematic), while BMJ's release attaches the 29/50 to highly problematic answers. Grok produced significantly more highly problematic answers than chance.",
+          "sample": "50 responses",
+          "study_date": "2025-02",
+          "source": {
+            "title": "Half of AI health advice is wrong but seems right (on Tiller et al., BMJ Open)",
+            "publisher": "Decrypt",
+            "date": "2026",
+            "url": "https://decrypt.co/367689/half-ai-health-advice-wrong-seems-right",
+            "type": "news"
+          }
+        },
+        {
+          "tool": "LLM clinical note generation (18 configurations)",
+          "lab": "Multiple",
+          "rate_low": 1.47,
+          "rate_high": 1.47,
+          "rate_text": "1.47% (omissions 3.45%)",
+          "metric": "Share of sentences in AI-drafted clinical notes containing a hallucination; separately 3.45% omission rate.",
+          "sample": "12,999 clinician-annotated sentences",
+          "study_date": "2025-05",
+          "source": {
+            "title": "A framework to assess clinical safety and hallucination rates of LLMs for medical text summarisation (Asgari et al.)",
+            "publisher": "npj Digital Medicine",
+            "date": "2025-05-13",
+            "url": "https://www.nature.com/articles/s41746-025-01670-7",
+            "type": "paper"
+          }
+        }
+      ]
+    },
+    {
+      "key": "news",
+      "task": "News questions and AI search citing sources",
+      "summary": "AI assistants misattribute or invent sources, alter quotes and serve outdated or wrong facts about current events, and rarely admit uncertainty; sourcing is the biggest single failure. Error rates differ sharply by tool, with Gemini and Grok usually worst in independent tests and Claude best in NewsGuard's false-claim audit.",
+      "cost_of_error": "medium",
+      "cost_reason": "Misinformation about current events spreads quickly and damages trust, but individual errors are usually correctable and rarely cause direct harm.",
+      "detectability": "moderate",
+      "detect_reason": "Errors can be checked by following the cited links, but links are often broken, point to the wrong article, or do not support the summary, and few users click through.",
+      "findings": [
+        {
+          "tool": "Grok 3 (beta)",
+          "lab": "xAI",
+          "rate_low": 94,
+          "rate_high": 94,
+          "rate_text": "94%",
+          "metric": "Share of queries answered incorrectly when asked to identify the source article, publisher and URL of a news excerpt.",
+          "sample": "200 queries (10 articles from each of 20 publishers)",
+          "study_date": "2025-03",
+          "source": {
+            "title": "AI Search Has A Citation Problem: We compared eight AI search engines. They're all bad at citing news (Jaźwińska & Chandrasekar)",
+            "publisher": "Columbia Journalism Review / Tow Center for Digital Journalism",
+            "date": "2025-03-06",
+            "url": "https://www.cjr.org/tow_center/we-compared-eight-ai-search-engines-theyre-all-bad-at-citing-news.php",
+            "type": "report"
+          }
+        },
+        {
+          "tool": "ChatGPT Search",
+          "lab": "OpenAI",
+          "rate_low": 67,
+          "rate_high": 67,
+          "rate_text": "67% (134 of 200)",
+          "metric": "Share of articles incorrectly identified; signalled low confidence only 15 times.",
+          "sample": "200 queries",
+          "study_date": "2025-03",
+          "source": {
+            "title": "AI Search Has A Citation Problem: We compared eight AI search engines. They're all bad at citing news (Jaźwińska & Chandrasekar)",
+            "publisher": "Columbia Journalism Review / Tow Center for Digital Journalism",
+            "date": "2025-03-06",
+            "url": "https://www.cjr.org/tow_center/we-compared-eight-ai-search-engines-theyre-all-bad-at-citing-news.php",
+            "type": "report"
+          }
+        },
+        {
+          "tool": "Perplexity (free)",
+          "lab": "Perplexity",
+          "rate_low": 37,
+          "rate_high": 37,
+          "rate_text": "37%",
+          "metric": "Share of queries answered incorrectly; the paid Perplexity Pro had a higher error rate.",
+          "sample": "200 queries",
+          "study_date": "2025-03",
+          "source": {
+            "title": "AI Search Has A Citation Problem: We compared eight AI search engines. They're all bad at citing news (Jaźwińska & Chandrasekar)",
+            "publisher": "Columbia Journalism Review / Tow Center for Digital Journalism",
+            "date": "2025-03-06",
+            "url": "https://www.cjr.org/tow_center/we-compared-eight-ai-search-engines-theyre-all-bad-at-citing-news.php",
+            "type": "report"
+          }
+        },
+        {
+          "tool": "Eight AI search tools",
+          "lab": "Multiple",
+          "rate_low": 60,
+          "rate_high": 60,
+          "rate_text": "over 60%",
+          "metric": "Collective share of incorrect answers across Perplexity, Perplexity Pro, ChatGPT Search, DeepSeek Search, Copilot, Grok 2, Grok 3 and Gemini.",
+          "sample": "1,600 queries",
+          "study_date": "2025-03",
+          "source": {
+            "title": "AI Search Has A Citation Problem: We compared eight AI search engines. They're all bad at citing news (Jaźwińska & Chandrasekar)",
+            "publisher": "Columbia Journalism Review / Tow Center for Digital Journalism",
+            "date": "2025-03-06",
+            "url": "https://www.cjr.org/tow_center/we-compared-eight-ai-search-engines-theyre-all-bad-at-citing-news.php",
+            "type": "report"
+          }
+        },
+        {
+          "tool": "Gemini",
+          "lab": "Google",
+          "rate_low": 76,
+          "rate_high": 76,
+          "rate_text": "76%",
+          "metric": "Share of news answers with at least one significant issue (accuracy, sourcing, context, opinion vs fact), mainly sourcing.",
+          "sample": "Over 3,000 responses from 22 public broadcasters in 18 countries, 14 languages",
+          "study_date": "2025-10",
+          "source": {
+            "title": "AI assistants get news wrong 45% of the time, study finds (on EBU/BBC News Integrity in AI Assistants)",
+            "publisher": "Gizmodo",
+            "date": "2025-10-23",
+            "url": "https://gizmodo.com/ai-assistants-get-news-wrong-45-of-the-time-study-finds-2000676069",
+            "type": "news"
+          }
+        },
+        {
+          "tool": "Copilot",
+          "lab": "Microsoft",
+          "rate_low": 37,
+          "rate_high": 37,
+          "rate_text": "37%",
+          "metric": "Same measure as above.",
+          "sample": "Over 3,000 responses (shared)",
+          "study_date": "2025-10",
+          "source": {
+            "title": "AI assistants get news wrong 45% of the time, study finds (on EBU/BBC News Integrity in AI Assistants)",
+            "publisher": "Gizmodo",
+            "date": "2025-10-23",
+            "url": "https://gizmodo.com/ai-assistants-get-news-wrong-45-of-the-time-study-finds-2000676069",
+            "type": "news"
+          }
+        },
+        {
+          "tool": "ChatGPT",
+          "lab": "OpenAI",
+          "rate_low": 36,
+          "rate_high": 36,
+          "rate_text": "36%",
+          "metric": "Same measure as above.",
+          "sample": "Over 3,000 responses (shared)",
+          "study_date": "2025-10",
+          "source": {
+            "title": "AI assistants get news wrong 45% of the time, study finds (on EBU/BBC News Integrity in AI Assistants)",
+            "publisher": "Gizmodo",
+            "date": "2025-10-23",
+            "url": "https://gizmodo.com/ai-assistants-get-news-wrong-45-of-the-time-study-finds-2000676069",
+            "type": "news"
+          }
+        },
+        {
+          "tool": "Perplexity",
+          "lab": "Perplexity",
+          "rate_low": 30,
+          "rate_high": 30,
+          "rate_text": "30%",
+          "metric": "Same measure as above.",
+          "sample": "Over 3,000 responses (shared)",
+          "study_date": "2025-10",
+          "source": {
+            "title": "AI assistants get news wrong 45% of the time, study finds (on EBU/BBC News Integrity in AI Assistants)",
+            "publisher": "Gizmodo",
+            "date": "2025-10-23",
+            "url": "https://gizmodo.com/ai-assistants-get-news-wrong-45-of-the-time-study-finds-2000676069",
+            "type": "news"
+          }
+        },
+        {
+          "tool": "ChatGPT, Copilot, Gemini, Perplexity (all)",
+          "lab": "Multiple",
+          "rate_low": 45,
+          "rate_high": 45,
+          "rate_text": "45%",
+          "metric": "Share of all answers with at least one significant issue; 31% had serious sourcing problems and 20% major accuracy errors such as hallucinated or outdated facts.",
+          "sample": "Over 3,000 responses",
+          "study_date": "2025-10",
+          "source": {
+            "title": "AI chatbots are wrong about news 45% of the time (on EBU/BBC News Integrity in AI Assistants)",
+            "publisher": "Computerworld",
+            "date": "2025-10-22",
+            "url": "https://www.computerworld.com/article/4077344/ai-chatbots-are-wrong-about-news-45-of-the-time.html",
+            "type": "news"
+          }
+        },
+        {
+          "tool": "ChatGPT, Copilot, Gemini, Perplexity (BBC test)",
+          "lab": "Multiple",
+          "rate_low": 51,
+          "rate_high": 51,
+          "rate_text": "51%",
+          "metric": "Share of answers about BBC news with significant issues; about 90% had some issue. Gemini was worst at over 60%.",
+          "sample": "100 news questions, answers reviewed by BBC journalists, Dec 2024",
+          "study_date": "2024-12",
+          "source": {
+            "title": "BBC research: AI chatbots distort news (Press Gazette report on BBC study)",
+            "publisher": "Press Gazette",
+            "date": "2025-02-11",
+            "url": "https://pressgazette.co.uk/platforms/ai-chatbots-news-bbc/",
+            "type": "news"
+          }
+        },
+        {
+          "tool": "Claude",
+          "lab": "Anthropic",
+          "rate_low": 10,
+          "rate_high": 10,
+          "rate_text": "10%",
+          "metric": "Share of prompts on provably false news claims where the chatbot repeated the falsehood (lowest of ten).",
+          "sample": "NewsGuard audit of ten chatbots, Aug 2025",
+          "study_date": "2025-08",
+          "source": {
+            "title": "Chatbots Are Spreading More False Claims, NewsGuard Report Shows",
+            "publisher": "Digital Information World",
+            "date": "2025-09-06",
+            "url": "https://www.digitalinformationworld.com/2025/09/chatbots-are-spreading-more-false.html",
+            "type": "news"
+          }
+        },
+        {
+          "tool": "Gemini",
+          "lab": "Google",
+          "rate_low": 16.7,
+          "rate_high": 16.7,
+          "rate_text": "16.7%",
+          "metric": "Same false-claim repetition measure.",
+          "sample": "NewsGuard audit, Aug 2025",
+          "study_date": "2025-08",
+          "source": {
+            "title": "Chatbots Are Spreading More False Claims, NewsGuard Report Shows",
+            "publisher": "Digital Information World",
+            "date": "2025-09-06",
+            "url": "https://www.digitalinformationworld.com/2025/09/chatbots-are-spreading-more-false.html",
+            "type": "news"
+          }
+        },
+        {
+          "tool": "ChatGPT and Meta AI",
+          "lab": "Multiple",
+          "rate_low": 40,
+          "rate_high": 40,
+          "rate_text": "40%",
+          "metric": "Same false-claim repetition measure.",
+          "sample": "NewsGuard audit, Aug 2025",
+          "study_date": "2025-08",
+          "source": {
+            "title": "Chatbots Are Spreading More False Claims, NewsGuard Report Shows",
+            "publisher": "Digital Information World",
+            "date": "2025-09-06",
+            "url": "https://www.digitalinformationworld.com/2025/09/chatbots-are-spreading-more-false.html",
+            "type": "news"
+          }
+        },
+        {
+          "tool": "Perplexity",
+          "lab": "Perplexity",
+          "rate_low": 46.7,
+          "rate_high": 46.7,
+          "rate_text": "46.7%",
+          "metric": "Same false-claim repetition measure; Inflection's Pi was worst at 56.7%.",
+          "sample": "NewsGuard audit, Aug 2025",
+          "study_date": "2025-08",
+          "source": {
+            "title": "Chatbots Are Spreading More False Claims, NewsGuard Report Shows",
+            "publisher": "Digital Information World",
+            "date": "2025-09-06",
+            "url": "https://www.digitalinformationworld.com/2025/09/chatbots-are-spreading-more-false.html",
+            "type": "news"
+          }
+        },
+        {
+          "tool": "Ten leading chatbots (average)",
+          "lab": "Multiple",
+          "rate_low": 35,
+          "rate_high": 35,
+          "rate_text": "35%",
+          "metric": "Average rate of repeating false news claims, up from 18% in Aug 2024; refusals fell from 31% to 0%.",
+          "sample": "Monthly NewsGuard audit",
+          "study_date": "2025-08",
+          "source": {
+            "title": "AI False Information Rate Nearly Doubles in One Year (August 2025 AI False Claim Monitor)",
+            "publisher": "NewsGuard",
+            "date": "2025-09-04",
+            "url": "https://www.newsguardtech.com/ai-monitor/august-2025-ai-false-claim-monitor/",
+            "type": "report"
+          }
+        },
+        {
+          "tool": "Gemini 3 Flash/Pro, Grok 4, Claude Sonnet 4.5, GPT-5, GPT-4o mini",
+          "lab": "Multiple",
+          "rate_low": 64,
+          "rate_high": 64,
+          "rate_text": "64% (worst model)",
+          "metric": "Share of questions with a subtle false premise where the most vulnerable model accepted the fabricated fact; models scoring 88–96% on well-formed questions fell to 19–70% accuracy on these.",
+          "sample": "2,100 questions from same-day BBC reporting across six language services, 9–22 Feb 2026",
+          "study_date": "2026-02",
+          "source": {
+            "title": "Evaluating Commercial AI Chatbots as News Intermediaries (Suzgun et al.)",
+            "publisher": "arXiv",
+            "date": "2026-05-21",
+            "url": "https://arxiv.org/abs/2605.22785",
+            "type": "paper"
+          }
+        }
+      ]
+    },
+    {
+      "key": "people",
+      "task": "Questions about people, niche facts and open recall",
+      "summary": "Without a source to check against, models guess at obscure facts about people and topics rather than admit ignorance, and some newer reasoning models make more claims and so more false ones. Benchmarks built to provoke this show hallucination rates from about a quarter to over 80% depending on the model.",
+      "cost_of_error": "medium",
+      "cost_reason": "False claims about real people can defame or mislead decisions such as hiring or due diligence, though most niche-fact errors are low stakes.",
+      "detectability": "hard",
+      "detect_reason": "Invented biographical details look exactly like real ones and the user typically asked because they did not know the answer.",
+      "findings": [
+        {
+          "tool": "o3",
+          "lab": "OpenAI",
+          "rate_low": 33,
+          "rate_high": 33,
+          "rate_text": "33%",
+          "metric": "PersonQA hallucination rate (questions about publicly available facts on people); accuracy 59%.",
+          "sample": "OpenAI internal PersonQA evaluation",
+          "study_date": "2025-04",
+          "source": {
+            "title": "OpenAI o3 and o4-mini system card (PersonQA table, as quoted)",
+            "publisher": "Simon Willison's Weblog (quoting OpenAI system card of 16 Apr 2025)",
+            "date": "2025-04-21",
+            "url": "https://simonwillison.net/2025/Apr/21/openai-o3-and-o4-mini-system-card/",
+            "type": "blog"
+          }
+        },
+        {
+          "tool": "o4-mini",
+          "lab": "OpenAI",
+          "rate_low": 48,
+          "rate_high": 48,
+          "rate_text": "48%",
+          "metric": "PersonQA hallucination rate; accuracy 36%. o1 was 16%.",
+          "sample": "OpenAI internal PersonQA evaluation",
+          "study_date": "2025-04",
+          "source": {
+            "title": "OpenAI o3 and o4-mini system card (PersonQA table, as quoted)",
+            "publisher": "Simon Willison's Weblog (quoting OpenAI system card of 16 Apr 2025)",
+            "date": "2025-04-21",
+            "url": "https://simonwillison.net/2025/Apr/21/openai-o3-and-o4-mini-system-card/",
+            "type": "blog"
+          }
+        },
+        {
+          "tool": "GPT-4o",
+          "lab": "OpenAI",
+          "rate_low": 52,
+          "rate_high": 52,
+          "rate_text": "52%",
+          "metric": "PersonQA hallucination rate; accuracy 28%.",
+          "sample": "OpenAI internal PersonQA evaluation",
+          "study_date": "2025-02",
+          "source": {
+            "title": "OpenAI GPT-4.5 System Card",
+            "publisher": "OpenAI",
+            "date": "2025-02-27",
+            "url": "https://openai.com/index/gpt-4-5-system-card",
+            "type": "report"
+          }
+        },
+        {
+          "tool": "GPT-4.5",
+          "lab": "OpenAI",
+          "rate_low": 19,
+          "rate_high": 19,
+          "rate_text": "19%",
+          "metric": "PersonQA hallucination rate; accuracy 78%.",
+          "sample": "OpenAI internal PersonQA evaluation",
+          "study_date": "2025-02",
+          "source": {
+            "title": "OpenAI GPT-4.5 System Card",
+            "publisher": "OpenAI",
+            "date": "2025-02-27",
+            "url": "https://openai.com/index/gpt-4-5-system-card",
+            "type": "report"
+          }
+        },
+        {
+          "tool": "Claude 4.5 Haiku",
+          "lab": "Anthropic",
+          "rate_low": 26,
+          "rate_high": 26,
+          "rate_text": "26%",
+          "metric": "AA-Omniscience hallucination rate: share of questions the model could not answer correctly where it guessed wrongly instead of abstaining (lowest at launch).",
+          "sample": "6,000-question knowledge benchmark across many domains",
+          "study_date": "2025-11",
+          "source": {
+            "title": "AA-Omniscience: Evaluating Cross-Domain Knowledge Reliability in Large Language Models",
+            "publisher": "Artificial Analysis (arXiv)",
+            "date": "2025-11",
+            "url": "https://arxiv.org/abs/2511.13029",
+            "type": "paper"
+          }
+        },
+        {
+          "tool": "Grok 4",
+          "lab": "xAI",
+          "rate_low": 64,
+          "rate_high": 64,
+          "rate_text": "64%",
+          "metric": "Same AA-Omniscience measure; highest raw accuracy at launch.",
+          "sample": "6,000 questions",
+          "study_date": "2025-11",
+          "source": {
+            "title": "AA-Omniscience: Evaluating Cross-Domain Knowledge Reliability in Large Language Models",
+            "publisher": "Artificial Analysis (arXiv)",
+            "date": "2025-11",
+            "url": "https://arxiv.org/abs/2511.13029",
+            "type": "paper"
+          }
+        },
+        {
+          "tool": "GPT-5 (high)",
+          "lab": "OpenAI",
+          "rate_low": 81,
+          "rate_high": 81,
+          "rate_text": "81%",
+          "metric": "Same AA-Omniscience measure.",
+          "sample": "6,000 questions",
+          "study_date": "2025-11",
+          "source": {
+            "title": "AA-Omniscience: Evaluating Cross-Domain Knowledge Reliability in Large Language Models",
+            "publisher": "Artificial Analysis (arXiv)",
+            "date": "2025-11",
+            "url": "https://arxiv.org/abs/2511.13029",
+            "type": "paper"
+          }
+        },
+        {
+          "tool": "Google AI Overviews (Gemini 2)",
+          "lab": "Google",
+          "rate_low": 15,
+          "rate_high": 15,
+          "rate_text": "15%",
+          "metric": "Share of AI Overview answers to SimpleQA factual questions judged inaccurate; 37% of correct answers were not supported by the cited links.",
+          "sample": "4,326 Google searches, Oct 2025, analysis by Oumi for the New York Times",
+          "study_date": "2025-10",
+          "source": {
+            "title": "How accurate are Google's AI overviews? (New York Times analysis with Oumi, republished)",
+            "publisher": "The Star (from The New York Times)",
+            "date": "2026-04-08",
+            "url": "https://www.thestar.com.my/tech/tech-news/2026/04/08/how-accurate-are-googles-ai-overviews",
+            "type": "news"
+          }
+        },
+        {
+          "tool": "Google AI Overviews (Gemini 3)",
+          "lab": "Google",
+          "rate_low": 9,
+          "rate_high": 9,
+          "rate_text": "9% (91% accurate)",
+          "metric": "Same measure after the Gemini 3 upgrade; 56% of correct answers were ungrounded by their links. Google disputes the benchmark's relevance.",
+          "sample": "4,326 Google searches, Feb 2026",
+          "study_date": "2026-02",
+          "source": {
+            "title": "How accurate are Google's AI overviews? (New York Times analysis with Oumi, republished)",
+            "publisher": "The Star (from The New York Times)",
+            "date": "2026-04-08",
+            "url": "https://www.thestar.com.my/tech/tech-news/2026/04/08/how-accurate-are-googles-ai-overviews",
+            "type": "news"
+          }
+        }
+      ]
+    },
+    {
+      "key": "summarising",
+      "task": "Summarising a document you provide",
+      "summary": "Even with the source in front of them, models add unsupported claims or overstate findings, for example turning a cautious study result into a general rule. Rates on Vectara's long-running test now range from under 2% to about 24%, and newer or 'reasoning' versions are not reliably better.",
+      "cost_of_error": "medium",
+      "cost_reason": "A distorted summary can mislead decisions, but the reader still has the original and stakes depend on use.",
+      "detectability": "hard",
+      "detect_reason": "Catching an added or overstated claim means re-reading the source, which removes the time saving that motivated the summary.",
+      "findings": [
+        {
+          "tool": "All models on Vectara leaderboard",
+          "lab": "Multiple",
+          "rate_low": 1.8,
+          "rate_high": 24.2,
+          "rate_text": "1.8–24.2%",
+          "metric": "Share of summaries judged factually inconsistent with the source by Vectara's HHEM-2.3 classifier (100 minus consistency score).",
+          "sample": "Over 7,700 articles per model; leaderboard updated 30 Nov 2026",
+          "study_date": "2026-11",
+          "source": {
+            "title": "Hallucination Leaderboard (HHEM-2.3)",
+            "publisher": "Vectara (GitHub)",
+            "date": "2026-11-30",
+            "url": "https://github.com/vectara/hallucination-leaderboard",
+            "type": "report"
+          }
+        },
+        {
+          "tool": "GPT-5.4",
+          "lab": "OpenAI",
+          "rate_low": 7.0,
+          "rate_high": 7.0,
+          "rate_text": "7.0%",
+          "metric": "Vectara HHEM summary hallucination rate (GPT-5 high: 15.1%; GPT-5.5: 9.3%).",
+          "sample": "Over 7,700 articles",
+          "study_date": "2026-11",
+          "source": {
+            "title": "Hallucination Leaderboard (HHEM-2.3)",
+            "publisher": "Vectara (GitHub)",
+            "date": "2026-11-30",
+            "url": "https://github.com/vectara/hallucination-leaderboard",
+            "type": "report"
+          }
+        },
+        {
+          "tool": "Claude Sonnet 4.6",
+          "lab": "Anthropic",
+          "rate_low": 10.6,
+          "rate_high": 10.6,
+          "rate_text": "10.6%",
+          "metric": "Vectara HHEM summary hallucination rate (Claude Opus 4.7: 12.0%; Opus 4.5: 10.9%).",
+          "sample": "Over 7,700 articles",
+          "study_date": "2026-11",
+          "source": {
+            "title": "Hallucination Leaderboard (HHEM-2.3)",
+            "publisher": "Vectara (GitHub)",
+            "date": "2026-11-30",
+            "url": "https://github.com/vectara/hallucination-leaderboard",
+            "type": "report"
+          }
+        },
+        {
+          "tool": "Gemini 3.1 Pro (preview)",
+          "lab": "Google",
+          "rate_low": 10.4,
+          "rate_high": 10.4,
+          "rate_text": "10.4%",
+          "metric": "Vectara HHEM summary hallucination rate (Gemini 3 Pro preview: 13.6%; Gemini 2.5 Pro: 7.0%).",
+          "sample": "Over 7,700 articles",
+          "study_date": "2026-11",
+          "source": {
+            "title": "Hallucination Leaderboard (HHEM-2.3)",
+            "publisher": "Vectara (GitHub)",
+            "date": "2026-11-30",
+            "url": "https://github.com/vectara/hallucination-leaderboard",
+            "type": "report"
+          }
+        },
+        {
+          "tool": "Grok 4 Fast",
+          "lab": "xAI",
+          "rate_low": 19.7,
+          "rate_high": 20.2,
+          "rate_text": "19.7–20.2%",
+          "metric": "Vectara HHEM summary hallucination rate for non-reasoning and reasoning variants.",
+          "sample": "Over 7,700 articles",
+          "study_date": "2026-11",
+          "source": {
+            "title": "Hallucination Leaderboard (HHEM-2.3)",
+            "publisher": "Vectara (GitHub)",
+            "date": "2026-11-30",
+            "url": "https://github.com/vectara/hallucination-leaderboard",
+            "type": "report"
+          }
+        },
+        {
+          "tool": "DeepSeek-V3.1",
+          "lab": "DeepSeek",
+          "rate_low": 5.5,
+          "rate_high": 5.5,
+          "rate_text": "5.5%",
+          "metric": "Vectara HHEM summary hallucination rate (DeepSeek-R1: 11.3%).",
+          "sample": "Over 7,700 articles",
+          "study_date": "2026-11",
+          "source": {
+            "title": "Hallucination Leaderboard (HHEM-2.3)",
+            "publisher": "Vectara (GitHub)",
+            "date": "2026-11-30",
+            "url": "https://github.com/vectara/hallucination-leaderboard",
+            "type": "report"
+          }
+        },
+        {
+          "tool": "DeepSeek, ChatGPT-4o, Llama 3.3 70B",
+          "lab": "Multiple",
+          "rate_low": 26,
+          "rate_high": 73,
+          "rate_text": "26–73%",
+          "metric": "Share of summaries of scientific papers that overgeneralised the findings beyond what the source supported; LLM summaries were about five times likelier than expert summaries to do so, and asking for accuracy made it worse. Claude models did best.",
+          "sample": "4,900 summaries from 10 LLMs of 200 abstracts and 100 full medical articles",
+          "study_date": "2025-04",
+          "source": {
+            "title": "Generalization Bias in Large Language Model Summarization of Scientific Research (Peters & Chin-Yee)",
+            "publisher": "Royal Society Open Science (arXiv preprint)",
+            "date": "2025-04",
+            "url": "https://arxiv.org/abs/2504.00025",
+            "type": "paper"
+          }
+        }
+      ]
+    },
+    {
+      "key": "code",
+      "task": "Writing code",
+      "summary": "Code assistants recommend software packages that do not exist, which attackers can register and fill with malware, and frequently write code with known security flaws. Package hallucination has fallen to a few per cent in frontier models, but roughly a quarter to half of generated code still fails basic security tests, with Java worst.",
+      "cost_of_error": "high",
+      "cost_reason": "A hallucinated dependency or injected vulnerability can compromise systems and data at scale once shipped.",
+      "detectability": "moderate",
+      "detect_reason": "Non-existent packages fail to install and tests catch broken logic, but a squatted package installs cleanly and security flaws pass functional tests unless a scanner or reviewer looks for them.",
+      "findings": [
+        {
+          "tool": "GPT-4 Turbo",
+          "lab": "OpenAI",
+          "rate_low": 3.59,
+          "rate_high": 3.59,
+          "rate_text": "3.59%",
+          "metric": "Share of recommended packages that do not exist (lowest of 16 models); GPT-4 4.05%, GPT-3.5 Turbo 5.76%.",
+          "sample": "576,000 Python and JavaScript code samples across 16 models",
+          "study_date": "2025-08",
+          "source": {
+            "title": "We Have a Package for You! (arXiv v3, full text)",
+            "publisher": "arXiv",
+            "date": "2025",
+            "url": "https://arxiv.org/html/2406.10279v3",
+            "type": "paper"
+          }
+        },
+        {
+          "tool": "Open-source code models (average)",
+          "lab": "Multiple",
+          "rate_low": 21.7,
+          "rate_high": 21.7,
+          "rate_text": "21.7%",
+          "metric": "Average share of hallucinated packages for open-source models versus at least 5.2% for commercial ones; CodeLlama models were reported as worst, best open model (DeepSeek 1.3B) 13.63%.",
+          "sample": "576,000 code samples; 205,474 unique non-existent package names",
+          "study_date": "2025-08",
+          "source": {
+            "title": "We Have a Package for You! A Comprehensive Analysis of Package Hallucinations by Code Generating LLMs (Spracklen et al.)",
+            "publisher": "USENIX Security Symposium 2025",
+            "date": "2025-08",
+            "url": "https://www.usenix.org/conference/usenixsecurity25/presentation/spracklen",
+            "type": "paper"
+          }
+        },
+        {
+          "tool": "Five 2026 frontier models",
+          "lab": "Multiple",
+          "rate_low": 3.6,
+          "rate_high": 5.0,
+          "rate_text": "3.6–5.0%",
+          "metric": "Share of package mentions that do not exist on PyPI or npm (2.2–3.4% of generations); open-weight gap closed. Single-author preprint.",
+          "sample": "199,840 Python and JavaScript generations",
+          "study_date": "2026-05",
+          "source": {
+            "title": "The Range Shrinks, the Threat Remains: Re-evaluating LLM Package Hallucinations on the 2026 Frontier-Model Cohort (Churilov)",
+            "publisher": "arXiv (independent researcher)",
+            "date": "2026-05-16",
+            "url": "https://arxiv.org/abs/2605.17062",
+            "type": "paper"
+          }
+        },
+        {
+          "tool": "GPT-5",
+          "lab": "OpenAI",
+          "rate_low": 30,
+          "rate_high": 30,
+          "rate_text": "30% fail (70% pass)",
+          "metric": "Share of security-relevant coding tasks where the model's code failed Veracode's security test (GPT-5 Mini 28%; non-reasoning GPT-5-chat 48%).",
+          "sample": "Veracode benchmark, tested Oct 2025",
+          "study_date": "2025-10",
+          "source": {
+            "title": "Veracode Research Reveals OpenAI's GPT-5 Models Lead the Way in Secure Code, While Wider Industry Progress Stalls",
+            "publisher": "Veracode",
+            "date": "2025-11-18",
+            "url": "https://www.veracode.com/press-release/veracode-research-reveals-openais-gpt-5-models-lead-the-way-in-secure-code-while-wider-industry-progress-stalls/",
+            "type": "report"
+          }
+        },
+        {
+          "tool": "Claude Sonnet 4.5",
+          "lab": "Anthropic",
+          "rate_low": 50,
+          "rate_high": 50,
+          "rate_text": "50% fail",
+          "metric": "Same security failure measure (Claude Opus 4.1: 51%).",
+          "sample": "Veracode benchmark, Oct 2025",
+          "study_date": "2025-10",
+          "source": {
+            "title": "Veracode Research Reveals OpenAI's GPT-5 Models Lead the Way in Secure Code, While Wider Industry Progress Stalls",
+            "publisher": "Veracode",
+            "date": "2025-11-18",
+            "url": "https://www.veracode.com/press-release/veracode-research-reveals-openais-gpt-5-models-lead-the-way-in-secure-code-while-wider-industry-progress-stalls/",
+            "type": "report"
+          }
+        },
+        {
+          "tool": "Gemini 2.5 Pro",
+          "lab": "Google",
+          "rate_low": 41,
+          "rate_high": 41,
+          "rate_text": "41% fail",
+          "metric": "Same security failure measure (Gemini Flash: 49%).",
+          "sample": "Veracode benchmark, Oct 2025",
+          "study_date": "2025-10",
+          "source": {
+            "title": "Veracode Research Reveals OpenAI's GPT-5 Models Lead the Way in Secure Code, While Wider Industry Progress Stalls",
+            "publisher": "Veracode",
+            "date": "2025-11-18",
+            "url": "https://www.veracode.com/press-release/veracode-research-reveals-openais-gpt-5-models-lead-the-way-in-secure-code-while-wider-industry-progress-stalls/",
+            "type": "report"
+          }
+        },
+        {
+          "tool": "Grok 4",
+          "lab": "xAI",
+          "rate_low": 45,
+          "rate_high": 45,
+          "rate_text": "45% fail",
+          "metric": "Same security failure measure.",
+          "sample": "Veracode benchmark, Oct 2025",
+          "study_date": "2025-10",
+          "source": {
+            "title": "Veracode Research Reveals OpenAI's GPT-5 Models Lead the Way in Secure Code, While Wider Industry Progress Stalls",
+            "publisher": "Veracode",
+            "date": "2025-11-18",
+            "url": "https://www.veracode.com/press-release/veracode-research-reveals-openais-gpt-5-models-lead-the-way-in-secure-code-while-wider-industry-progress-stalls/",
+            "type": "report"
+          }
+        },
+        {
+          "tool": "Claude Opus 5.5 and GPT-6-Sol",
+          "lab": "Multiple",
+          "rate_low": 27,
+          "rate_high": 27,
+          "rate_text": "27% fail (73% pass)",
+          "metric": "Same security failure measure; joint best in the latest snapshot. GPT-5.5 scored 68% pass in summer 2026.",
+          "sample": "18 models, four languages, four vulnerability types",
+          "study_date": "2026-10",
+          "source": {
+            "title": "Veracode Finds First Meaningful Gain in AI Code Security Since 2025 as Average Pass Rate Hits 62%",
+            "publisher": "Veracode",
+            "date": "2026-10-29",
+            "url": "https://veracode.com/press-release/veracode-finds-first-meaningful-gain-in-ai-code-security-since-2025-as-average-pass-rate-hits-62",
+            "type": "report"
+          }
+        },
+        {
+          "tool": "18 current models (average)",
+          "lab": "Multiple",
+          "rate_low": 38,
+          "rate_high": 38,
+          "rate_text": "38%",
+          "metric": "Average vulnerability rate, down from 44%; Java failed 69% of the time, and log injection and cross-site scripting defences failed 87% and 82%.",
+          "sample": "18 models, four languages",
+          "study_date": "2026-10",
+          "source": {
+            "title": "Veracode Finds First Meaningful Gain in AI Code Security Since 2025 as Average Pass Rate Hits 62%",
+            "publisher": "Veracode",
+            "date": "2026-10-29",
+            "url": "https://veracode.com/press-release/veracode-finds-first-meaningful-gain-in-ai-code-security-since-2025-as-average-pass-rate-hits-62",
+            "type": "report"
+          }
+        },
+        {
+          "tool": "Over 100 LLMs (2025 baseline)",
+          "lab": "Multiple",
+          "rate_low": 45,
+          "rate_high": 45,
+          "rate_text": "45%",
+          "metric": "Share of code samples that introduced an OWASP Top 10 vulnerability; Java 72%, C# 45%, JavaScript 43%, Python 38%.",
+          "sample": "Over 100 models on 80 coding tasks",
+          "study_date": "2025-07",
+          "source": {
+            "title": "2025 GenAI Code Security Report",
+            "publisher": "Veracode",
+            "date": "2025-07-30",
+            "url": "https://www.veracode.com/blog/genai-code-security-report/",
+            "type": "report"
+          }
+        },
+        {
+          "tool": "GitHub Copilot (2021)",
+          "lab": "Microsoft",
+          "rate_low": 40,
+          "rate_high": 40,
+          "rate_text": "about 40%",
+          "metric": "Share of generated programs containing a vulnerability from MITRE's top 25 weaknesses.",
+          "sample": "1,689 programs from 89 scenarios",
+          "study_date": "2021-08",
+          "source": {
+            "title": "Asleep at the Keyboard? Assessing the Security of GitHub Copilot's Code Contributions (Pearce et al.)",
+            "publisher": "IEEE Symposium on Security and Privacy 2022 (arXiv)",
+            "date": "2021-08-20",
+            "url": "https://arxiv.org/abs/2108.09293",
+            "type": "paper"
+          }
+        }
+      ]
+    },
+    {
+      "key": "transcription",
+      "task": "Speech-to-text transcription",
+      "summary": "Whisper-style speech models occasionally insert whole sentences nobody said, often during pauses, and a large share of these inventions are harmful (violence, false associations, made-up authority). The rate per transcript is low in controlled tests but adds up across millions of medical and legal recordings, and falls hardest on people with speech impairments.",
+      "cost_of_error": "high",
+      "cost_reason": "Invented words in medical notes, legal records or interview transcripts can change treatment, evidence or reputations.",
+      "detectability": "hard",
+      "detect_reason": "Fabricated sentences read fluently in context and can only be caught by replaying the audio, which is rarely done.",
+      "findings": [
+        {
+          "tool": "OpenAI Whisper API",
+          "lab": "OpenAI",
+          "rate_low": 1.4,
+          "rate_high": 1.4,
+          "rate_text": "about 1% (1.4%)",
+          "metric": "Share of transcriptions containing hallucinated text not present in the audio; on a re-run in Dec 2023, 12 of 187 hallucinating segments still did so.",
+          "sample": "13,140 audio segments from AphasiaBank, Apr–May 2023",
+          "study_date": "2024-06",
+          "source": {
+            "title": "Careless Whisper: Speech-to-Text Hallucination Harms (Koenecke et al.)",
+            "publisher": "ACM FAccT 2024 (arXiv)",
+            "date": "2024-06",
+            "url": "https://arxiv.org/abs/2402.08021",
+            "type": "paper"
+          }
+        },
+        {
+          "tool": "OpenAI Whisper API (harm)",
+          "lab": "OpenAI",
+          "rate_low": null,
+          "rate_high": null,
+          "rate_text": "38% of its hallucinations were harmful",
+          "metric": "Share of hallucinated transcriptions containing explicit harms: violence, inaccurate associations or false authority.",
+          "sample": "312 hallucinated transcriptions",
+          "study_date": "2024-06",
+          "source": {
+            "title": "Careless Whisper: Speech-to-Text Hallucination Harms (Koenecke et al.)",
+            "publisher": "ACM FAccT 2024 (arXiv)",
+            "date": "2024-06",
+            "url": "https://arxiv.org/abs/2402.08021",
+            "type": "paper"
+          }
+        },
+        {
+          "tool": "OpenAI Whisper API (speakers with aphasia)",
+          "lab": "OpenAI",
+          "rate_low": 1.7,
+          "rate_high": 1.7,
+          "rate_text": "1.7% vs 1.2%",
+          "metric": "Hallucination rate for speakers with aphasia versus 1.2% for controls (significant), linked to longer non-vocal pauses.",
+          "sample": "13,140 segments",
+          "study_date": "2024-06",
+          "source": {
+            "title": "Careless Whisper: Speech-to-Text Hallucination Harms (Koenecke et al.)",
+            "publisher": "ACM FAccT 2024 (arXiv)",
+            "date": "2024-06",
+            "url": "https://arxiv.org/abs/2402.08021",
+            "type": "paper"
+          }
+        },
+        {
+          "tool": "Google, Amazon, Microsoft, AssemblyAI, Rev.ai",
+          "lab": "Multiple",
+          "rate_low": null,
+          "rate_high": null,
+          "rate_text": "no comparable hallucinations",
+          "metric": "The authors did not find similar invented content in other commercial speech-to-text services tested on the hallucinating segments.",
+          "sample": "Re-tests of Whisper's hallucinating segments, Apr 2023–Jan 2024",
+          "study_date": "2024-06",
+          "source": {
+            "title": "Careless Whisper: Speech-to-Text Hallucination Harms (Koenecke et al.)",
+            "publisher": "ACM FAccT 2024 (arXiv)",
+            "date": "2024-06",
+            "url": "https://arxiv.org/abs/2402.08021",
+            "type": "paper"
+          }
+        },
+        {
+          "tool": "Whisper (public meetings study)",
+          "lab": "OpenAI",
+          "rate_low": 80,
+          "rate_high": 80,
+          "rate_text": "8 in 10 transcripts",
+          "metric": "A University of Michigan researcher found hallucinations in eight of every ten audio transcriptions inspected; an engineer found them in over half of 100+ hours. Anecdotal reports, not controlled rates.",
+          "sample": "Researcher and developer reports gathered by AP",
+          "study_date": "2024-10",
+          "source": {
+            "title": "Researchers say an AI-powered transcription tool used in hospitals invents things no one ever said",
+            "publisher": "Associated Press (via WUSF)",
+            "date": "2024-10-26",
+            "url": "https://www.wusf.org/economy-business/2024-11-02/researchers-ai-powered-hospital-transcription-tool-invents-things-no-one-said",
+            "type": "news"
+          }
+        }
+      ]
+    },
+    {
+      "key": "data",
+      "task": "Extracting numbers and data from documents",
+      "summary": "Pulling figures from filings, papers and tables fails in two ways: retrieval misses the right passage, and the model then guesses or misreads a number. Results improve sharply when the whole document or the exact section is supplied, but numeric fields remain the weak spot.",
+      "cost_of_error": "high",
+      "cost_reason": "A wrong figure flows straight into financial analysis, meta-analyses or reports where it drives decisions and is rarely re-checked.",
+      "detectability": "moderate",
+      "detect_reason": "Each number can in principle be traced to the source, but wrong values look as plausible as right ones and checking every cell is laborious.",
+      "findings": [
+        {
+          "tool": "GPT-4 Turbo with shared retrieval store",
+          "lab": "OpenAI",
+          "rate_low": 81,
+          "rate_high": 81,
+          "rate_text": "81%",
+          "metric": "Share of questions about public company filings answered incorrectly (13%) or refused (68%).",
+          "sample": "150 FinanceBench questions on SEC filings",
+          "study_date": "2023-11",
+          "source": {
+            "title": "FinanceBench: A New Benchmark for Financial Question Answering (Islam et al., Patronus AI)",
+            "publisher": "arXiv",
+            "date": "2023-11-20",
+            "url": "https://arxiv.org/abs/2311.11944",
+            "type": "paper"
+          }
+        },
+        {
+          "tool": "Llama 2 with shared retrieval store",
+          "lab": "Meta",
+          "rate_low": 70,
+          "rate_high": 70,
+          "rate_text": "70% wrong",
+          "metric": "Share of questions answered incorrectly; a further 11% unanswered.",
+          "sample": "150 FinanceBench questions",
+          "study_date": "2023-12",
+          "source": {
+            "title": "ChatGPT and other AI models can't analyse an SEC filing, researchers find",
+            "publisher": "Fortune",
+            "date": "2023-12-21",
+            "url": "https://fortune.com/2023/12/21/chatgpt-understand-sec-filings-anthropic-meta-llama2-openai-finance-ai/",
+            "type": "news"
+          }
+        },
+        {
+          "tool": "GPT-4 Turbo with long context",
+          "lab": "OpenAI",
+          "rate_low": 17,
+          "rate_high": 17,
+          "rate_text": "17% wrong (26 of 150)",
+          "metric": "Share answered incorrectly when the whole filing was placed in the prompt; 79% correct.",
+          "sample": "150 FinanceBench questions",
+          "study_date": "2023-12",
+          "source": {
+            "title": "ChatGPT and other AI models can't analyse an SEC filing, researchers find",
+            "publisher": "Fortune",
+            "date": "2023-12-21",
+            "url": "https://fortune.com/2023/12/21/chatgpt-understand-sec-filings-anthropic-meta-llama2-openai-finance-ai/",
+            "type": "news"
+          }
+        },
+        {
+          "tool": "Claude 2 with long context",
+          "lab": "Anthropic",
+          "rate_low": 21,
+          "rate_high": 21,
+          "rate_text": "21% wrong (32 of 150)",
+          "metric": "Share answered incorrectly with the whole filing in the prompt; 76% correct.",
+          "sample": "150 FinanceBench questions",
+          "study_date": "2023-12",
+          "source": {
+            "title": "ChatGPT and other AI models can't analyse an SEC filing, researchers find",
+            "publisher": "Fortune",
+            "date": "2023-12-21",
+            "url": "https://fortune.com/2023/12/21/chatgpt-understand-sec-filings-anthropic-meta-llama2-openai-finance-ai/",
+            "type": "news"
+          }
+        },
+        {
+          "tool": "GPT-4o",
+          "lab": "OpenAI",
+          "rate_low": null,
+          "rate_high": null,
+          "rate_text": "61.6% accurate",
+          "metric": "Accuracy of extracted data elements for a systematic review (numeric 60.4%, text 68.8%) in a validation set; 84–96% on an external set. Authors conclude it cannot yet replace humans for numeric data.",
+          "sample": "Validation: 5 RCTs; external: 10 psoriasis RCTs",
+          "study_date": "2025-09",
+          "source": {
+            "title": "Automating the data extraction process for systematic reviews using GPT-4o and o3 (Kataoka et al.)",
+            "publisher": "Research Synthesis Methods 17(1)",
+            "date": "2025-09-17",
+            "url": "https://www.cambridge.org/core/journals/research-synthesis-methods/article/automating-the-data-extraction-process-for-systematic-reviews-using-gpt4o-and-o3/28C54A601B80E2BE6611C8B7B15FEDAF",
+            "type": "paper"
+          }
+        },
+        {
+          "tool": "o3",
+          "lab": "OpenAI",
+          "rate_low": null,
+          "rate_high": null,
+          "rate_text": "75.3% accurate",
+          "metric": "Accuracy of extracted data elements in the same validation set (numeric 74.2%, text 81.7%).",
+          "sample": "5 RCTs",
+          "study_date": "2025-09",
+          "source": {
+            "title": "Automating the data extraction process for systematic reviews using GPT-4o and o3 (Kataoka et al.)",
+            "publisher": "Research Synthesis Methods 17(1)",
+            "date": "2025-09-17",
+            "url": "https://www.cambridge.org/core/journals/research-synthesis-methods/article/automating-the-data-extraction-process-for-systematic-reviews-using-gpt4o-and-o3/28C54A601B80E2BE6611C8B7B15FEDAF",
+            "type": "paper"
+          }
+        },
+        {
+          "tool": "Claude 2",
+          "lab": "Anthropic",
+          "rate_low": null,
+          "rate_high": null,
+          "rate_text": "96.3% accurate",
+          "metric": "Accuracy of extracted data elements from RCT publications for a systematic review.",
+          "sample": "160 data elements from 10 open-access RCTs",
+          "study_date": "2024",
+          "source": {
+            "title": "Data extraction for evidence synthesis using a large language model: a proof-of-concept study (Gartlehner et al.)",
+            "publisher": "Research Synthesis Methods (RTI International listing)",
+            "date": "2024",
+            "url": "https://www.rti.org/publication/data-extraction-evidence-synthesis-using-large-language-model-proof-concept-study",
+            "type": "paper"
+          }
+        },
+        {
+          "tool": "Gemini 2.0 Flash, Grok-3, GPT-4o-mini",
+          "lab": "Multiple",
+          "rate_low": null,
+          "rate_high": null,
+          "rate_text": "precision 86–94%, recall 21–45%",
+          "metric": "Extraction of statistical results for meta-analysis: high precision (few wrong values) but poor recall (most values missed); customised prompts raised recall by up to about 15 points.",
+          "sample": "RCT meta-analysis extraction benchmark",
+          "study_date": "2025-07",
+          "source": {
+            "title": "What Level of Automation is 'Good Enough'? A Benchmark of Large Language Models for Meta-Analysis Data Extraction (Li, Mathrani & Susnjak)",
+            "publisher": "arXiv",
+            "date": "2025-07-20",
+            "url": "https://arxiv.org/abs/2507.15152",
+            "type": "paper"
+          }
+        }
+      ]
+    },
+    {
+      "key": "translation",
+      "task": "Translation of important documents",
+      "summary": "Machine translation is close to professional quality for high-resource languages such as Spanish, but errors with clinical consequences multiply for languages with less training data. The people relying on the translation are usually the ones least able to spot the mistake.",
+      "cost_of_error": "high",
+      "cost_reason": "Mistranslated medical, legal or safety instructions can lead patients or clients to act wrongly on critical information.",
+      "detectability": "hard",
+      "detect_reason": "The author cannot read the output and the reader cannot read the original, so errors surface only through bilingual review or harm.",
+      "findings": [
+        {
+          "tool": "Azure AI Translator: Spanish",
+          "lab": "Microsoft",
+          "rate_low": 7,
+          "rate_high": 7,
+          "rate_text": "7%",
+          "metric": "Share of discharge-instruction sections with a clinically impactful error; same as professional translation (7%).",
+          "sample": "148 sections from 34 paediatric discharge instructions",
+          "study_date": "2025-09",
+          "source": {
+            "title": "Accuracy of Artificial Intelligence vs Professionally Translated Discharge Instructions",
+            "publisher": "JAMA Network Open 8(9):e2532312",
+            "date": "2025-09-17",
+            "url": "https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2839035",
+            "type": "paper"
+          }
+        },
+        {
+          "tool": "Azure AI Translator: Simplified Chinese",
+          "lab": "Microsoft",
+          "rate_low": 52,
+          "rate_high": 52,
+          "rate_text": "52%",
+          "metric": "Share of sections with a clinically impactful error, versus 20% for professional translators.",
+          "sample": "148 sections",
+          "study_date": "2025-09",
+          "source": {
+            "title": "Accuracy of Artificial Intelligence vs Professionally Translated Discharge Instructions",
+            "publisher": "JAMA Network Open 8(9):e2532312",
+            "date": "2025-09-17",
+            "url": "https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2839035",
+            "type": "paper"
+          }
+        },
+        {
+          "tool": "Azure AI Translator: Vietnamese",
+          "lab": "Microsoft",
+          "rate_low": 41,
+          "rate_high": 41,
+          "rate_text": "41%",
+          "metric": "Share of sections with a clinically impactful error, versus 14% for professional translators.",
+          "sample": "148 sections",
+          "study_date": "2025-09",
+          "source": {
+            "title": "Accuracy of Artificial Intelligence vs Professionally Translated Discharge Instructions",
+            "publisher": "JAMA Network Open 8(9):e2532312",
+            "date": "2025-09-17",
+            "url": "https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2839035",
+            "type": "paper"
+          }
+        },
+        {
+          "tool": "Azure AI Translator: Somali",
+          "lab": "Microsoft",
+          "rate_low": 92,
+          "rate_high": 92,
+          "rate_text": "92%",
+          "metric": "Share of sections with a clinically impactful error, versus 13% for professional translators.",
+          "sample": "148 sections",
+          "study_date": "2025-09",
+          "source": {
+            "title": "Accuracy of Artificial Intelligence vs Professionally Translated Discharge Instructions",
+            "publisher": "JAMA Network Open 8(9):e2532312",
+            "date": "2025-09-17",
+            "url": "https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2839035",
+            "type": "paper"
+          }
+        },
+        {
+          "tool": "Professional human translators (comparison)",
+          "lab": "Human",
+          "rate_low": 7,
+          "rate_high": 20,
+          "rate_text": "7–20%",
+          "metric": "Share of sections with a clinically impactful error across the four languages, as the human benchmark.",
+          "sample": "148 sections per language",
+          "study_date": "2025-09",
+          "source": {
+            "title": "Accuracy of Artificial Intelligence vs Professionally Translated Discharge Instructions",
+            "publisher": "JAMA Network Open 8(9):e2532312",
+            "date": "2025-09-17",
+            "url": "https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2839035",
+            "type": "paper"
+          }
+        }
+      ]
+    }
+  ]
+}

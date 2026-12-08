@@ -1,0 +1,129 @@
+{
+  "updated": "2026-12",
+  "intro": "Across eight kinds of work the same few habits separate the teams getting value from AI from the ones making the news. These are those habits, distilled from every do and don’t on this site. Each principle links to the cases behind it.",
+  "preflight": [
+    {"q": "What happens if this is wrong?", "hint": "The higher the cost of an error, the more checking it needs. A brainstorm and a court filing are different jobs."},
+    {"q": "Can I check the output, and will I?", "hint": "If you can’t verify it quickly, or won’t, don’t delegate it. Ask for sources, tests or a trail you can follow."},
+    {"q": "Whose data am I putting in?", "hint": "Client, patient, pupil and unpublished material belongs only in tools your organisation has approved."},
+    {"q": "Who signs it off?", "hint": "A named person with the expertise to spot mistakes, not the tool and not ‘the team’."},
+    {"q": "Who needs to know AI was used?", "hint": "Journals, courts, clients, students, readers and customers increasingly expect to be told."}
+  ],
+  "ladder": [
+    {"level": "Low stakes", "examples": "Brainstorming, outlines, explaining code or a concept to yourself, first drafts only you will read.", "oversight": "Use freely. Skim the output and treat it as a starting point."},
+    {"level": "Medium stakes", "examples": "Internal reports, teaching materials, code merged into a shared codebase, marketing copy.", "oversight": "Read all of it. Run tests, check figures, and say where AI was used."},
+    {"level": "High stakes", "examples": "Court filings, clinical records, published journalism and research, client deliverables, anything touching production systems or personal data.", "oversight": "Check every fact, citation and quote against the primary source, use approved tools only, keep an audit trail, and have a named expert sign off."}
+  ],
+  "principles": [
+    {
+      "title": "Check every citation, quote and figure against the original",
+      "summary": "AI produces plausible references, quotations and numbers that don’t exist or don’t say what it claims. This is the single most common failure in the cases on this site, and it has cost lawyers fines, consultancies refunds and journalists their jobs.",
+      "steps": ["Open every source the AI cites; never cite what you haven’t read.", "Check quotes word for word against the original.", "Re-derive key figures from the underlying data.", "Treat ‘just formatting’ a citation as a task that still needs checking."],
+      "evidence": [
+        {"domain": "law", "match": "Don't file citations you have not read yourself"},
+        {"domain": "law", "match": "Don't treat 'just formatting' as a safe AI task"},
+        {"domain": "research", "match": "Don't cite references you haven't opened yourself"},
+        {"domain": "consulting", "match": "Don't submit reports with unchecked AI citations"},
+        {"domain": "journalism", "match": "Don't paste AI-extracted quotes without checking the original"},
+        {"domain": "law", "match": "Check every authority against an authoritative source"}
+      ]
+    },
+    {
+      "title": "Keep a named, qualified person accountable",
+      "summary": "Regulators, courts, journals and Anthropic’s own usage policy agree: the professional, not the tool, owns the output. That only works if a specific person with real expertise reviews it and has the authority to change it.",
+      "steps": ["Name who signs off each AI-assisted output before work starts.", "Make sure that person could have done the work without AI.", "Give reviewers time to review; don’t use AI to check AI and call it done."],
+      "evidence": [
+        {"domain": "overview", "match": "Have a qualified person review high-stakes AI recommendations"},
+        {"domain": "journalism", "match": "Make a named editor sign off AI-assisted work"},
+        {"domain": "healthcare", "match": "Review and correct every AI-drafted note before signing"},
+        {"domain": "law", "match": "Set clear review roles and protect junior training"},
+        {"domain": "consulting", "match": "Keep accountability with named senior managers"},
+        {"domain": "software", "match": "Put people with real expertise in charge"}
+      ]
+    },
+    {
+      "title": "Give AI the tasks it’s good at, and know where the edge is",
+      "summary": "AI’s abilities are uneven. On tasks inside its frontier it makes people faster and better; just outside it, people using AI do worse than people without it. Success also falls as tasks get longer.",
+      "steps": ["Start with tasks that are quick to check: drafting, summarising material you have, explaining, boilerplate.", "Break long jobs into checkpoints.", "Measure whether it is actually saving time and improving quality, rather than trusting the feeling."],
+      "evidence": [
+        {"domain": "consulting", "match": "Learn which tasks sit inside AI's capability frontier"},
+        {"domain": "consulting", "match": "Don't trust AI on tasks outside its frontier"},
+        {"domain": "software", "match": "Don't assume AI is speeding you up; measure it"},
+        {"domain": "software", "match": "Delegate work that is quick to check"},
+        {"domain": "overview", "match": "Don't hand over long, complex tasks unchecked"}
+      ]
+    },
+    {
+      "title": "Build checking into the workflow",
+      "summary": "The best deployments don’t rely on people remembering to check; they make AI show its working. Linked sources, tests and saved code turn ‘trust me’ into something a reviewer can verify in seconds.",
+      "steps": ["Ask for answers that link each claim to its source.", "For code, write or request tests first and let the agent iterate against them.", "Keep the data, code and prompts behind every figure.", "Have a person validate results independently before they leave the team."],
+      "evidence": [
+        {"domain": "healthcare", "match": "Insist on answers that cite their sources"},
+        {"domain": "software", "match": "Ask for tests first, then let the agent iterate"},
+        {"domain": "research", "match": "Keep the code and sources behind every AI output"},
+        {"domain": "research", "match": "Have a human verify every AI-extracted data point"},
+        {"domain": "security", "match": "Validate every AI finding before you report it"}
+      ]
+    },
+    {
+      "title": "Keep confidential data in approved tools",
+      "summary": "Pasting client files, patient notes, pupils’ records or unpublished manuscripts into a personal AI account has caused breaches, lost legal privilege and broken confidentiality rules. Approved, contracted tools exist for exactly this reason.",
+      "steps": ["Use only tools your organisation has approved for that class of data.", "Check where data goes and whether it is used for training.", "Assume consumer chat logs can be seized or disclosed."],
+      "evidence": [
+        {"domain": "overview", "match": "Don't paste confidential data into unapproved AI tools"},
+        {"domain": "healthcare", "match": "Don't paste patient data into personal AI accounts"},
+        {"domain": "law", "match": "Don't assume consumer AI chats are privileged"},
+        {"domain": "research", "match": "Don't upload confidential manuscripts or grant applications to AI"},
+        {"domain": "education", "match": "Keep pupils' personal data out of AI tools"},
+        {"domain": "consulting", "match": "Keep client data inside firm-controlled AI tools"}
+      ]
+    },
+    {
+      "title": "Limit what AI agents can touch",
+      "summary": "Agents that can run commands, read inboxes or deploy code can do real damage when they are wrong or tricked. Production databases have been wiped, and secrets stolen through prompt injection and poisoned packages.",
+      "steps": ["Sandbox agents: restrict file and network access.", "Keep agents away from production and live credentials.", "Read destructive commands before approving them.", "Don’t let an agent with private access read untrusted content."],
+      "evidence": [
+        {"domain": "software", "match": "Sandbox the agent's file and network access"},
+        {"domain": "software", "match": "Don't give a coding agent access to production"},
+        {"domain": "software", "match": "Don't approve destructive commands you haven't fully understood"},
+        {"domain": "security", "match": "Don't let agents with private access read untrusted input"},
+        {"domain": "security", "match": "Don't leave AI command-line tools runnable without permission checks"}
+      ]
+    },
+    {
+      "title": "Be open about how AI was used",
+      "summary": "Disclosure is becoming a rule rather than a courtesy: journals, funders, courts, clients and audiences expect it, and hidden AI use is what turns a mistake into a scandal.",
+      "steps": ["Say which tool was used and for what.", "Follow the disclosure rules of your journal, court, funder or client.", "Tell people when they are talking to AI, or when AI is listening."],
+      "evidence": [
+        {"domain": "research", "match": "Disclose which AI tool you used, and why"},
+        {"domain": "journalism", "match": "Tell audiences how and where AI was used"},
+        {"domain": "consulting", "match": "Tell clients up front if and how you'll use AI"},
+        {"domain": "law", "match": "Don't pass on AI drafts without saying so"},
+        {"domain": "healthcare", "match": "Tell patients when AI is listening, and respect objections"},
+        {"domain": "overview", "match": "Tell people when they are talking to AI"}
+      ]
+    },
+    {
+      "title": "Protect the skills you’ll need to check the AI",
+      "summary": "Checking AI depends on expertise that AI use can wear away. Students who hand over the thinking learn less, clinicians’ unaided skills have slipped, and novices get far less out of agents than experts.",
+      "steps": ["Attempt the work first, then use AI to explain and challenge it.", "Use tutoring-style tools that guide rather than answer.", "Make deliberate space for juniors to build core skills."],
+      "evidence": [
+        {"domain": "education", "match": "Attempt it yourself first, then ask why"},
+        {"domain": "education", "match": "Don't hand students an unguarded chatbot for practice"},
+        {"domain": "healthcare", "match": "Don't let AI support erode your core skills"},
+        {"domain": "education", "match": "Use AI tutors that guide step by step"}
+      ]
+    },
+    {
+      "title": "Don’t mistake fluency, scores or marketing for reliability",
+      "summary": "Confident prose, benchmark results, ‘hallucination-free’ claims and AI-detector scores all invite more trust than they deserve. People defer to wrong AI suggestions even against their own judgement.",
+      "steps": ["Treat polished output with the same scepticism as a rough draft.", "Ask vendors for independent evidence, not claims.", "Never treat an AI-detector score as proof.", "When your judgement disagrees with the AI, investigate before deferring."],
+      "evidence": [
+        {"domain": "overview", "match": "Don't treat fluent AI answers as verified facts"},
+        {"domain": "law", "match": "Don't believe 'hallucination-free' marketing from legal AI tools"},
+        {"domain": "education", "match": "Don't treat an AI-detector score as proof"},
+        {"domain": "healthcare", "match": "Don't defer to AI when your judgement disagrees"},
+        {"domain": "education", "match": "Question polished AI outputs, not just rough ones"}
+      ]
+    }
+  ]
+}
