@@ -1,0 +1,215 @@
+{
+  "domain": "education",
+  "title": "Teaching & learning",
+  "summary": "Students use Claude mainly to explain concepts and draft or polish coursework, while teachers use it most to build curricula, lesson plans and interactive materials. The key tension is that the same tool that can tutor brilliantly can also do the thinking for the learner: well-designed AI tutors have doubled learning gains in trials, but unguarded chatbots and full delegation leave students worse off when the AI is taken away, and attempts to police it with AI detectors have wrongly accused students.",
+  "claude_uses": [
+    {
+      "workflow": "Coursework explanations and drafting",
+      "detail": "In about 575,000 academic conversations from university accounts, students most often used Claude to create or improve educational content (39.3%) and to get technical explanations or solutions for assignments (33.5%). Nearly half of conversations were 'direct', seeking answers with little back-and-forth, which Anthropic flagged as a risk to learning.",
+      "source": {
+        "title": "Anthropic Education Report: How university students use Claude",
+        "publisher": "Anthropic",
+        "date": "2025-04-08",
+        "url": "https://www.anthropic.com/news/anthropic-education-report-how-university-students-use-claude",
+        "type": "report"
+      }
+    },
+    {
+      "workflow": "Curriculum development",
+      "detail": "In about 74,000 conversations from higher-education staff, developing curricula was the top use (57%), followed by academic research (13%) and assessing student performance (7%). Teaching and instruction tasks were mostly collaborative rather than handed over entirely.",
+      "source": {
+        "title": "Anthropic Education Report: How educators use Claude",
+        "publisher": "Anthropic",
+        "date": "2025-08-27",
+        "url": "https://www.anthropic.com/news/anthropic-education-report-how-educators-use-claude",
+        "type": "report"
+      }
+    },
+    {
+      "workflow": "Building interactive teaching tools",
+      "detail": "Educators use Claude's Artifacts feature to build interactive games and simulations, quizzes with automatic feedback, grading rubrics and subject-specific tools such as a chemistry stoichiometry game, rather than just generating static text.",
+      "source": {
+        "title": "Anthropic Education Report: How educators use Claude",
+        "publisher": "Anthropic",
+        "date": "2025-08-27",
+        "url": "https://www.anthropic.com/news/anthropic-education-report-how-educators-use-claude",
+        "type": "report"
+      }
+    },
+    {
+      "workflow": "Socratic tutoring (Learning mode)",
+      "detail": "Claude for Education launched with a Learning mode that asks guiding questions and highlights core concepts instead of handing over answers. Northeastern University (about 50,000 students and staff), the London School of Economics and Champlain College were the first campus-wide partners.",
+      "source": {
+        "title": "Introducing Claude for Education",
+        "publisher": "Anthropic",
+        "date": "2025-04-02",
+        "url": "https://www.anthropic.com/news/introducing-claude-for-education",
+        "type": "blog"
+      }
+    },
+    {
+      "workflow": "K-12 lesson planning to standards",
+      "detail": "Claude for Teachers, free for verified US K-12 educators, drafts lesson plans and differentiated materials from widely used curricula mapped to all 50 states' standards, with conversations excluded from model training. A pilot in Detroit Public Schools will study its effect on teacher wellbeing and practice.",
+      "source": {
+        "title": "Introducing Claude for Teachers",
+        "publisher": "Anthropic",
+        "date": "2026-07-14",
+        "url": "https://www.anthropic.com/news/claude-for-teachers",
+        "type": "blog"
+      }
+    },
+    {
+      "workflow": "National teacher pilot",
+      "detail": "Anthropic announced a pilot with Iceland's Ministry of Education and Children giving hundreds of teachers access to Claude, with training, to prepare lessons and adapt materials for different learners. It is a time-limited trial, so treat it as a test of the approach rather than a proven result.",
+      "source": {
+        "title": "Anthropic and Iceland announce one of the world's first national AI education pilots",
+        "publisher": "Anthropic",
+        "date": "2025-11-04",
+        "url": "https://anthropic.com/news/anthropic-and-iceland-announce-one-of-the-world-s-first-national-ai-education-pilots",
+        "type": "blog"
+      }
+    }
+  ],
+  "dos": [
+    {
+      "rule": "Use AI tutors that guide step by step",
+      "why": "A tutor built to reveal one step at a time and make students attempt problems keeps the thinking with the learner, which is where the learning happens.",
+      "example": "In a randomised trial with Harvard physics students, a GPT-4 tutor told never to give the full solution at once produced median learning gains more than double those of an in-class active-learning lesson, in less time.",
+      "source": {
+        "title": "AI tutoring outperforms in-class active learning: an RCT introducing a novel research-based design in an authentic educational setting (Scientific Reports)",
+        "publisher": "Scientific Reports (via PubMed Central)",
+        "date": "2025-06-03",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12179260/",
+        "type": "paper"
+      }
+    },
+    {
+      "rule": "Attempt it yourself first, then ask why",
+      "why": "Getting stuck and working through errors builds lasting skill; asking the AI conceptual follow-up questions keeps that benefit, whereas handing the whole task over loses it.",
+      "example": "In Anthropic's randomised study of 52 junior developers learning a new Python library, those who used AI only for conceptual questions or asked it to explain generated code scored well, while those who delegated fully scored lowest.",
+      "source": {
+        "title": "How AI assistance impacts the formation of coding skills",
+        "publisher": "Anthropic",
+        "date": "2026-01-29",
+        "url": "https://www.anthropic.com/research/AI-assistance-coding-skills",
+        "type": "paper"
+      }
+    },
+    {
+      "rule": "Separate secure assessments from AI-open ones",
+      "why": "Unsupervised work can no longer prove what a student knows on their own, so assessments need to be clearly split between those that verify learning and those that build it with AI allowed.",
+      "example": "The University of Sydney's 'two-lane' model uses a small number of supervised assessments (exams, vivas, interactive orals) to verify learning, while most assessments are open and teach responsible AI use.",
+      "source": {
+        "title": "Embracing the future of assessment at the University of Sydney",
+        "publisher": "University of Sydney (Teaching@Sydney)",
+        "date": "2023-12-08",
+        "url": "https://educational-innovation.sydney.edu.au/teaching@sydney/?p=19768",
+        "type": "policy"
+      }
+    },
+    {
+      "rule": "Keep pupils' personal data out of AI tools",
+      "why": "Pasting identifiable student information into general AI tools can breach data protection law and expose children's data to training or reuse.",
+      "example": "England's Department for Education guidance (updated August 2025) recommends personal data is not put into generative AI tools and, where strictly necessary, that schools comply with data law and tell pupils and parents.",
+      "source": {
+        "title": "Generative artificial intelligence (AI) in education",
+        "publisher": "UK Department for Education",
+        "date": "2025-08-12",
+        "url": "https://www.gov.uk/government/publications/generative-artificial-intelligence-in-education/generative-artificial-intelligence-ai-in-education",
+        "type": "policy"
+      }
+    },
+    {
+      "rule": "Question polished AI outputs, not just rough ones",
+      "why": "People check facts less when the AI hands back a finished-looking document or tool, which is exactly when errors are easiest to miss.",
+      "example": "Anthropic's AI Fluency Index (9,830 conversations, January 2026) found users who iterated questioned Claude's reasoning 5.6 times as often, but fact-checking fell from 9.2% to 5.5% when Claude produced polished artifacts.",
+      "source": {
+        "title": "The AI Fluency Index",
+        "publisher": "Anthropic",
+        "date": "2026-02-23",
+        "url": "https://academy.claude.com/tutorials/the-ai-fluency-index",
+        "type": "report"
+      }
+    }
+  ],
+  "donts": [
+    {
+      "rule": "Don't hand students an unguarded chatbot for practice",
+      "why": "A general chatbot will simply supply answers, so students perform better during practice but learn less, and the gap shows once the AI is removed.",
+      "example": "In a field experiment with nearly 1,000 Turkish high school maths students, those given a ChatGPT-style GPT-4 interface scored 17% lower on the later exam than students with no AI; a version with tutoring safeguards largely avoided the harm.",
+      "tool": "GPT-4 (ChatGPT-style interface)",
+      "source": {
+        "title": "Generative AI without guardrails can harm learning: Evidence from high school mathematics",
+        "publisher": "PNAS",
+        "date": "2025-07",
+        "url": "https://www.pnas.org/doi/10.1073/pnas.2422633122",
+        "type": "paper"
+      }
+    },
+    {
+      "rule": "Don't treat an AI-detector score as proof",
+      "why": "Detectors give probabilities, not evidence, and their makers warn against using them as the sole basis for penalties.",
+      "example": "Australian Catholic University logged nearly 6,000 misconduct referrals in 2024, about 90% involving suspected AI, relying heavily on Turnitin's detector. One wrongly accused student had her results withheld for six months and missed a graduate job; ACU dropped the detector in March 2025.",
+      "tool": "Turnitin AI detector",
+      "source": {
+        "title": "University wrongly accused students of using AI to cheat (reporting ABC News)",
+        "publisher": "Futurism",
+        "date": "2025-10-12",
+        "url": "https://futurism.com/artificial-intelligence/students-falsely-accused-cheating-with-ai",
+        "type": "news"
+      }
+    },
+    {
+      "rule": "Don't assume AI detectors judge all writers fairly",
+      "why": "Detectors flag simpler, less varied prose as machine-written, which penalises students writing in a second language.",
+      "example": "Stanford researchers found seven popular GPT detectors misclassified 61% of TOEFL essays by non-native English speakers as AI-generated, while being near-perfect on essays by US eighth-graders.",
+      "tool": "GPT detectors (various)",
+      "source": {
+        "title": "AI-Detectors Biased Against Non-Native English Writers",
+        "publisher": "Stanford HAI",
+        "date": "2023-05-15",
+        "url": "https://hai.stanford.edu/news/ai-detectors-biased-against-non-native-english-writers",
+        "type": "news"
+      }
+    },
+    {
+      "rule": "Don't rely on unsupervised essays to prove learning",
+      "why": "AI-assisted cheating is rising quickly and most of it goes undetected, so take-home work alone no longer shows what a student can do.",
+      "example": "A Guardian investigation using Freedom of Information data from 131 UK universities found almost 7,000 proven cases of AI cheating in 2023-24, or 5.1 per 1,000 students, up from 1.6 per 1,000 the year before.",
+      "tool": "ChatGPT and similar",
+      "source": {
+        "title": "UK students flock to AI to help them cheat",
+        "publisher": "The Register (reporting The Guardian)",
+        "date": "2025-06-16",
+        "url": "https://www.theregister.com/2025/06/16/university_ai_cheating/",
+        "type": "news"
+      }
+    },
+    {
+      "rule": "Don't use AI on course materials without telling students",
+      "why": "Students notice AI-made materials, and hidden use by staff looks like a double standard when students are told not to use it.",
+      "example": "In 2025 a Northeastern University business student spotted ChatGPT traces, odd images and a stray prompt in her professor's lecture notes and asked for her roughly $8,000 course fee back. The university refused, but the professor said in hindsight he wished he had checked more closely and urged transparency.",
+      "tool": "ChatGPT, Perplexity, Gamma",
+      "source": {
+        "title": "Northeastern college student demanded her tuition fees back after catching her professor using OpenAI's ChatGPT",
+        "publisher": "Fortune",
+        "date": "2025-05-15",
+        "url": "https://fortune.com/2025/05/15/chatgpt-openai-northeastern-college-student-tuition-fees-back-catching-professor/",
+        "type": "news"
+      }
+    },
+    {
+      "rule": "Don't hand grading over to AI wholesale",
+      "why": "Grading needs judgement about a particular student and course, and faculty themselves rate AI as weakest at it.",
+      "example": "In Anthropic's analysis of educator conversations, 48.9% of grading-related chats were automation-heavy (Claude doing the work), the second-highest of any teaching task, even though surveyed Northeastern faculty rated AI least effective for grading.",
+      "tool": "Claude",
+      "source": {
+        "title": "Anthropic Education Report: How educators use Claude",
+        "publisher": "Anthropic",
+        "date": "2025-08-27",
+        "url": "https://www.anthropic.com/news/anthropic-education-report-how-educators-use-claude",
+        "type": "report"
+      }
+    }
+  ]
+}

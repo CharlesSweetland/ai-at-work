@@ -1,0 +1,215 @@
+{
+  "domain": "journalism",
+  "title": "Journalism & media",
+  "summary": "Writing and editing are among the most common things people use Claude for, and newsrooms are now adopting it formally, mostly for drafting help, copy-editing, reformatting and sifting large document sets rather than writing finished stories. The rule of thumb across AP, the BBC, Reuters and the Guardian is the same: AI output is raw material, a named journalist checks every fact and quote, and audiences are told when AI played a part. The worst failures, from fake book lists to invented quotes, came from publishing AI text that nobody checked against the original source.",
+  "claude_uses": [
+    {
+      "workflow": "Writing and editing",
+      "detail": "In Anthropic's first Economic Index, arts, design, media and related tasks made up 10.3% of Claude conversations, mostly writing and editing, against just 1.4% of US workers in those jobs.",
+      "source": {
+        "title": "The Anthropic Economic Index",
+        "publisher": "Anthropic",
+        "date": "2025-02-10",
+        "url": "https://www.anthropic.com/news/the-anthropic-economic-index",
+        "type": "report"
+      }
+    },
+    {
+      "workflow": "Copy-editing",
+      "detail": "Between August and November 2025 the share of Claude.ai traffic tied to arts, media and entertainment tasks rose again, driven mainly by copy-editing and fiction writing, reversing a decline seen in earlier reports.",
+      "source": {
+        "title": "Anthropic Economic Index report: Economic primitives",
+        "publisher": "Anthropic",
+        "date": "2026-01-15",
+        "url": "https://www.anthropic.com/research/anthropic-economic-index-january-2026-report",
+        "type": "report"
+      }
+    },
+    {
+      "workflow": "Drafting articles iteratively",
+      "detail": "In spring 2026 data, blog posts and articles written in Claude's chat and Cowork tools took around 13 rounds of back-and-forth on average, and about 81% of them were for work, suggesting people use Claude as an editing partner rather than a one-shot writer.",
+      "source": {
+        "title": "Anthropic Economic Index report: Cadences",
+        "publisher": "Anthropic",
+        "date": "2026-06-26",
+        "url": "https://www.anthropic.com/research/economic-index-june-2026-report",
+        "type": "report"
+      }
+    },
+    {
+      "workflow": "Marketing and comms copy at scale",
+      "detail": "When businesses build Claude into their own systems through the API, creating marketing materials was one of the largest single use clusters, at about 4.7% of enterprise API traffic.",
+      "source": {
+        "title": "Anthropic Economic Index report: Uneven geographic and enterprise AI adoption",
+        "publisher": "Anthropic",
+        "date": "2025-09-15",
+        "url": "https://www.anthropic.com/research/anthropic-economic-index-september-2025-report",
+        "type": "report"
+      }
+    },
+    {
+      "workflow": "Public broadcaster newsroom pilot",
+      "detail": "Australia's ABC struck a deal with Anthropic in mid-2026 that opened the way for staff to use Claude in news work, with an early trial reworking regional radio bulletins into online articles under journalists' review.",
+      "source": {
+        "title": "ABC will trial using AI for journalism. What are the risks and benefits?",
+        "publisher": "The Conversation (via University of Sydney)",
+        "date": "2026-07-06",
+        "url": "https://mediated-trust-arts.sydney.edu.au/news/abc-will-trial-using-ai-for-journalism-what-are-the-risks-and-benefits-286841/",
+        "type": "news"
+      }
+    },
+    {
+      "workflow": "Headline and alt-text suggestions",
+      "detail": "During a December 2024 strike, Guardian managers trialled optional AI tools, reported to include Claude, that suggested headlines and image descriptions; the paper said journalists still wrote and edited the stories, but the NUJ objected to the timing.",
+      "source": {
+        "title": "Guardian accused of using AI to help produce stories during strikes",
+        "publisher": "The Telegraph (via Yahoo News)",
+        "date": "2025-01-17",
+        "url": "https://www.yahoo.com/news/guardian-accused-undermining-strikes-using-174423895.html",
+        "type": "news"
+      }
+    }
+  ],
+  "dos": [
+    {
+      "rule": "Treat AI output as unvetted source material",
+      "why": "Language models produce fluent text that can be wrong, so anything they produce needs the same sourcing checks as a tip from an unknown caller.",
+      "example": "The Associated Press told staff in August 2023 that generative AI output must go through normal editorial judgement and sourcing standards, and must not be used to create publishable content.",
+      "source": {
+        "title": "\"Not a replacement of journalists in any way\": AP clarifies standards around generative AI",
+        "publisher": "Nieman Lab",
+        "date": "2023-08-16",
+        "url": "https://www.niemanlab.org/2023/08/not-a-replacement-of-journalists-in-any-way-ap-clarifies-standards-around-generative-ai/",
+        "type": "news"
+      }
+    },
+    {
+      "rule": "Make a named editor sign off AI-assisted work",
+      "why": "Accountability for accuracy cannot be handed to a tool; a human with authority to change or spike the piece has to approve it.",
+      "example": "The BBC requires a journalist to review and approve any AI-assisted story before it runs, Reuters requires reporters to verify AI-generated claims, and the Guardian's 2026 policy needs explicit approval from a senior editor.",
+      "source": {
+        "title": "How three newsrooms are charting different paths for AI use",
+        "publisher": "Nieman Lab (from The Conversation)",
+        "date": "2026-07-29",
+        "url": "https://niemanlab.org/2026/07/how-three-newsrooms-are-charting-different-paths-for-ai-use",
+        "type": "news"
+      }
+    },
+    {
+      "rule": "Tell audiences how and where AI was used",
+      "why": "Audiences are far more comfortable with human-led journalism than AI-led news, and few believe journalists routinely check AI output, so openness protects trust.",
+      "example": "A Reuters Institute survey across six countries found only 12% comfortable with news made entirely by AI against 62% for fully human news, and just 27% of Americans thought journalists always or often check AI outputs.",
+      "source": {
+        "title": "People are using ChatGPT twice as much as they were last year. They're still just as skeptical of AI in news",
+        "publisher": "Nieman Lab",
+        "date": "2025-10-08",
+        "url": "https://www.niemanlab.org/2025/10/people-are-using-chatgpt-twice-as-much-as-they-were-last-year-theyre-still-just-as-skeptical-of-ai-in-news/",
+        "type": "news"
+      }
+    },
+    {
+      "rule": "Use AI to find leads, then verify evidence yourself",
+      "why": "AI is good at triaging huge document sets and spotting patterns, but it is weak at producing evidence that can stand up in print.",
+      "example": "The New York Times built an internal tool for the Epstein files that over 100 journalists queried more than 5,000 times, while forum speakers stressed that verification and editorial judgement stay human.",
+      "source": {
+        "title": "\"Uber agents,\" undercover AI personas, and other ways newsrooms are using AI in investigations",
+        "publisher": "Nieman Lab",
+        "date": "2026-10-07",
+        "url": "https://www.niemanlab.org/2026/10/uber-agents-undercover-ai-personas-and-other-ways-newsrooms-are-using-ai-in-investigations/",
+        "type": "news"
+      }
+    },
+    {
+      "rule": "Keep sources and confidential material in approved tools",
+      "why": "Anything pasted into an unmanaged AI tool may leave your control, which can expose sources and breach confidentiality.",
+      "example": "AP's 2023 standards bar staff from entering confidential or sensitive information into AI tools, and it also forbids using AI to add or remove elements from photos, video or audio.",
+      "source": {
+        "title": "\"Not a replacement of journalists in any way\": AP clarifies standards around generative AI",
+        "publisher": "Nieman Lab",
+        "date": "2023-08-16",
+        "url": "https://www.niemanlab.org/2023/08/not-a-replacement-of-journalists-in-any-way-ap-clarifies-standards-around-generative-ai/",
+        "type": "news"
+      }
+    }
+  ],
+  "donts": [
+    {
+      "rule": "Don't publish AI-generated lists or facts unchecked",
+      "why": "Models confidently invent plausible names, titles and details, and syndication spreads the error to every outlet that runs it.",
+      "example": "In May 2025 a syndicated King Features supplement in the Chicago Sun-Times and Philadelphia Inquirer recommended 15 summer books, 10 of which did not exist; the freelance writer admitted using AI and was dropped.",
+      "tool": "Unknown",
+      "source": {
+        "title": "How an AI-generated summer reading list got published in major newspapers",
+        "publisher": "NPR",
+        "date": "2025-05-20",
+        "url": "https://www.npr.org/2025/05/20/nx-s1-5405022/fake-summer-reading-list-ai",
+        "type": "news"
+      }
+    },
+    {
+      "rule": "Don't paste AI-extracted quotes without checking the original",
+      "why": "Even when asked to copy text, a model may paraphrase or invent wording and present it as a direct quote.",
+      "example": "In February 2026 Ars Technica retracted a story whose quotes had been altered by AI; the reporter said a Claude Code-based tool refused the task, so he used ChatGPT, did not check the result, and was later fired.",
+      "tool": "ChatGPT (after a Claude Code-based tool declined)",
+      "source": {
+        "title": "Ars Technica Fires Reporter Over AI-Generated Quotes",
+        "publisher": "TheWrap",
+        "date": "2026-03-03",
+        "url": "https://thewrap.com/media-platforms/journalism/ars-technica-fires-ai-reporter-fabricated-quotes",
+        "type": "news"
+      }
+    },
+    {
+      "rule": "Don't let AI write explainers without expert editing",
+      "why": "AI-written service journalism can contain basic factual and maths errors and borrowed phrasing that light-touch editing misses.",
+      "example": "CNET quietly published 77 AI-assisted personal finance explainers and, after outside scrutiny in January 2023, had to correct 41 of them before pausing the programme.",
+      "tool": "CNET in-house AI engine",
+      "source": {
+        "title": "CNET had to correct most of its AI-written articles",
+        "publisher": "Engadget",
+        "date": "2023-01-25",
+        "url": "https://www.engadget.com/cnet-corrected-41-of-its-77-ai-written-articles-201519489.html",
+        "type": "news"
+      }
+    },
+    {
+      "rule": "Don't invent bylines or reporters for AI content",
+      "why": "Fake authors are a direct deception of readers and destroy trust in the whole masthead once exposed.",
+      "example": "Futurism revealed in November 2023 that Sports Illustrated had run product reviews under writers who did not exist, with headshots bought from an AI-face site; the profiles vanished and SI blamed a contractor, AdVon Commerce.",
+      "tool": "Unknown (AI-generated headshots)",
+      "source": {
+        "title": "Sports Illustrated published articles by fake, AI-generated writers",
+        "publisher": "Futurism",
+        "date": "2023-11-27",
+        "url": "https://futurism.com/sports-illustrated-ai-generated-writers",
+        "type": "news"
+      }
+    },
+    {
+      "rule": "Don't rely on chatbots as a news source",
+      "why": "AI assistants often misattribute, garble or invent details when answering news questions, so their answers are a starting point at best.",
+      "example": "A study by 22 public service broadcasters in 18 countries, published in October 2025, found 45% of answers from ChatGPT, Copilot, Gemini and Perplexity had at least one significant issue, and 31% had serious sourcing problems.",
+      "tool": "ChatGPT, Copilot, Gemini, Perplexity",
+      "source": {
+        "title": "Largest study of its kind shows AI assistants misrepresent news content 45% of the time – regardless of language or territory",
+        "publisher": "European Broadcasting Union",
+        "date": "2025-10-22",
+        "url": "https://www.ebu.ch/news/2025/10/ai-s-systemic-distortion-of-news-is-consistent-across-languages-and-territories-international-study-by-public-service-broadcaste",
+        "type": "report"
+      }
+    },
+    {
+      "rule": "Don't trust AI summaries of news without review",
+      "why": "Automated summaries and chatbot answers regularly distort news, and errors carry your brand when they appear under your name.",
+      "example": "Apple paused its AI news notification summaries in January 2025 after the BBC complained about false alerts, including a BBC-branded alert falsely claiming Luigi Mangione had shot himself.",
+      "tool": "Apple Intelligence",
+      "source": {
+        "title": "Apple pauses AI notification summaries of news alerts in latest iOS beta",
+        "publisher": "Engadget",
+        "date": "2025-01-16",
+        "url": "https://www.engadget.com/ai/apple-pauses-ai-notification-summaries-of-news-alerts-in-latest-ios-beta-195900023.html",
+        "type": "news"
+      }
+    }
+  ]
+}

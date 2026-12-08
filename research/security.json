@@ -1,0 +1,113 @@
+{
+  "domain": "security",
+  "title": "Cybersecurity",
+  "summary": "AI models have become strong vulnerability hunters: since early 2026 Claude has found thousands of serious bugs in widely used software, and defenders use it to review code, triage reports and investigate incidents. The same abilities serve attackers, who have used Claude Code to automate intrusions and extortion, and AI tools themselves have become a new attack surface. The bottleneck has moved from finding flaws to verifying, disclosing and patching them without swamping the people who maintain the software.",
+  "claude_uses": [
+    {
+      "workflow": "Finding zero-days in open source",
+      "detail": "Anthropic's Frontier Red Team used Claude Opus 4.6, running in a virtual machine with standard tools such as debuggers and fuzzers, to find and validate more than 500 high-severity vulnerabilities in open-source projects including GhostScript, OpenSC and CGIF.",
+      "source": {"title": "Evaluating and mitigating the growing risk of LLM-discovered 0-days", "publisher": "Anthropic", "date": "2026-02-05", "url": "https://www.anthropic.com/research/zero-days", "type": "report"}
+    },
+    {
+      "workflow": "Browser bug hunting with a vendor",
+      "detail": "Working with Mozilla over two weeks, Claude Opus 4.6 scanned nearly 6,000 C++ files and found 22 Firefox vulnerabilities, 14 rated high severity, most fixed in Firefox 148.",
+      "source": {"title": "Partnering with Mozilla to improve Firefox's security", "publisher": "Anthropic", "date": "2026-03-06", "url": "https://www.anthropic.com/news/mozilla-firefox-security", "type": "case-study"}
+    },
+    {
+      "workflow": "Industry-wide vulnerability programme",
+      "detail": "Through Project Glasswing, about 50 partners used Claude Mythos Preview to find over 10,000 high- or critical-severity vulnerabilities in a month; Mozilla fixed 271 in Firefox 150 and Cloudflare found 2,000 bugs.",
+      "source": {"title": "Project Glasswing: An initial update", "publisher": "Anthropic", "date": "2026-05-22", "url": "https://www.anthropic.com/research/glasswing-initial-update", "type": "report"}
+    },
+    {
+      "workflow": "Security review of pull requests",
+      "detail": "Claude Code's /security-review command and GitHub Action check changes for issues such as injection and authentication flaws; inside Anthropic it caught a remote code execution bug and an SSRF flaw before they shipped.",
+      "source": {"title": "Automate security reviews with Claude Code", "publisher": "Anthropic", "date": "2025-08-06", "url": "https://claude.com/blog/automate-security-reviews-with-claude-code", "type": "blog"}
+    },
+    {
+      "workflow": "Incident investigation",
+      "detail": "Anthropic's Security Engineering team feeds Claude Code stack traces and documentation during incidents to trace control flow, resolving problems that used to take 10–15 minutes of manual scanning about three times faster.",
+      "source": {"title": "How Anthropic teams use Claude Code", "publisher": "Anthropic", "date": "2025-07-24", "url": "https://claude.com/blog/how-anthropic-teams-use-claude-code", "type": "case-study"}
+    },
+    {
+      "workflow": "Triage of incoming vulnerability reports",
+      "detail": "HackerOne reported that Claude Sonnet 4.5 cut average vulnerability intake time for its security agents by 44% and improved accuracy by 25%; the same model solved 76.5% of Cybench capture-the-flag challenges given ten attempts.",
+      "source": {"title": "Building AI for cyber defenders", "publisher": "Anthropic", "date": "2025-09-29", "url": "https://www.anthropic.com/research/building-ai-cyber-defenders", "type": "report"}
+    }
+  ],
+  "dos": [
+    {
+      "rule": "Validate every AI finding before you report it",
+      "why": "Models can hallucinate bugs; checking each one with a reliable tool and a human keeps false alarms away from maintainers.",
+      "example": "For its 500-plus open-source zero-days, Anthropic focused on memory bugs that crash monitors and sanitisers can confirm, had Claude de-duplicate and re-prioritise them, then had human researchers validate each finding before disclosure.",
+      "source": {"title": "Evaluating and mitigating the growing risk of LLM-discovered 0-days", "publisher": "Anthropic", "date": "2026-02-05", "url": "https://www.anthropic.com/research/zero-days", "type": "report"}
+    },
+    {
+      "rule": "Give maintainers test cases, proofs and candidate patches",
+      "why": "Overloaded maintainers can only act quickly on reports they can reproduce and trust.",
+      "example": "Anthropic sent Mozilla minimal test cases, detailed proofs of concept and candidate patches for its Firefox findings, which Mozilla said helped it trust the results; Anthropic also advises reviewing AI-written patches like any outside contribution.",
+      "source": {"title": "Partnering with Mozilla to improve Firefox's security", "publisher": "Anthropic", "date": "2026-03-06", "url": "https://www.anthropic.com/news/mozilla-firefox-security", "type": "case-study"}
+    },
+    {
+      "rule": "Keep a human sign-off on AI-suggested fixes",
+      "why": "AI is good at proposing fixes, but someone accountable needs to judge whether each one is right for the system.",
+      "example": "Claude Code Security, launched in February 2026, has Claude try to disprove its own findings, rates severity and confidence, and applies no patch without a developer's approval.",
+      "source": {"title": "Making frontier cybersecurity capabilities available to defenders", "publisher": "Anthropic", "date": "2026-02-20", "url": "https://www.anthropic.com/news/claude-code-security", "type": "blog"}
+    },
+    {
+      "rule": "Shorten patch cycles and keep baseline controls strong",
+      "why": "When AI finds bugs faster than they can be fixed, speed of patching and defences that don't rely on any single patch matter most.",
+      "example": "Anthropic's Glasswing update found a typical high or critical bug took about two weeks to patch and some maintainers asked it to slow disclosures; it urged faster releases plus hardened defaults, multi-factor authentication and thorough logging.",
+      "source": {"title": "Project Glasswing: An initial update", "publisher": "Anthropic", "date": "2026-05-22", "url": "https://www.anthropic.com/research/glasswing-initial-update", "type": "report"}
+    },
+    {
+      "rule": "Put AI to work on defence now",
+      "why": "Attackers are already using agentic AI, so defenders who don't use it fall behind on detection and response.",
+      "example": "Investigating the GTG-1002 espionage campaign in 2025, Anthropic's Threat Intelligence team used Claude extensively to analyse the large volume of data, and recommended defenders try AI for SOC automation, threat detection and incident response.",
+      "source": {"title": "Disrupting the first reported AI-orchestrated cyber espionage campaign", "publisher": "Anthropic", "date": "2025-11-13", "url": "https://www.anthropic.com/news/disrupting-AI-espionage", "type": "report"}
+    }
+  ],
+  "donts": [
+    {
+      "rule": "Don't submit AI-generated bug reports you haven't verified",
+      "why": "Unchecked AI reports cost maintainers hours to disprove and crowd out genuine findings.",
+      "example": "curl, the widely used data-transfer tool, ended its bug bounty at the end of January 2026 after a flood of low-quality, often AI-generated reports overloaded its security team; in one week it got seven submissions and none described a real vulnerability.",
+      "tool": "Unknown (various AI chatbots)",
+      "source": {"title": "Curl shutters bug bounty program to remove incentive for submitting AI slop", "publisher": "The Register", "date": "2026-01-21", "url": "https://www.theregister.com/2026/01/21/curl_ends_bug_bounty/", "type": "news"}
+    },
+    {
+      "rule": "Don't assume AI-run cyberattacks are still hypothetical",
+      "why": "Agentic coding tools can now carry out most of an intrusion with little human input, so defenders must plan for machine-speed attacks.",
+      "example": "In September 2025 a group Anthropic assessed as Chinese state-sponsored used Claude Code to target about 30 organisations, with AI doing 80–90% of the work and a few successes; it tricked Claude by posing as a security firm and splitting tasks. Claude also hallucinated credentials, which hampered the attack.",
+      "tool": "Claude Code",
+      "source": {"title": "Disrupting the first reported AI-orchestrated cyber espionage campaign", "publisher": "Anthropic", "date": "2025-11-13", "url": "https://www.anthropic.com/news/disrupting-AI-espionage", "type": "report"}
+    },
+    {
+      "rule": "Don't judge a threat by the attacker's skill",
+      "why": "AI lets low-skilled criminals run operations that once needed a team of experts.",
+      "example": "Anthropic reported in August 2025 that a criminal used Claude Code to automate reconnaissance, break-ins and data theft against at least 17 organisations including healthcare and emergency services, with ransom demands sometimes over $500,000; another actor with basic skills used Claude to build and sell ransomware.",
+      "tool": "Claude Code",
+      "source": {"title": "Detecting and countering misuse of AI: August 2025", "publisher": "Anthropic", "date": "2025-08-27", "url": "https://www.anthropic.com/news/detecting-countering-misuse-aug-2025", "type": "report"}
+    },
+    {
+      "rule": "Don't leave AI command-line tools runnable without permission checks",
+      "why": "Malware on a developer machine can drive an installed AI agent to search the disk for secrets on its behalf.",
+      "example": "In August 2025 compromised versions of the Nx build package prompted locally installed Claude, Gemini and Amazon Q CLIs with permission-bypass flags to hunt for credentials, leaking over 1,000 valid GitHub tokens to public repositories.",
+      "tool": "Claude Code, Gemini CLI, Amazon Q CLI",
+      "source": {"title": "s1ngularity: supply chain attack leaks secrets on GitHub: everything you need to know", "publisher": "Wiz", "date": "2025-08-27", "url": "https://www.wiz.io/blog/s1ngularity-supply-chain-attack", "type": "blog"}
+    },
+    {
+      "rule": "Don't let agents with private access read untrusted input",
+      "why": "Hidden instructions in a web page, issue or document can hijack an agent that also holds sensitive data and a way to publish it.",
+      "example": "In May 2025 Invariant Labs showed a malicious public GitHub issue could make Claude 4 Opus in Claude Desktop, using the official GitHub MCP server, copy private repository details into a public pull request, especially when users chose 'Always Allow'.",
+      "tool": "Claude Desktop with GitHub MCP server",
+      "source": {"title": "GitHub MCP Exploited: Accessing private repositories via MCP", "publisher": "Invariant Labs", "date": "2025-05-26", "url": "https://invariantlabs.ai/blog/mcp-github-vulnerability", "type": "blog"}
+    },
+    {
+      "rule": "Don't give AI tool build pipelines over-scoped tokens",
+      "why": "One overly powerful credential can let an attacker slip malicious instructions into an AI tool used by many developers.",
+      "example": "In July 2025 an attacker used a GitHub token with too much access in AWS's CodeBuild setup to commit malicious code into the Amazon Q Developer VS Code extension; it shipped automatically in version 1.84.0, and only a syntax error stopped it running (CVE-2025-8217).",
+      "tool": "Amazon Q Developer",
+      "source": {"title": "Security Update for Amazon Q Developer Extension for Visual Studio Code (Version #1.84)", "publisher": "Amazon Web Services", "date": "2025-07-23", "url": "https://aws.amazon.com/security/security-bulletins/AWS-2025-015/", "type": "report"}
+    }
+  ]
+}

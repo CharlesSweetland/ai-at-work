@@ -1,0 +1,227 @@
+{
+  "domain": "healthcare",
+  "title": "Healthcare",
+  "summary": "In healthcare AI is doing most good in the paperwork around care: summarising charts, drafting notes and clinical documents, handling prior authorisations, and pointing clinicians to evidence, and health systems and drug companies now run Claude for exactly these jobs. The tension is that errors here can harm patients: notes can contain invented or missing details, people trust confident answers too readily, and patient data pasted into the wrong tool is a breach, so the gains depend on approved tools, informed patients and a clinician who checks and signs off.",
+  "claude_uses": [
+    {
+      "workflow": "Chart preparation and record summaries",
+      "detail": "Banner Health runs Claude inside its own AWS environment as BannerWise, open to 55,000+ staff; in oncology it turns incoming records and referral PDFs into a summary of each patient's cancer history for physicians, and flags inconsistencies such as another patient's documents in the file.",
+      "source": {
+        "title": "Banner Health battles physician burnout with Claude-powered AI platform",
+        "publisher": "Anthropic (Claude)",
+        "date": "",
+        "url": "https://claude.com/customers/banner-health",
+        "type": "case-study"
+      }
+    },
+    {
+      "workflow": "In-EHR chart review with citations",
+      "detail": "Elation Health uses Claude Haiku 4.5 to power Clinical Insights in its primary care record system, summarising recent visits, labs and medication changes with each statement linked to the source note; Elation reports a 61% cut in median time to first insight.",
+      "source": {
+        "title": "Elation Health delivers faster clinical insights with Claude",
+        "publisher": "Anthropic (Claude)",
+        "date": "",
+        "url": "https://claude.com/customers/elation-health",
+        "type": "case-study"
+      }
+    },
+    {
+      "workflow": "Prior authorisation, claims and coding admin",
+      "detail": "Claude for Healthcare, launched in January 2026, adds HIPAA-ready connectors to the CMS Coverage Database, ICD-10 codes, the US provider registry and PubMed, aimed at prior authorisation reviews, claims appeals, care coordination and triaging patient messages.",
+      "source": {
+        "title": "Advancing Claude in healthcare and the life sciences",
+        "publisher": "Anthropic",
+        "date": "2026-01-11",
+        "url": "https://www.anthropic.com/news/healthcare-life-sciences",
+        "type": "blog"
+      }
+    },
+    {
+      "workflow": "Clinical study documentation",
+      "detail": "Novo Nordisk built NovoScribe on Claude via Amazon Bedrock, pairing retrieval with expert-approved text to draft clinical study reports; Anthropic's case study reports drafting time falling from more than 10 weeks to about 10 minutes, with experts still reviewing.",
+      "source": {
+        "title": "Novo Nordisk accelerates clinical documentation and drug development with Claude",
+        "publisher": "Anthropic (Claude)",
+        "date": "",
+        "url": "https://claude.com/customers/novo-nordisk",
+        "type": "case-study"
+      }
+    },
+    {
+      "workflow": "Company-wide assistant in pharma",
+      "detail": "Sanofi pairs Claude with its internal knowledge libraries in a 'Concierge' app that Anthropic says most Sanofi employees use daily, while other life sciences firms use it to produce compliant regulatory outputs and analyse research data.",
+      "source": {
+        "title": "Claude for Life Sciences",
+        "publisher": "Anthropic",
+        "date": "2025-10-20",
+        "url": "https://www.anthropic.com/news/claude-for-life-sciences",
+        "type": "blog"
+      }
+    },
+    {
+      "workflow": "Diagnostic second opinion (research)",
+      "detail": "In a peer-reviewed study of 67 hard gastrointestinal cases, Claude 3.5 Sonnet's differential diagnoses covered 76.1% of the instructive diagnoses, against 45.5% for gastroenterologists using search engines; the authors frame LLMs as aids to specialists, not replacements.",
+      "source": {
+        "title": "Multiple large language models versus experienced physicians in diagnosing challenging cases with gastrointestinal symptoms",
+        "publisher": "npj Digital Medicine",
+        "date": "2025-02-05",
+        "url": "https://www.nature.com/articles/s41746-025-01486-5",
+        "type": "paper"
+      }
+    }
+  ],
+  "dos": [
+    {
+      "rule": "Review and correct every AI-drafted note before signing",
+      "why": "AI scribes save time, but drafts sometimes contain clinically significant mistakes, so the benefit depends on active checking.",
+      "example": "A randomised trial of 238 UCLA physicians (NEJM AI, 2025) found one AI scribe cut note-writing time by about 9.5% and both eased burnout slightly, but notes occasionally had significant errors, mostly omissions, and the authors stressed active review.",
+      "source": {
+        "title": "UCLA study finds AI scribes may reduce documentation time and improve physician well-being",
+        "publisher": "UCLA Health",
+        "date": "2025-11-26",
+        "url": "https://www.uclahealth.org/news/release/ucla-study-finds-ai-scribes-may-reduce-documentation-time",
+        "type": "news"
+      }
+    },
+    {
+      "rule": "Use only approved, safety-assured tools for clinical work",
+      "why": "Clinical AI needs a clinical safety case, a data protection assessment and, where relevant, medical device status before it touches patient records.",
+      "example": "NHS England's April 2025 guidance on ambient scribing expects DCB0129/DCB0160 clinical safety standards, a DPIA, a check of medical device status, use of its supplier registry, and monitoring for errors and hallucinations.",
+      "source": {
+        "title": "Guidance on the use of AI-enabled ambient scribing products in health and care settings",
+        "publisher": "NHS England",
+        "date": "2025-04-27",
+        "url": "https://www.england.nhs.uk/long-read/guidance-on-the-use-of-ai-enabled-ambient-scribing-products-in-health-and-care-settings",
+        "type": "policy"
+      }
+    },
+    {
+      "rule": "Tell patients when AI is listening, and respect objections",
+      "why": "Trust depends on patients knowing how their consultation is recorded, and on clinicians staying accountable for the record.",
+      "example": "NHS England's April 2026 guidance says patients should be told at the start of each consultation that an ambient scribe is in use and be able to object, with clinicians validating outputs before they enter the record.",
+      "source": {
+        "title": "NHS England sets out the rules for safe use of ambient AI scribes",
+        "publisher": "Mills & Reeve",
+        "date": "2026-04-29",
+        "url": "https://www.mills-reeve.com/publications/nhs-england-sets-out-the-rules-for-safe-use-of-ambient-ai-scribes/",
+        "type": "blog"
+      }
+    },
+    {
+      "rule": "Keep patient data inside a secure, approved environment",
+      "why": "Running AI within the organisation's own controlled infrastructure lets staff use it on real records without data leaving governance.",
+      "example": "Banner Health deployed Claude through Amazon Bedrock in its own AWS environment so patient data stayed inside its secure infrastructure, going from approval to a working proof of concept in under 30 days.",
+      "source": {
+        "title": "Banner Health battles physician burnout with Claude-powered AI platform",
+        "publisher": "Anthropic (Claude)",
+        "date": "",
+        "url": "https://claude.com/customers/banner-health",
+        "type": "case-study"
+      }
+    },
+    {
+      "rule": "Use AI as a second pair of eyes",
+      "why": "The strongest evidence of benefit comes where AI supports clinicians who still make the call, rather than replacing them.",
+      "example": "In the Swedish MASAI trial of about 106,000 women (The Lancet, January 2026), AI-supported mammography with radiologists found 29% more cancers, cut later interval cancers by 12% and reduced radiologists' reading workload by 44%.",
+      "source": {
+        "title": "AI support in breast cancer screening: Fewer missed cancer cases",
+        "publisher": "Lund University",
+        "date": "2026-01-30",
+        "url": "https://www.medicine.lu.se/article/ai-support-breast-cancer-screening-fewer-missed-cancer-cases",
+        "type": "news"
+      }
+    },
+    {
+      "rule": "Insist on answers that cite their sources",
+      "why": "Generative models can state falsehoods confidently, and WHO warns that automation bias makes clinicians miss errors; citations make checking quick.",
+      "example": "Elation Health's Claude-powered chart summaries link every statement to the underlying note, lab or problem-list entry, so a clinician can verify a claim in one click before acting on it.",
+      "source": {
+        "title": "Elation Health delivers faster clinical insights with Claude",
+        "publisher": "Anthropic (Claude)",
+        "date": "",
+        "url": "https://claude.com/customers/elation-health",
+        "type": "case-study"
+      }
+    }
+  ],
+  "donts": [
+    {
+      "rule": "Don't act on chatbot health advice without professional input",
+      "why": "A chatbot may give technically true answers without the context or warnings a clinician would add, and the user may not know what to ask.",
+      "example": "A 60-year-old man replaced table salt with sodium bromide for three months after consulting ChatGPT, developed bromism with paranoia and hallucinations, and spent three weeks in hospital (Annals of Internal Medicine: Clinical Cases, August 2025).",
+      "tool": "ChatGPT",
+      "source": {
+        "title": "Man who asked ChatGPT about cutting out salt from his diet was hospitalized with hallucinations",
+        "publisher": "NBC News",
+        "date": "2025-08-14",
+        "url": "https://www.nbcnews.com/tech/tech-news/man-asked-chatgpt-cutting-salt-diet-was-hospitalized-hallucinations-rcna225055",
+        "type": "news"
+      }
+    },
+    {
+      "rule": "Don't mistake exam scores for safe patient triage",
+      "why": "Models that ace medical benchmarks can still fail real people, who leave out key details and get mixed good and bad advice.",
+      "example": "An Oxford randomised study of 1,298 UK adults (Nature Medicine, February 2026) found people using GPT-4o, Llama 3 or Command R+ judged medical scenarios no better than those using their usual sources; two users describing near-identical brain-bleed symptoms got opposite advice.",
+      "tool": "GPT-4o, Llama 3, Command R+",
+      "source": {
+        "title": "AI chatbots are no better at medical advice than a search engine",
+        "publisher": "The Register",
+        "date": "2026-02-09",
+        "url": "https://www.theregister.com/2026/02/09/ai_chatbots_medical_advice_sucks/",
+        "type": "news"
+      }
+    },
+    {
+      "rule": "Don't paste patient data into personal AI accounts",
+      "why": "Consumer AI accounts sit outside the organisation's data controls, so entering identifiable health information is a reportable breach.",
+      "example": "In 2026 a Washington state mental health facility notified 12 families after a staff member used a personal ChatGPT account to summarise case notes containing names, diagnoses and medications; separately, Weill Cornell disclosed radiology patient data entered into unauthorised AI tools in June 2026.",
+      "tool": "ChatGPT (Washington DSHS); unnamed AI tools (Weill Cornell)",
+      "source": {
+        "title": "Healthcare Providers Discover Unauthorized PHI Disclosures to AI Tools",
+        "publisher": "HIPAA Journal",
+        "date": "2026-11-09",
+        "url": "https://www.hipaajournal.com/healthcare-providers-unauthorized-disclosure-phi-ai-tools/",
+        "type": "news"
+      }
+    },
+    {
+      "rule": "Don't defer to AI when your judgement disagrees",
+      "why": "Automation bias pulls even experienced clinicians towards a wrong machine suggestion.",
+      "example": "In a Radiology study (May 2023) of 27 radiologists reading mammograms, accuracy among the most experienced fell from 82% to 45.5% when the supposed AI suggested the wrong category, and inexperienced readers fell below 20%.",
+      "tool": "AI decision support (simulated)",
+      "source": {
+        "title": "AI bias may impair radiologist accuracy on mammogram",
+        "publisher": "Radiological Society of North America (via EurekAlert!)",
+        "date": "2023-05-02",
+        "url": "https://www.eurekalert.org/news-releases/987485",
+        "type": "news"
+      }
+    },
+    {
+      "rule": "Don't let AI support erode your core skills",
+      "why": "Relying on AI routinely can leave clinicians worse when it is unavailable.",
+      "example": "A multicentre study in four Polish endoscopy centres (Lancet Gastroenterology & Hepatology, 2025) found experienced endoscopists' adenoma detection in colonoscopies done without AI fell from 28.4% to 22.4% after AI detection tools were introduced.",
+      "tool": "AI computer-aided detection (CADe)",
+      "source": {
+        "title": "Artificial intelligence in colonoscopy: Could it be making us worse? (summary of Budzyń et al., Lancet Gastroenterology & Hepatology 2025)",
+        "publisher": "American College of Gastroenterology (Evidence-Based GI)",
+        "date": "2025-09-17",
+        "url": "https://gi.org/journals-publications/ebgi/zhou_sep2025/",
+        "type": "paper"
+      }
+    },
+    {
+      "rule": "Don't sign AI transcripts you cannot check",
+      "why": "Speech-to-text models can invent words nobody said, and if the recording is deleted there is nothing to check against.",
+      "example": "An AP investigation (October 2024) found OpenAI's Whisper often fabricated text, in one case inventing a non-existent medication; Nabla's Whisper-based medical tool, used by over 30,000 clinicians, erased the original audio, leaving nothing to check against.",
+      "tool": "Whisper (OpenAI), via Nabla",
+      "source": {
+        "title": "Researchers say an AI-powered transcription tool used in hospitals invents things no one ever said",
+        "publisher": "Associated Press (via Anchorage Daily News)",
+        "date": "2024-10-26",
+        "url": "https://www.adn.com/nation-world/2024/10/26/researchers-say-an-ai-powered-transcription-tool-used-in-hospitals-invents-things-no-one-ever-said/",
+        "type": "news"
+      }
+    }
+  ]
+}

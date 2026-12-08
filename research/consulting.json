@@ -1,0 +1,202 @@
+{
+  "domain": "consulting",
+  "title": "Finance, consulting & professional services",
+  "summary": "Banks, insurers, investment funds and the big professional services firms are among the heaviest institutional adopters of Claude, using it for research, financial modelling in Excel, underwriting review, and back-office work such as trade accounting and client onboarding. The evidence shows big gains on tasks that suit the tools and real harm when people trust output on tasks that don't, as the Deloitte reports with invented references made plain. Regulators and professional bodies are clear that existing duties of care, confidentiality and accountability apply in full: the professional, not the tool, signs the work.",
+  "claude_uses": [
+    {
+      "workflow": "Investment research and analysis",
+      "detail": "Anthropic's Claude for Financial Services, launched in July 2025, connects Claude to market data from providers such as S&P Global, FactSet, PitchBook and Morningstar; Bridgewater's AIA Labs used Claude in early versions of an investment analyst assistant it likens to a junior analyst.",
+      "source": {
+        "title": "Claude for Financial Services",
+        "publisher": "Anthropic",
+        "date": "2025-07-15",
+        "url": "https://www.anthropic.com/news/claude-for-financial-services",
+        "type": "case-study"
+      }
+    },
+    {
+      "workflow": "Insurance underwriting review",
+      "detail": "AIG's chief executive said early Claude-assisted underwriting rollouts cut business review time by more than five times and lifted data accuracy from 75% to over 90%.",
+      "source": {
+        "title": "Claude for Financial Services",
+        "publisher": "Anthropic",
+        "date": "2025-07-15",
+        "url": "https://www.anthropic.com/news/claude-for-financial-services",
+        "type": "case-study"
+      }
+    },
+    {
+      "workflow": "Financial modelling in Excel",
+      "detail": "In October 2025 Anthropic released Claude for Excel in beta, which can read, edit and build workbooks while preserving formulas, plus ready-made skills for comparable company analysis, discounted cash flow models, due diligence packs and initiating coverage reports.",
+      "source": {
+        "title": "Advancing Claude for Financial Services",
+        "publisher": "Anthropic",
+        "date": "2025-10-27",
+        "url": "https://www.anthropic.com/news/advancing-claude-for-financial-services",
+        "type": "blog"
+      }
+    },
+    {
+      "workflow": "Firm-wide rollout at a Big Four firm",
+      "detail": "Deloitte made Claude available to more than 470,000 people in October 2025, Anthropic's largest enterprise deployment at the time, with 15,000 staff to be certified and a focus on regulated sectors such as financial services and the public sector.",
+      "source": {
+        "title": "Deloitte will make Claude available to 470,000 people across its global network",
+        "publisher": "Anthropic",
+        "date": "2025-10-06",
+        "url": "https://www.anthropic.com/news/deloitte-anthropic-partnership",
+        "type": "news"
+      }
+    },
+    {
+      "workflow": "Back-office agents in banking",
+      "detail": "In February 2026 Goldman Sachs was reported to be handing parts of trade accounting and client onboarding to Claude-based agents, paired with rules-based systems and human oversight for exceptions.",
+      "source": {
+        "title": "Goldman equips AI agents to do trade accounting, onboarding",
+        "publisher": "American Banker",
+        "date": "2026-02-13",
+        "url": "https://www.americanbanker.com/news/goldman-equips-ai-agents-do-trade-accounting-onboarding",
+        "type": "news"
+      }
+    },
+    {
+      "workflow": "Investment memos and market monitoring",
+      "detail": "Anthropic's February 2026 usage data showed management tasks such as preparing investment memos rising from 3% to 5% of Claude.ai traffic, while API workflows for automated trading and market monitoring at least doubled.",
+      "source": {
+        "title": "Anthropic Economic Index report: Learning curves",
+        "publisher": "Anthropic",
+        "date": "2026-03-24",
+        "url": "https://www.anthropic.com/research/economic-index-march-2026-report",
+        "type": "report"
+      }
+    }
+  ],
+  "dos": [
+    {
+      "rule": "Learn which tasks sit inside AI's capability frontier",
+      "why": "AI gives large gains on some tasks and makes people worse on others that look similar, so knowing the boundary matters more than using it everywhere.",
+      "example": "In a 2023 Harvard and BCG field experiment, consultants using GPT-4 on suitable tasks completed about 12% more work, about 25% faster, at roughly 40% higher quality than peers without it.",
+      "source": {
+        "title": "Humans vs. Machines: Untangling the Tasks AI Can (and Can't) Handle",
+        "publisher": "Harvard Business School Working Knowledge",
+        "date": "2023-11-22",
+        "url": "https://www.library.hbs.edu/working-knowledge/humans-vs-machines-untangling-the-tasks-ai-can-and-cant-handle",
+        "type": "paper"
+      }
+    },
+    {
+      "rule": "Review AI output as you would a trainee's",
+      "why": "Models can be biased and can invent references, so professional scepticism applies to AI output exactly as it does to manual work.",
+      "example": "ICAEW told members in February 2024 to keep their scepticism and check AI output like a trainee's work, warning specifically that tools can produce fake references.",
+      "source": {
+        "title": "Don't let AI tools land you in hot water",
+        "publisher": "ICAEW",
+        "date": "2024-02-12",
+        "url": "https://www.icaew.com/regulation/regulatory-news/regulatory-news-2024-02/dont-let-ai-tools-land-you-in-hot-water",
+        "type": "policy"
+      }
+    },
+    {
+      "rule": "Keep client data inside firm-controlled AI tools",
+      "why": "Putting client information into public tools can amount to publishing it, which breaches the confidentiality duty.",
+      "example": "ICAEW's November 2026 guidance tells firms to set, train on and regularly review AI policies, distinguishing firm-controlled platforms from public tools and flagging AI features built into other software as a risk.",
+      "source": {
+        "title": "AI and client data: complying with the principle of confidentiality",
+        "publisher": "ICAEW",
+        "date": "2026-11-09",
+        "url": "https://www.icaew.com/regulation/regulatory-news/regulatory-news-2026-11/ai-and-client-data-complying-with-the-principle-of-confidentiality",
+        "type": "policy"
+      }
+    },
+    {
+      "rule": "Keep accountability with named senior managers",
+      "why": "Regulators treat AI as covered by existing rules, so delegating work to a model does not move responsibility for the outcome.",
+      "example": "The UK Financial Conduct Authority's April 2024 AI Update set out how existing rules, including the Consumer Duty and the Senior Managers and Certification Regime, apply to firms' use of AI.",
+      "source": {
+        "title": "AI Update",
+        "publisher": "Financial Conduct Authority",
+        "date": "2024-04-22",
+        "url": "https://fca.org.uk/publication/corporate/ai-update.pdf",
+        "type": "policy"
+      }
+    },
+    {
+      "rule": "Tell clients up front if and how you'll use AI",
+      "why": "Clients increasingly write AI terms into contracts after being burned, and disclosure lets them judge and audit the work.",
+      "example": "After errors in a Deloitte health workforce report, Newfoundland and Labrador changed its procurement in 2026 so bidders must say whether and how they will use AI, and the province can review, refuse or audit that use.",
+      "source": {
+        "title": "Newfoundland and Labrador overhauls procurement after report errors thought to be AI",
+        "publisher": "CP24 (The Canadian Press)",
+        "date": "2026-03-11",
+        "url": "https://www.cp24.com/news/canada/2026/03/11/newfoundland-and-labrador-overhauls-procurement-after-report-errors-thought-to-be-ai/",
+        "type": "news"
+      }
+    }
+  ],
+  "donts": [
+    {
+      "rule": "Don't submit reports with unchecked AI citations",
+      "why": "Models produce plausible but non-existent references and quotes, and a client report carrying them damages credibility and can cost fees.",
+      "example": "In October 2025 Deloitte Australia agreed to repay the final instalment of an AU$440,000 government welfare-compliance review after an academic found invented references and a fabricated quote from a judge; the revised report disclosed use of an Azure OpenAI GPT-4o tool chain.",
+      "tool": "Azure OpenAI GPT-4o",
+      "source": {
+        "title": "Deloitte refunds Aussie gov after AI fabrications slip into $440K welfare report",
+        "publisher": "The Register",
+        "date": "2025-10-06",
+        "url": "https://www.theregister.com/2025/10/06/deloitte_ai_report_australia/",
+        "type": "news"
+      }
+    },
+    {
+      "rule": "Don't use AI for citations without disclosing it",
+      "why": "Quiet AI use that goes wrong turns a correctable error into a trust problem, and contracts that say nothing about AI leave the client exposed.",
+      "example": "A roughly CA$1.6 million Deloitte health human resources plan for Newfoundland and Labrador was found in late 2025 to cite sources that appeared not to exist; Deloitte said AI had supported a small number of citations and corrected them.",
+      "tool": "Unknown",
+      "source": {
+        "title": "Newfoundland and Labrador overhauls procurement after report errors thought to be AI",
+        "publisher": "CP24 (The Canadian Press)",
+        "date": "2026-03-11",
+        "url": "https://www.cp24.com/news/canada/2026/03/11/newfoundland-and-labrador-overhauls-procurement-after-report-errors-thought-to-be-ai/",
+        "type": "news"
+      }
+    },
+    {
+      "rule": "Don't trust AI on tasks outside its frontier",
+      "why": "On tasks the model is bad at, its confident answers lead skilled people away from conclusions they would have reached on their own.",
+      "example": "In the same Harvard and BCG experiment, on a business problem chosen to fall outside GPT-4's abilities, consultants using AI were 19 percentage points less likely to reach the correct answer than those without it.",
+      "tool": "ChatGPT (GPT-4)",
+      "source": {
+        "title": "Navigating the Jagged Technological Frontier: Field Experimental Evidence of the Effects of AI on Knowledge Worker Productivity and Quality",
+        "publisher": "Harvard Business School (Working Paper 24-013)",
+        "date": "2023-09",
+        "url": "https://mitsloan.mit.edu/sites/default/files/2023-10/SSRN-id4573321.pdf",
+        "type": "paper"
+      }
+    },
+    {
+      "rule": "Don't overstate your AI capabilities to clients",
+      "why": "Claims about AI in marketing and filings are statements of fact that regulators will test like any other.",
+      "example": "In March 2024 the US SEC fined investment advisers Delphia and Global Predictions a combined $400,000 for claiming AI capabilities they did not have, its first 'AI washing' cases.",
+      "tool": "None (claimed AI that did not exist)",
+      "source": {
+        "title": "SEC Charges Two Investment Advisers with Making False and Misleading Statements About Their Use of Artificial Intelligence",
+        "publisher": "US Securities and Exchange Commission",
+        "date": "2024-03-18",
+        "url": "https://www.sec.gov/newsroom/press-releases/2024-36",
+        "type": "policy"
+      }
+    },
+    {
+      "rule": "Don't use AI to fake your own competence",
+      "why": "Professional training and assessments exist to prove you can judge the work yourself; outsourcing them to AI is an integrity breach.",
+      "example": "In February 2026 a KPMG Australia partner was fined AU$10,000 and made to resit an internal course on AI after uploading training materials into an AI tool to answer its test; more than two dozen staff were caught using AI in internal exams that year.",
+      "tool": "Unknown",
+      "source": {
+        "title": "KPMG partner in Australia fined over using AI to pass AI test",
+        "publisher": "The Irish Times",
+        "date": "2026-02-16",
+        "url": "https://www.irishtimes.com/business/2026/02/16/kpmg-partner-in-australia-fined-over-using-ai-to-pass-ai-test",
+        "type": "news"
+      }
+    }
+  ]
+}

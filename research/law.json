@@ -1,0 +1,216 @@
+{
+  "domain": "law",
+  "title": "Law",
+  "summary": "Legal work is mostly reading, comparing and drafting text, so AI is now built into the tools lawyers use for research, contract review, due diligence and first drafts, and Claude sits underneath several of the big legal platforms. The tension is that law runs on accuracy and confidentiality: a fluent but invented citation, or client information typed into the wrong tool, can mean sanctions, lost privilege or a regulator referral, and the lawyer, not the software, carries the responsibility.",
+  "claude_uses": [
+    {
+      "workflow": "Legal research with citation checks",
+      "detail": "Thomson Reuters rebuilt its CoCounsel Legal research product on the Claude Agent SDK, with agents that must validate their citations against Westlaw content before a human does the final review; research that took dozens of hours now comes back in minutes, by the company's account.",
+      "source": {
+        "title": "Working at the frontier: How Thomson Reuters builds AI for high-stakes professional work",
+        "publisher": "Anthropic (Claude blog)",
+        "date": "2026-07-08",
+        "url": "https://claude.com/blog/working-at-the-frontier-how-thomson-reuters-builds-ai-for-high--stakes-professional-work",
+        "type": "case-study"
+      }
+    },
+    {
+      "workflow": "Contract analysis and due diligence",
+      "detail": "Harvey, a legal AI platform used by law firms and large companies, lets customers choose Claude models in its Assistant, Vault and Workflows products for contract analysis, data-room due diligence, compliance and litigation support, and found Claude strongest on long-document reasoning in its BigLaw Bench tests.",
+      "source": {
+        "title": "Harvey transforms legal work with Claude",
+        "publisher": "Anthropic (Claude)",
+        "date": "",
+        "url": "https://claude.com/customers/harvey",
+        "type": "case-study"
+      }
+    },
+    {
+      "workflow": "Practice-area plugins in Word and Outlook",
+      "detail": "In May 2026 Anthropic released 12 practice-area plugins (commercial, employment, privacy, litigation and others) and 20+ connectors to legal software such as iManage, Relativity, Docusign and CoCounsel, so Claude can redline against a firm's playbook in Word and triage matter requests in Outlook.",
+      "source": {
+        "title": "Claude for the legal industry",
+        "publisher": "Anthropic (Claude)",
+        "date": "2026-05-12",
+        "url": "https://claude.com/resources/articles/claude-for-the-legal-industry",
+        "type": "blog"
+      }
+    },
+    {
+      "workflow": "Firm-wide drafting and review",
+      "detail": "Freshfields signed a multi-year deal with Anthropic in April 2026, giving about 5,700 staff Claude through its in-house platform for research, contract review, drafting and due diligence; the firm reported usage up about 500% in the first six weeks.",
+      "source": {
+        "title": "Freshfields and Anthropic Team Up to Co-Build AI Legal Workflows, Deploying Claude Across the Firm Globally",
+        "publisher": "Freshfields",
+        "date": "2026-04-23",
+        "url": "https://www.freshfields.com/en/our-thinking/news/news-search/2026/04/freshfields-and-anthropic-team-up-to-co-build-ai-legal-workflows-deploying-claude-across-the-firm-globally",
+        "type": "news"
+      }
+    },
+    {
+      "workflow": "In-house review and redlining",
+      "detail": "Anthropic's own legal team uses Claude to pre-screen marketing copy against its guidance (cutting turnaround from 2–3 days to 24 hours), compare contract versions and suggest fallback clauses, and draft privacy impact assessments, with lawyers still approving every output.",
+      "source": {
+        "title": "How Anthropic's legal team cut review times from days to hours with Claude",
+        "publisher": "Anthropic (Claude blog)",
+        "date": "2025-12-08",
+        "url": "https://claude.com/blog/how-anthropic-uses-claude-legal",
+        "type": "case-study"
+      }
+    }
+  ],
+  "dos": [
+    {
+      "rule": "Check every authority against an authoritative source",
+      "why": "General AI chatbots can invent cases, quotations and propositions that look entirely plausible, and English courts treat checking as a professional duty, not a courtesy.",
+      "example": "In June 2025 the Divisional Court in Ayinde v Haringey said public tools such as ChatGPT cannot do reliable legal research and that lawyers must verify AI research against sources such as official law reports before relying on it.",
+      "source": {
+        "title": "R (Ayinde) v London Borough of Haringey; Al-Haroun v Qatar National Bank [2025] EWHC 1383 (Admin)",
+        "publisher": "Courts and Tribunals Judiciary",
+        "date": "2025-06-06",
+        "url": "https://www.judiciary.uk/wp-content/uploads/2025/06/Ayinde-v-London-Borough-of-Haringey-and-Al-Haroun-v-Qatar-National-Bank.pdf",
+        "type": "policy"
+      }
+    },
+    {
+      "rule": "Learn what your specific tool can and cannot do",
+      "why": "The duty of competence now includes a reasonable grasp of a tool's strengths and weaknesses, and the amount of checking needed depends on the tool and the task.",
+      "example": "ABA Formal Opinion 512 (July 2024) says lawyers need not be AI experts but must understand the tools they use and never rely on output without suitable independent review.",
+      "source": {
+        "title": "In First Ethics Ruling on Gen AI, ABA Says Lawyers Must Have Reasonable Understanding of the Technology, but Need Not Become Experts",
+        "publisher": "LawSites",
+        "date": "2024-07-30",
+        "url": "https://www.lawnext.com/2024/07/in-first-ethics-ruling-on-gen-ai-aba-says-lawyers-must-have-reasonable-understanding-of-the-technology-but-need-not-become-experts.html",
+        "type": "news"
+      }
+    },
+    {
+      "rule": "Vet a tool's data handling before adding client information",
+      "why": "Confidentiality and privilege survive only if the tool keeps client data secure; switching off model training is not enough on its own, because logging, retention and support access also matter.",
+      "example": "The Law Society's October 2026 practice note tells solicitors to assess safeguards before entering client information, and says uses that risk confidentiality, such as training on client data, are likely to need specific client consent.",
+      "source": {
+        "title": "Using AI in legal practice: the Law Society's new practice note",
+        "publisher": "LexisNexis UK",
+        "date": "2026-11-09",
+        "url": "https://www.lexisnexis.co.uk/blog/future-of-law/using-ai-in-legal-practice-the-law-society-s-new-practice-note",
+        "type": "blog"
+      }
+    },
+    {
+      "rule": "Bill clients fairly for AI-assisted work",
+      "why": "Faster work should not quietly inflate bills, and clients should not pay for a lawyer's learning curve.",
+      "example": "ABA Formal Opinion 512 allows billing for actual time spent using and reviewing AI output, but says lawyers may not charge for time spent learning a tool and that a flat fee unchanged by AI may be unreasonable.",
+      "source": {
+        "title": "In First Ethics Ruling on Gen AI, ABA Says Lawyers Must Have Reasonable Understanding of the Technology, but Need Not Become Experts",
+        "publisher": "LawSites",
+        "date": "2024-07-30",
+        "url": "https://www.lawnext.com/2024/07/in-first-ethics-ruling-on-gen-ai-aba-says-lawyers-must-have-reasonable-understanding-of-the-technology-but-need-not-become-experts.html",
+        "type": "news"
+      }
+    },
+    {
+      "rule": "Set clear review roles and protect junior training",
+      "why": "Supervision fails when nobody owns the check, and over-reliance can stop juniors learning to research and draft for themselves.",
+      "example": "The Law Society's October 2026 practice note asks firms to assign review responsibilities and escalation routes, train staff continually, and keep space for juniors to build research and drafting skills; it also warns that using AI to check AI is not enough.",
+      "source": {
+        "title": "Using AI in legal practice: the Law Society's new practice note",
+        "publisher": "LexisNexis UK",
+        "date": "2026-11-09",
+        "url": "https://www.lexisnexis.co.uk/blog/future-of-law/using-ai-in-legal-practice-the-law-society-s-new-practice-note",
+        "type": "blog"
+      }
+    },
+    {
+      "rule": "Keep witness evidence in the witness's own words",
+      "why": "A witness statement is evidence of what a person remembers; AI polishing can change its substance without anyone noticing.",
+      "example": "The Civil Justice Council's final report (October 2026) recommended that witnesses of fact declare AI did not generate or shape the substance of their statement, and that experts disclose AI that influenced their reports.",
+      "source": {
+        "title": "Artificial intelligence in court documents: the CJC's final recommendations",
+        "publisher": "LexisNexis UK",
+        "date": "2026-11-10",
+        "url": "https://www.lexisnexis.co.uk/blog/future-of-law/artificial-intelligence-in-court-documents-the-cjc-s-final-recommendations",
+        "type": "blog"
+      }
+    }
+  ],
+  "donts": [
+    {
+      "rule": "Don't file citations you have not read yourself",
+      "why": "Chatbots will produce convincing case names, quotations and even whole opinions that do not exist, and will confirm them if asked.",
+      "example": "In Mata v. Avianca (New York, 2023) lawyers filed a brief citing six non-existent cases generated by ChatGPT and defended them when challenged; in June 2023 Judge Castel fined the two lawyers and their firm $5,000 and ordered letters to the judges falsely named as authors.",
+      "tool": "ChatGPT",
+      "source": {
+        "title": "Lawyers who 'doubled down' and defended ChatGPT's fake cases must pay $5K, judge says",
+        "publisher": "ABA Journal",
+        "date": "2023-06-26",
+        "url": "https://abajournal.com/web/article/lawyers-who-doubled-down-and-defended-chatgpts-fake-cases-must-pay-5k-judge-says",
+        "type": "news"
+      }
+    },
+    {
+      "rule": "Don't rely on a client's or colleague's unverified research",
+      "why": "Responsibility for what goes before a court stays with the lawyer who files it, whoever did the research and whatever tool they used.",
+      "example": "In Al-Haroun v Qatar National Bank, heard with Ayinde in June 2025, 18 of 45 citations did not exist after a solicitor relied on research his client produced with public AI tools; the High Court called it a lamentable failure and referred the solicitor to the SRA.",
+      "tool": "Unknown (publicly available AI tools)",
+      "source": {
+        "title": "R (Ayinde) v London Borough of Haringey; Al-Haroun v Qatar National Bank [2025] EWHC 1383 (Admin)",
+        "publisher": "Courts and Tribunals Judiciary",
+        "date": "2025-06-06",
+        "url": "https://www.judiciary.uk/wp-content/uploads/2025/06/Ayinde-v-London-Borough-of-Haringey-and-Al-Haroun-v-Qatar-National-Bank.pdf",
+        "type": "policy"
+      }
+    },
+    {
+      "rule": "Don't treat 'just formatting' as a safe AI task",
+      "why": "Even when the source is real and correct, an AI asked to tidy a citation can change the title or authors, and a quick proofread may not catch it.",
+      "example": "In Concord Music v. Anthropic (May 2025), a Latham & Watkins associate used Claude.ai to format a citation in an expert declaration; it came back with the wrong title and authors, the firm's manual cite check missed it, and the judge struck that paragraph of the declaration and questioned how a human reviewer had not caught it.",
+      "tool": "Claude",
+      "source": {
+        "title": "Judge Strikes Part of Anthropic (Claude.AI) Expert's Declaration, Because of Uncaught AI Hallucination in Part of Citation",
+        "publisher": "Reason (The Volokh Conspiracy)",
+        "date": "2025-05-26",
+        "url": "https://reason.com/volokh/2025/05/26/judge-strikes-part-of-anthropic-claude-ai-experts-declaration-because-of-uncaught-ai-hallucination-in-part-of-citation/",
+        "type": "news"
+      }
+    },
+    {
+      "rule": "Don't pass on AI drafts without saying so",
+      "why": "Colleagues who do not know a draft came from AI will not check it with the care it needs.",
+      "example": "In Lacey v. State Farm (California, May 2025) a lawyer at Ellis George built an outline with CoCounsel, Westlaw Precision and Google Gemini, and K&L Gates used it in a brief without asking how it was made; about nine of 27 citations were wrong and the firms were fined $31,100.",
+      "tool": "Google Gemini, CoCounsel and Westlaw Precision",
+      "source": {
+        "title": "Sanctions imposed for 'collective debacle' involving AI hallucinations and 2 firms, including K&L Gates",
+        "publisher": "ABA Journal",
+        "date": "2025-05-14",
+        "url": "https://www.abajournal.com/web/article/judge-imposes-sanctions-for-collective-debacle-involving-ai-hallucinations-and-2-law-firms-including-k",
+        "type": "news"
+      }
+    },
+    {
+      "rule": "Don't assume consumer AI chats are privileged",
+      "why": "Material created on a consumer AI account, outside a lawyer's direction, may be disclosable, because the provider's terms can undercut any expectation of confidentiality.",
+      "example": "In United States v. Heppner (February 2026), Judge Rakoff held that defence-strategy reports a fraud defendant generated with Claude on his own initiative, later seized by the FBI, were protected by neither attorney-client privilege nor work product.",
+      "tool": "Claude",
+      "source": {
+        "title": "AI and Privilege After United States v. Heppner",
+        "publisher": "Lawfare",
+        "date": "2026-03-30",
+        "url": "https://www.lawfaremedia.org/article/ai-and-privilege-after-united-states-v.-heppner",
+        "type": "news"
+      }
+    },
+    {
+      "rule": "Don't believe 'hallucination-free' marketing from legal AI tools",
+      "why": "Tools grounded in legal databases make fewer errors than general chatbots, but still make them often enough that every answer needs checking.",
+      "example": "A preregistered Stanford study published in the Journal of Empirical Legal Studies (2025) found leading research tools from LexisNexis and Thomson Reuters each hallucinated more than 17% of the time, despite vendor claims of avoiding hallucinations.",
+      "tool": "Lexis+ AI, Westlaw AI-Assisted Research, Ask Practical Law AI",
+      "source": {
+        "title": "Hallucination-Free? Assessing the Reliability of Leading AI Legal Research Tools",
+        "publisher": "Journal of Empirical Legal Studies / Stanford Law School",
+        "date": "2025-06",
+        "url": "https://law.stanford.edu/publications/hallucination-free-assessing-the-reliability-of-leading-ai-legal-research-tools/",
+        "type": "paper"
+      }
+    }
+  ]
+}

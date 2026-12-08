@@ -1,0 +1,39 @@
+# AI at work: the do's, the don'ts, and how Claude is really used
+
+**Live site:** https://charlessweetland.github.io/ai-at-work/
+
+An evidence-backed field guide to using AI across eight kinds of work: academic research, software engineering, law, healthcare, education, journalism, finance & consulting, and cybersecurity.
+
+For each workflow it covers:
+
+- **How Claude is being used**: concrete uses from Anthropic's usage research, customer case studies and independent studies.
+- **Do's**: good practice, each tied to a policy, guideline or study.
+- **Don'ts**: pitfalls, each tied to a real case (fake legal citations, AI-written peer reviews, deleted production databases, invented book lists, and more). The cases involve many AI tools, not only Claude, and each one says which tool was involved.
+
+Every point links to its source: 119 in total, checked in December 2026.
+
+## Caveats
+
+- Anthropic's reports and customer stories are a vendor describing its own product. They are good evidence of *how* Claude is used, not proof that it works.
+- This is not legal, medical or financial advice. Policies change quickly, so check your own regulator, employer and publisher.
+- The research and first draft were produced with Claude, then reviewed. Corrections are welcome: open an issue or a pull request.
+
+## How it's built
+
+```
+research/*.json   the content: one file per workflow, plus overview.json
+build.py          turns the JSON into docs/index.html (no dependencies)
+check_links.py    checks that every source URL still resolves
+docs/             the site served by GitHub Pages
+```
+
+To change the content, edit the JSON and then run:
+
+```
+python build.py
+python check_links.py
+```
+
+## Licence
+
+Text and data are licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); the code is under the MIT licence. Linked sources belong to their owners. Not affiliated with Anthropic.

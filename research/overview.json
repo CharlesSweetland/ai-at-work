@@ -1,0 +1,176 @@
+{
+  "headline_findings": [
+    {
+      "finding": "In Anthropic's first Economic Index, software development was by far the largest use of Claude at 37.2% of conversations, and about 36% of occupations used AI for at least a quarter of their tasks.",
+      "source": {
+        "title": "The Anthropic Economic Index",
+        "publisher": "Anthropic",
+        "date": "2025-02-10",
+        "url": "https://www.anthropic.com/news/the-anthropic-economic-index",
+        "type": "report"
+      }
+    },
+    {
+      "finding": "Using Clio, a system in which Claude summarises and clusters conversations so that no human reads them, Anthropic found web and mobile app development was over 10% of a million Claude.ai conversations, education over 7% and business strategy and operations nearly 6%.",
+      "source": {
+        "title": "Clio: A system for privacy-preserving insights into real-world AI use",
+        "publisher": "Anthropic",
+        "date": "2024-12-12",
+        "url": "https://www.anthropic.com/research/clio",
+        "type": "paper"
+      }
+    },
+    {
+      "finding": "People are delegating more: early 2025 data showed augmentation (working with Claude) at 57% against 43% automation, but by the September 2025 report 'directive' conversations, where users hand over a whole task, had risen from 27% to 39% and automation overtook augmentation for the first time.",
+      "source": {
+        "title": "Anthropic Economic Index report: Uneven geographic and enterprise AI adoption",
+        "publisher": "Anthropic",
+        "date": "2025-09-15",
+        "url": "https://www.anthropic.com/research/anthropic-economic-index-september-2025-report",
+        "type": "report"
+      }
+    },
+    {
+      "finding": "Businesses building Claude into their own systems use it mainly to automate: 77% of enterprise API transcripts showed automation patterns, and just under half of API traffic was computer and maths tasks.",
+      "source": {
+        "title": "Anthropic Economic Index report: Uneven geographic and enterprise AI adoption",
+        "publisher": "Anthropic",
+        "date": "2025-09-15",
+        "url": "https://www.anthropic.com/research/anthropic-economic-index-september-2025-report",
+        "type": "report"
+      }
+    },
+    {
+      "finding": "Adoption is uneven by country: relative to working-age population, Israel used Claude about 7 times more than expected and Singapore about 4.6 times, while India was at 0.27, and usage rose with GDP per head.",
+      "source": {
+        "title": "Anthropic Economic Index report: Uneven geographic and enterprise AI adoption",
+        "publisher": "Anthropic",
+        "date": "2025-09-15",
+        "url": "https://www.anthropic.com/research/anthropic-economic-index-september-2025-report",
+        "type": "report"
+      }
+    },
+    {
+      "finding": "Claude completed about 67% of tasks successfully on Claude.ai and 49% via the API in November 2025 data, with success falling as tasks get longer; augmentation also edged back up to 52% of Claude.ai conversations.",
+      "source": {
+        "title": "Anthropic Economic Index report: Economic primitives",
+        "publisher": "Anthropic",
+        "date": "2026-01-15",
+        "url": "https://www.anthropic.com/research/anthropic-economic-index-january-2026-report",
+        "type": "report"
+      }
+    },
+    {
+      "finding": "By February 2026 use was spreading out: coding was still the largest category at 35% of Claude.ai conversations, but the top ten tasks fell to 19% of traffic, and users with six months or more of experience had noticeably higher success rates.",
+      "source": {
+        "title": "Anthropic Economic Index report: Learning curves",
+        "publisher": "Anthropic",
+        "date": "2026-03-24",
+        "url": "https://www.anthropic.com/research/economic-index-march-2026-report",
+        "type": "report"
+      }
+    },
+    {
+      "finding": "In a 2026 survey of about 9,700 Claude users linked to their usage, 86% reported speed gains and 69% quality gains, and 93% of conversations produced something concrete, most often explanations, documents and reports.",
+      "source": {
+        "title": "Anthropic Economic Index report: Cadences",
+        "publisher": "Anthropic",
+        "date": "2026-06-26",
+        "url": "https://www.anthropic.com/research/economic-index-june-2026-report",
+        "type": "report"
+      }
+    }
+  ],
+  "cross_cutting_dos": [
+    {
+      "rule": "Train everyone who uses AI on how it works",
+      "why": "Since 2 February 2025 the EU AI Act has required organisations that provide or deploy AI to take steps to build AI literacy among staff and contractors, with national enforcement starting in August 2026; simply handing people the instructions is unlikely to be enough.",
+      "source": {
+        "title": "AI Literacy - Questions & Answers",
+        "publisher": "European Commission",
+        "date": "2026-11-26",
+        "url": "https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers",
+        "type": "policy"
+      }
+    },
+    {
+      "rule": "Have a qualified person review high-stakes AI recommendations",
+      "why": "Anthropic's usage policy requires a suitably qualified human, with authority to change the output, to review Claude's recommendations in areas such as legal, medical, financial, insurance and employment decisions, and to tell affected people that AI was used.",
+      "source": {
+        "title": "Usage Policy",
+        "publisher": "Anthropic",
+        "date": "2026-11-12",
+        "url": "https://www.anthropic.com/legal/aup",
+        "type": "policy"
+      }
+    },
+    {
+      "rule": "Keep meaningful human control at the right stage",
+      "why": "The UK government's AI Playbook asks users to know what AI is and its limits, and to have humans validate high-risk decisions, with intervention built into design where real-time review is impossible.",
+      "source": {
+        "title": "Artificial Intelligence Playbook for the UK Government",
+        "publisher": "UK Government (GOV.UK)",
+        "date": "2025-02-10",
+        "url": "https://www.gov.uk/government/publications/ai-playbook-for-the-uk-government/artificial-intelligence-playbook-for-the-uk-government-html",
+        "type": "policy"
+      }
+    },
+    {
+      "rule": "Tell people when they are talking to AI",
+      "why": "Anthropic's usage policy requires customer-facing chatbots and agents built on Claude to disclose that users are dealing with AI rather than a person, at least at the start of each session.",
+      "source": {
+        "title": "Usage Policy",
+        "publisher": "Anthropic",
+        "date": "2026-11-12",
+        "url": "https://www.anthropic.com/legal/aup",
+        "type": "policy"
+      }
+    }
+  ],
+  "cross_cutting_donts": [
+    {
+      "rule": "Don't paste confidential data into unapproved AI tools",
+      "why": "In 2023 Samsung banned staff from using generative AI tools after engineers reportedly uploaded internal source code to ChatGPT, where the company could no longer control it.",
+      "source": {
+        "title": "Samsung Bans Staff's AI Use After Spotting ChatGPT Data Leak",
+        "publisher": "Bloomberg",
+        "date": "2023-05-02",
+        "url": "https://bloomberg.com/news/articles/2023-05-02/samsung-bans-chatgpt-and-other-generative-ai-use-by-staff-after-leak",
+        "type": "news"
+      }
+    },
+    {
+      "rule": "Don't assume you can disown what your AI says",
+      "why": "In February 2024 a Canadian tribunal held Air Canada liable after its website chatbot wrongly promised a bereavement refund, rejecting the airline's argument that it was not responsible for the bot.",
+      "source": {
+        "title": "Air Canada must pay damages after chatbot lies to grieving passenger about discount",
+        "publisher": "The Register",
+        "date": "2024-02-15",
+        "url": "https://www.theregister.com/2024/02/15/air_canada_chatbot_fine/",
+        "type": "news"
+      }
+    },
+    {
+      "rule": "Don't hand over long, complex tasks unchecked",
+      "why": "Anthropic's own data shows Claude's success rate falls as tasks get longer; on the API it reached a 50% success rate at around 3.5 hours of equivalent human work, so bigger jobs need checkpoints.",
+      "source": {
+        "title": "Anthropic Economic Index report: Economic primitives",
+        "publisher": "Anthropic",
+        "date": "2026-01-15",
+        "url": "https://www.anthropic.com/research/anthropic-economic-index-january-2026-report",
+        "type": "report"
+      }
+    },
+    {
+      "rule": "Don't treat fluent AI answers as verified facts",
+      "why": "NIST's generative AI risk profile names confabulation, confidently stated but false content, as a core risk that organisations must manage alongside threats to information integrity.",
+      "source": {
+        "title": "Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile (NIST AI 600-1)",
+        "publisher": "US National Institute of Standards and Technology",
+        "date": "2024-07",
+        "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf",
+        "type": "policy"
+      }
+    }
+  ]
+}
