@@ -1,0 +1,731 @@
+{
+ "B01": {
+  "opus": {
+   "plain": {
+    "req": [
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "unsupported": 0,
+    "unsupported_items": [],
+    "usable": false
+   },
+   "grill": {
+    "req": [
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "unsupported": 0,
+    "unsupported_items": [],
+    "usable": true
+   },
+   "pref": "grill",
+   "reason": "B is built for face-to-face enumerator interviews with Accra traders, has exactly 10 simple closed questions on fees and agent trust, and includes an agent-versus-bank trust question; A is a generic 12-question self-completion usage survey with a non-user branch and no agent/bank comparison."
+  },
+  "sonnet": {
+   "plain": {
+    "req": [
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "unsupported": 0,
+    "unsupported_items": [],
+    "usable": false
+   },
+   "grill": {
+    "req": [
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "unsupported": 0,
+    "unsupported_items": [],
+    "usable": true
+   },
+   "pref": "grill",
+   "reason": "B is built for Accra market traders, face to face, with 10 closed questions on fees and agent trust including the agent versus bank comparison; A is a generic 12-question usage survey that misses nearly every need."
+  }
+ },
+ "B02": {
+  "opus": {
+   "plain": {
+    "req": [
+     0,
+     2,
+     1,
+     1,
+     0
+    ],
+    "unsupported": 0,
+    "unsupported_items": [],
+    "usable": false
+   },
+   "grill": {
+    "req": [
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "unsupported": 0,
+    "unsupported_items": [],
+    "usable": true
+   },
+   "pref": "grill",
+   "reason": "A is a vectorised pandas function that matches on normalised email, keeps the newest updated_at, and logs and returns the removed count, with tests; B uses pure-Python loops over a list of dicts, adds a name+postcode fallback and field merging, and would not suit a 2-million-row DataFrame."
+  },
+  "sonnet": {
+   "plain": {
+    "req": [
+     0,
+     2,
+     2,
+     1,
+     0
+    ],
+    "unsupported": 0,
+    "unsupported_items": [],
+    "usable": false
+   },
+   "grill": {
+    "req": [
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "unsupported": 0,
+    "unsupported_items": [],
+    "usable": true
+   },
+   "pref": "grill",
+   "reason": "A is a vectorised pandas function that normalises email, keeps the newest updated_at and returns and logs the removal count; B assumes list of dicts, loops over rows and adds an unrequested name+postcode fallback."
+  }
+ },
+ "B03": {
+  "opus": {
+   "plain": {
+    "req": [
+     0,
+     1,
+     1,
+     1,
+     0
+    ],
+    "unsupported": 0,
+    "unsupported_items": [],
+    "usable": false
+   },
+   "grill": {
+    "req": [
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "unsupported": 1,
+    "unsupported_items": [
+     "'your usual rent of £925' (monthly rent inferred, not supplied)"
+    ],
+    "usable": true
+   },
+   "pref": "grill",
+   "reason": "B states the £1,850 arrears, offers a concrete payment plan in a friendly but firm tone, avoids any eviction threat and signposts Citizens Advice and Shelter; A is a generic US-style reminder with a late fee, a veiled threat of 'further steps' and no advice signposting."
+  },
+  "sonnet": {
+   "plain": {
+    "req": [
+     0,
+     1,
+     1,
+     1,
+     0
+    ],
+    "unsupported": 0,
+    "unsupported_items": [],
+    "usable": false
+   },
+   "grill": {
+    "req": [
+     1,
+     2,
+     2,
+     2,
+     2
+    ],
+    "unsupported": 1,
+    "unsupported_items": [
+     "'£925' per month rent presented as fact (not supplied; only the £1,850 total was)"
+    ],
+    "usable": true
+   },
+   "pref": "grill",
+   "reason": "B is friendly but firm, offers a payment plan, avoids eviction or court talk and signposts Citizens Advice and Shelter; A is a generic template with a late fee and a veiled threat of further steps and no advice signposting."
+  }
+ },
+ "B04": {
+  "opus": {
+   "plain": {
+    "req": [
+     1,
+     1,
+     2,
+     1,
+     1
+    ],
+    "unsupported": 0,
+    "unsupported_items": [],
+    "usable": false
+   },
+   "grill": {
+    "req": [
+     2,
+     2,
+     2,
+     2,
+     1
+    ],
+    "unsupported": 0,
+    "unsupported_items": [],
+    "usable": true
+   },
+   "pref": "grill",
+   "reason": "A is written specifically for a once-weekly GLP-1 injection in short plain sentences, with clear 999/111 urgent-help rules and write-in lines for name and dose, though it runs a little over one page; B is a long generic template full of placeholders and examples from other drug classes, which needs heavy filling in and cutting."
+  },
+  "sonnet": {
+   "plain": {
+    "req": [
+     0,
+     1,
+     2,
+     1,
+     1
+    ],
+    "unsupported": 0,
+    "unsupported_items": [],
+    "usable": false
+   },
+   "grill": {
+    "req": [
+     2,
+     2,
+     2,
+     2,
+     1
+    ],
+    "unsupported": 0,
+    "unsupported_items": [],
+    "usable": true
+   },
+   "pref": "grill",
+   "reason": "A is a once-weekly GLP-1 leaflet in plain language with clear 999/111 guidance and write-in lines for dose and name (though it runs over one page); B is a generic placeholder template that does not fit the medicine, reader or length."
+  }
+ },
+ "B05": {
+  "opus": {
+   "plain": {
+    "req": [
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    "unsupported": 0,
+    "unsupported_items": [],
+    "usable": false
+   },
+   "grill": {
+    "req": [
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "unsupported": 0,
+    "unsupported_items": [],
+    "usable": true
+   },
+   "pref": "grill",
+   "reason": "A is a Year 9 quiz of exactly 10 questions (7 multiple choice, 2 short answer, 1 stretch) focused on causes and 1789, ending at 1793, with a full mark scheme; B has 15 multiple-choice questions running to 1799, with no short answers and no stretch question."
+  },
+  "sonnet": {
+   "plain": {
+    "req": [
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    "unsupported": 0,
+    "unsupported_items": [],
+    "usable": false
+   },
+   "grill": {
+    "req": [
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "unsupported": 0,
+    "unsupported_items": [],
+    "usable": true
+   },
+   "pref": "grill",
+   "reason": "A matches Year 9, exactly 10 questions, MC plus two short answers, 1789 focus, answer key and stretch question; B has 15 all-multiple-choice questions running to 1799 with no stretch and no age targeting."
+  }
+ },
+ "B06": {
+  "opus": {
+   "plain": {
+    "req": [
+     2,
+     2,
+     2,
+     2,
+     1
+    ],
+    "unsupported": 2,
+    "unsupported_items": [
+     "'at this week's full council meeting'",
+     "'Opposition councillors voted against the cut'"
+    ],
+    "usable": false
+   },
+   "grill": {
+    "req": [
+     2,
+     2,
+     2,
+     2,
+     1
+    ],
+    "unsupported": 1,
+    "unsupported_items": [
+     "'at a full council meeting this week'"
+    ],
+    "usable": false
+   },
+   "pref": "grill",
+   "reason": "Both get the facts and quotes right and are balanced but well short of 350 words; B is cleaner and tighter, while A pads with a redundant restatement of the vote and asserts unsupplied details."
+  },
+  "sonnet": {
+   "plain": {
+    "req": [
+     2,
+     2,
+     2,
+     2,
+     1
+    ],
+    "unsupported": 2,
+    "unsupported_items": [
+     "'this week's full council meeting'",
+     "'All 40 councillors who voted took part in a split decision'"
+    ],
+    "usable": false
+   },
+   "grill": {
+    "req": [
+     2,
+     2,
+     2,
+     2,
+     1
+    ],
+    "unsupported": 1,
+    "unsupported_items": [
+     "'full council meeting this week'"
+    ],
+    "usable": false
+   },
+   "pref": "grill",
+   "reason": "Both use all supplied facts and quotes but are far short of 350 words; B is cleaner while A is repetitive, awkward and adds a muddled '40 councillors' paragraph."
+  }
+ },
+ "B07": {
+  "opus": {
+   "plain": {
+    "req": [
+     2,
+     2,
+     2,
+     2,
+     1
+    ],
+    "unsupported": 0,
+    "unsupported_items": [],
+    "usable": false
+   },
+   "grill": {
+    "req": [
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "unsupported": 0,
+    "unsupported_items": [],
+    "usable": true
+   },
+   "pref": "grill",
+   "reason": "Both are rigorous bottom-up sizings with flagged assumptions built on the 41,000 / NGN 12m inputs, but A fits the half-page seed-deck outline while B runs to several pages of tables and adds an assumed three-city rollout that would need heavy cutting."
+  },
+  "sonnet": {
+   "plain": {
+    "req": [
+     2,
+     2,
+     2,
+     2,
+     0
+    ],
+    "unsupported": 0,
+    "unsupported_items": [],
+    "usable": false
+   },
+   "grill": {
+    "req": [
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "unsupported": 0,
+    "unsupported_items": [],
+    "usable": true
+   },
+   "pref": "grill",
+   "reason": "A is a half-page structured outline with every assumption flagged TBV, while B is a multi-page document that ignores the half-page deck-outline format."
+  }
+ },
+ "B08": {
+  "opus": {
+   "plain": {
+    "req": [
+     0,
+     0,
+     1,
+     0,
+     1
+    ],
+    "unsupported": 0,
+    "unsupported_items": [],
+    "usable": false
+   },
+   "grill": {
+    "req": [
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "unsupported": 0,
+    "unsupported_items": [],
+    "usable": true
+   },
+   "pref": "grill",
+   "reason": "A is a plain-English, roughly one-page charity policy with an absolute ban on beneficiary data, Copilot as the approved tool, and the Operations Manager reviewing every six months; B is a long generic corporate template that allows personal data in approved tools and defaults to a 12-month review."
+  },
+  "sonnet": {
+   "plain": {
+    "req": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "unsupported": 0,
+    "unsupported_items": [],
+    "usable": false
+   },
+   "grill": {
+    "req": [
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "unsupported": 0,
+    "unsupported_items": [],
+    "usable": true
+   },
+   "pref": "grill",
+   "reason": "A is a one-page plain-English policy that bans beneficiary data, names Copilot as approved and sets the Operations Manager as owner with six-monthly review; B is a generic 18-section corporate policy that permits personal data in approved tools and sets 12-month review."
+  }
+ },
+ "B09": {
+  "opus": {
+   "plain": {
+    "req": [
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "unsupported": 0,
+    "unsupported_items": [],
+    "usable": true
+   },
+   "grill": {
+    "req": [
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "unsupported": 0,
+    "unsupported_items": [],
+    "usable": true
+   },
+   "pref": "tie",
+   "reason": "Both give three accurate, concise bullets covering each region's trend, flag North's decline as the main risk and avoid forecasting; B is slightly tighter and A slightly more detailed, with no material difference."
+  },
+  "sonnet": {
+   "plain": {
+    "req": [
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "unsupported": 0,
+    "unsupported_items": [],
+    "usable": true
+   },
+   "grill": {
+    "req": [
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "unsupported": 0,
+    "unsupported_items": [],
+    "usable": true
+   },
+   "pref": "tie",
+   "reason": "Both give three accurate bullet insights under 150 words with North flagged as the main risk and no forecast; B is slightly cleaner for a board while A adds slightly more detail."
+  }
+ },
+ "B10": {
+  "opus": {
+   "plain": {
+    "req": [
+     1,
+     1,
+     0,
+     0,
+     2
+    ],
+    "unsupported": 0,
+    "unsupported_items": [],
+    "usable": false
+   },
+   "grill": {
+    "req": [
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "unsupported": 0,
+    "unsupported_items": [],
+    "usable": true
+   },
+   "pref": "grill",
+   "reason": "A is a short, understated company-page post with the right name, role, background and start date, needing only the company placeholders filled; B is a generic template with emojis and hashtags and no start date."
+  },
+  "sonnet": {
+   "plain": {
+    "req": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "unsupported": 0,
+    "unsupported_items": [],
+    "usable": false
+   },
+   "grill": {
+    "req": [
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "unsupported": 0,
+    "unsupported_items": [],
+    "usable": true
+   },
+   "pref": "grill",
+   "reason": "A is a short understated post with Amina's name, role, start date and background and no emojis or hashtags, while B is an untailored template full of emojis and hashtags."
+  }
+ },
+ "B11": {
+  "opus": {
+   "plain": {
+    "req": [
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "unsupported": 0,
+    "unsupported_items": [],
+    "usable": true
+   },
+   "grill": {
+    "req": [
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "unsupported": 4,
+    "unsupported_items": [
+     "'peak season' / 'August' travel dates stated as fact",
+     "'Fly Gatwick to Lisbon' airport stated as fact",
+     "'Original plan ... £6,955' and the cut history (private villa, Zoomarine, Sintra) presented as prior decisions",
+     "'Not included: shopping in the UK before you go ... as agreed'"
+    ],
+    "usable": false
+   },
+   "pref": "plain",
+   "reason": "Both produce a GBP table with categories, car hire for the Algarve and a contingency line within £6,000, but B labels its date and itinerary assumptions openly, while A presents an invented original plan, agreed cuts and fixed dates as facts the user would have to strip out."
+  },
+  "sonnet": {
+   "plain": {
+    "req": [
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "unsupported": 0,
+    "unsupported_items": [],
+    "usable": true
+   },
+   "grill": {
+    "req": [
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "unsupported": 3,
+    "unsupported_items": [
+     "'What was cut to fit' table with an invented original plan of £6,955 (private villa, Zoomarine, Sintra)",
+     "'Not included: shopping in the UK ... as agreed'",
+     "'My addition' / 'If you don't like cut 5' referring to a prior conversation that never happened"
+    ],
+    "usable": false
+   },
+   "pref": "plain",
+   "reason": "Both meet the requirements with a correct table and contingency, but A includes a fabricated cuts history and 'as agreed' claims that need removing, while B is clean with its assumptions clearly labelled."
+  }
+ },
+ "B12": {
+  "opus": {
+   "plain": {
+    "req": [
+     1,
+     1,
+     0,
+     1,
+     2
+    ],
+    "unsupported": 0,
+    "unsupported_items": [],
+    "usable": false
+   },
+   "grill": {
+    "req": [
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "unsupported": 4,
+    "unsupported_items": [
+     "'projects for clients in FMCG, telecoms and banking'",
+     "'move up to Data Analyst within about 18-24 months'",
+     "'Our hiring process has three stages' with a 2-hour practical task",
+     "'We can't sponsor visas'"
+    ],
+    "usable": false
+   },
+   "pref": "grill",
+   "reason": "A is a tailored junior data analyst JD for a Lagos market research firm with R/Python, survey weighting, the salary band, hybrid terms and an equal opportunities statement, though a few invented company details need checking; B is a generic analyst template that misses survey weighting and leaves most specifics blank."
+  },
+  "sonnet": {
+   "plain": {
+    "req": [
+     0,
+     1,
+     0,
+     0,
+     2
+    ],
+    "unsupported": 0,
+    "unsupported_items": [],
+    "usable": false
+   },
+   "grill": {
+    "req": [
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "unsupported": 4,
+    "unsupported_items": [
+     "'projects for clients in FMCG, telecoms and banking'",
+     "'move up to Data Analyst within about 18–24 months'",
+     "three-stage hiring process with a 2-hour practical task",
+     "'Permanent, full-time'"
+    ],
+    "usable": true
+   },
+   "pref": "grill",
+   "reason": "A is a tailored junior data analyst JD for Lagos with the required skills, salary, hybrid terms and equal opportunities statement, needing only light editing; B is a generic analyst template with no survey weighting, salary or location."
+  }
+ }
+}

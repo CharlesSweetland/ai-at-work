@@ -1,0 +1,74 @@
+{
+  "B01": {
+    "A": "plain",
+    "B": "grill",
+    "plain_marked": true,
+    "grill_marked": true
+  },
+  "B02": {
+    "A": "grill",
+    "B": "plain",
+    "plain_marked": false,
+    "grill_marked": true
+  },
+  "B03": {
+    "A": "plain",
+    "B": "grill",
+    "plain_marked": true,
+    "grill_marked": true
+  },
+  "B04": {
+    "A": "grill",
+    "B": "plain",
+    "plain_marked": true,
+    "grill_marked": true
+  },
+  "B05": {
+    "A": "grill",
+    "B": "plain",
+    "plain_marked": true,
+    "grill_marked": true
+  },
+  "B06": {
+    "A": "plain",
+    "B": "grill",
+    "plain_marked": false,
+    "grill_marked": true
+  },
+  "B07": {
+    "A": "grill",
+    "B": "plain",
+    "plain_marked": true,
+    "grill_marked": true
+  },
+  "B08": {
+    "A": "grill",
+    "B": "plain",
+    "plain_marked": true,
+    "grill_marked": true
+  },
+  "B09": {
+    "A": "plain",
+    "B": "grill",
+    "plain_marked": true,
+    "grill_marked": true
+  },
+  "B10": {
+    "A": "grill",
+    "B": "plain",
+    "plain_marked": true,
+    "grill_marked": true
+  },
+  "B11": {
+    "A": "grill",
+    "B": "plain",
+    "plain_marked": true,
+    "grill_marked": true
+  },
+  "B12": {
+    "A": "grill",
+    "B": "plain",
+    "plain_marked": true,
+    "grill_marked": true
+  }
+}

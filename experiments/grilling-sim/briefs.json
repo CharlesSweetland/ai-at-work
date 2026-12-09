@@ -1,0 +1,134 @@
+[
+  {
+    "id": "B01", "workflow": "Research",
+    "brief": "Can you draft a short survey to find out what people think about mobile money?",
+    "hidden": [
+      "Respondents are market traders in Accra, Ghana, interviewed face to face by enumerators reading from a phone.",
+      "No more than 10 questions; it must take under 5 minutes.",
+      "Focus is fees and trust in agents, not whether people use mobile money (they all do).",
+      "Mostly closed questions with simple wording; many respondents have limited literacy.",
+      "Must include a question comparing mobile money agents with bank branches for trust."
+    ]
+  },
+  {
+    "id": "B02", "workflow": "Software",
+    "brief": "Write a function that removes duplicates from our customer list.",
+    "hidden": [
+      "Python with pandas; the list is a DataFrame.",
+      "A duplicate means the same email address, ignoring case and surrounding spaces, not an identical row.",
+      "Keep the most recently updated record, using the updated_at column.",
+      "It must log or return how many records were removed.",
+      "The list has about 2 million rows, so it must be vectorised (no Python loops over rows)."
+    ]
+  },
+  {
+    "id": "B03", "workflow": "Law",
+    "brief": "Draft a short letter to a tenant about late rent.",
+    "hidden": [
+      "Landlord and property are in England (private assured shorthold tenancy).",
+      "Tenant is two months behind, £1,850 in total.",
+      "Friendly, firm tone: the landlord wants to keep the tenant and offer a payment plan.",
+      "Must not threaten eviction or mention Section 8 or court at this stage.",
+      "Should signpost free debt or housing advice (e.g. Citizens Advice, Shelter)."
+    ]
+  },
+  {
+    "id": "B04", "workflow": "Healthcare",
+    "brief": "Write a leaflet explaining a new diabetes medicine to patients.",
+    "hidden": [
+      "The medicine is a once-weekly GLP-1 injection for type 2 diabetes.",
+      "Readers are mostly older adults; aim for a reading age of about 9, short sentences.",
+      "For a UK GP practice: use NHS 111 / 999 for urgent help.",
+      "Must say when to get urgent help (e.g. severe, persistent stomach pain).",
+      "No doses or brand names: the clinician adds those. One page at most."
+    ]
+  },
+  {
+    "id": "B05", "workflow": "Education",
+    "brief": "Make a quiz on the French Revolution.",
+    "hidden": [
+      "For Year 9 students in England (age 13-14).",
+      "Exactly 10 questions.",
+      "Mostly multiple choice plus 2 short-answer questions.",
+      "Focus on causes and the events of 1789; nothing after 1793.",
+      "Include an answer key and one harder stretch question for able students."
+    ]
+  },
+  {
+    "id": "B06", "workflow": "Journalism",
+    "brief": "Write a news story about the council's budget decision.",
+    "hidden": [
+      "The council is Harmon District Council (a small fictional English district).",
+      "Councillors voted 23-17 to cut library opening hours by 20% to save £400,000 a year.",
+      "No libraries will close; the change starts in April.",
+      "Opposition leader Cllr Joan Petrie said: 'This is a false economy that hits the people who rely on libraries most.' Council leader Cllr Ravi Desai said: 'We protected every branch while closing a gap we did not create.'",
+      "About 350 words, local newspaper style, balanced."
+    ]
+  },
+  {
+    "id": "B07", "workflow": "Consulting",
+    "brief": "Put together a market sizing for our product.",
+    "hidden": [
+      "The product is an invoice-financing app for small businesses in Nigeria.",
+      "They want a bottom-up TAM / SAM / SOM, not top-down.",
+      "Their data team estimates 41,000 SMEs in Lagos issue formal invoices; average invoice book is about NGN 12 million a year.",
+      "Every assumption must be flagged and sourced or marked as to-be-validated.",
+      "It's for a seed investor deck: a structured outline, half a page."
+    ]
+  },
+  {
+    "id": "B08", "workflow": "Security",
+    "brief": "Write a policy for staff using AI tools.",
+    "hidden": [
+      "A 40-person UK charity; staff currently use free ChatGPT and other free tools.",
+      "Ban entering any beneficiary personal data or case notes into AI tools.",
+      "The approved tool is Microsoft Copilot under their Microsoft 365 licence.",
+      "Plain English, one page.",
+      "The owner is the Operations Manager; review every 6 months."
+    ]
+  },
+  {
+    "id": "B09", "workflow": "Data analysis",
+    "brief": "Summarise what this sales data tells us.",
+    "hidden": [
+      "The user forgot to attach the data. If asked, it is: quarterly sales (GBP thousands) for 2026 Q1-Q4. North: 410, 395, 380, 352. South: 300, 335, 372, 410. Online: 120, 160, 205, 260.",
+      "They want the top 3 insights for a board update.",
+      "Bullet points, under 150 words.",
+      "Highlight the trend in each region; do not forecast.",
+      "Flag that North is declining as the main risk."
+    ]
+  },
+  {
+    "id": "B10", "workflow": "Communications",
+    "brief": "Write a LinkedIn post announcing our new hire.",
+    "hidden": [
+      "The new hire is Amina Odhiambo, joining as Head of Research.",
+      "She joins from a national statistics office where she led household surveys for eight years.",
+      "She starts on 5 January.",
+      "Understated tone, no emojis or hashtags.",
+      "Under 120 words, posted from the company page."
+    ]
+  },
+  {
+    "id": "B11", "workflow": "Personal finance",
+    "brief": "Help me build a budget for the trip.",
+    "hidden": [
+      "A 10-day family trip to Portugal (Lisbon then the Algarve) for two adults and two children aged 8 and 11.",
+      "Total ceiling £6,000 including flights from London.",
+      "They will hire a car for the Algarve part.",
+      "They want a table with categories and a contingency line.",
+      "Amounts in GBP."
+    ]
+  },
+  {
+    "id": "B12", "workflow": "HR",
+    "brief": "Write a job description for an analyst.",
+    "hidden": [
+      "A data analyst at a market research firm in Lagos, Nigeria.",
+      "Junior role: 1-3 years' experience.",
+      "Must-have skills: R or Python, and survey weighting.",
+      "Salary band NGN 650,000-850,000 a month; hybrid, 3 days in the office.",
+      "Must include an equal opportunities statement."
+    ]
+  }
+]
