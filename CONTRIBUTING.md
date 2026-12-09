@@ -81,3 +81,11 @@ Open an issue with the link and a sentence on which workflow it belongs to.
 - `tasks.json` holds error rates by kind of work. Each task has `cost_of_error` (high/medium/low), `detectability` (hard/moderate/easy), a reason for each, and `findings` (tool, `lab`, `rate_low`/`rate_high` as numbers, `rate_text`, metric, sample, source). Use `lab` values from: OpenAI, Anthropic, Google, Microsoft, Perplexity, xAI, Meta, DeepSeek, Specialist, Multiple, Human. Set the rates to `null` for figures that aren't error rates; they're listed but not scored.
 
 The risk ranking is computed from those fields. The method is explained on the page.
+
+## The grilling experiment page
+
+`docs/grilling.html` is built by `grilling.py` from `experiments/grilling-sim/briefs.json` and `experiments/grilling-sim/judge/scored.json`, so its figures always match the judges' scores. The per-brief run facts (whether plain asked first, rounds, questions) are in `RUNS` at the top of `grilling.py`. If the experiment is rerun, rerun `judge/analyse.py`, update `RUNS` and `RESULTS.md`, then build.
+
+## Citation and copyright
+
+Every page gets a "Cite and reuse this page" box and a copyright line from `build.py` (`AUTHOR`, `PUBLISHER`, `YEAR` near the top). A new page gets them automatically through `shell()`; pass `credits=` for any third-party material it uses. Keep third-party files' own licences next to them, as in `experiments/grilling-sim/THIRD_PARTY.md`.

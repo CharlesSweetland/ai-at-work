@@ -16,6 +16,8 @@ ROOT = Path(__file__).parent
 RESEARCH = ROOT / "research"
 OUT = ROOT / "docs" / "index.html"
 REPO_URL = "https://github.com/CharlesSweetland/ai-at-work"
+SITE_URL = "https://charlessweetland.github.io/ai-at-work/"
+AUTHOR, AUTHOR_CITE, PUBLISHER, YEAR = "Charles Sweetland", "Sweetland, C.", "Springhead Data Analytics", "2026"
 
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 LONG_MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August",
@@ -210,6 +212,7 @@ class Page:
   <ul class="tiles starts">
     <li><a class="tile" href="#practice"><h4>Best practice: the playbook</h4><p>Five questions to ask before you start, how much checking each kind of task needs, and nine principles drawn from every case on this site.</p><span class="tile-n">Read the playbook →</span></a></li>
     <li><a class="tile" href="hallucinations.html"><h4>Hallucination risk</h4><p>How often today’s models make things up, which kinds of work are riskiest, and how the tools compare.</p><span class="tile-n">See the risk page →</span></a></li>
+    <li><a class="tile" href="grilling.html"><h4>Grilling experiment</h4><p>Does an AI that interviews you first get closer to what you need? A simulated test of Claude Opus 5.5, with the costs as well as the gains.</p><span class="tile-n">See the experiment →</span></a></li>
   </ul>
   <h3 class="sub">Pick a workflow</h3>
   <ul class="tiles">{tiles}</ul>
@@ -431,6 +434,16 @@ footer .wrap { display:flex; justify-content:space-between; align-items:flex-end
 footer p { margin:0 0 4px; max-width:640px; }
 footer img { height:32px; width:auto; display:block; flex:none; }
 @media (max-width:720px) { footer .wrap { flex-direction:column; align-items:flex-start; } }
+.citebox { border-top:1px solid var(--line); padding-top:28px; padding-bottom:30px; }
+.citebox h2 { font-size:1.3rem; }
+.citebox > p { max-width:78ch; font-size:.92rem; color:var(--ink2); margin:0 0 14px; }
+.cite-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+@media (max-width:820px) { .cite-grid { grid-template-columns:1fr; } }
+.cite-item { background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:14px 16px; display:flex; flex-direction:column; gap:8px; }
+.cite-text { margin:0; font-size:.9rem; overflow-wrap:anywhere; }
+.copy { align-self:flex-start; font:inherit; font-size:.8rem; font-weight:600; padding:5px 12px; border-radius:7px; border:1px solid var(--line); background:var(--page); color:var(--ink); cursor:pointer; }
+.copy:hover { border-color:var(--ink2); }
+.cite-extra { font-size:.86rem; color:var(--ink2); margin:14px 0 0; max-width:78ch; }
 """
 
 FOOTER = """
@@ -438,17 +451,52 @@ FOOTER = """
   <div class="wrap">
     <div>
       <p><b>Springhead Data Analytics.</b> Research and design by Springhead Data. A living guide, added to over time: suggest a case or correction on <a href="{{repo}}/issues">GitHub</a>.</p>
-      <p>Text and data <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT · the Springhead Data name and logo are not covered by either licence. Not affiliated with Anthropic.</p>
+      <p>© {{year}} {{author}}, {{publisher}}. Text and data <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT · the Springhead Data name and logo are not covered by either licence. Not affiliated with Anthropic.</p>
     </div>
     <img class="mk-light" src="brand/springhead-logo.png" alt=""><img class="mk-dark" src="brand/springhead-logo-light.png" alt="">
   </div>
 </footer>"""
 
-PAGES = [("index.html", "Field guide"), ("hallucinations.html", "Hallucination risk")]
+PAGES = [("index.html", "Field guide"), ("hallucinations.html", "Hallucination risk"), ("grilling.html", "Grilling experiment")]
 BUILT_PAGES = {"index.html"}  # pages added here as they are built, so the nav never links to a missing page
 
 
-def shell(filename, title, description, body, script="", extra_css=""):
+def cite_box(filename, title, credits=""):
+    """'Cite and reuse' block shown above the footer on every page."""
+    url = SITE_URL + ("" if filename == "index.html" else filename)
+    stop = "" if title.endswith(("?", "!", ".")) else "."
+    ref = (f'{e(AUTHOR_CITE)} ({YEAR}) <i>{e(title)}</i>{stop} {e(PUBLISHER)}. Available at: '
+           f'<a href="{e(url)}">{e(url)}</a> (Accessed: <span class="acc">day month year</span>).')
+    credit = (f'“{e(title)}” by {e(AUTHOR)}, {e(PUBLISHER)}, licensed under CC BY 4.0. '
+              f'<a href="{e(url)}">{e(url)}</a>')
+    extra = f'<p class="cite-extra">{credits}</p>' if credits else ""
+    return f'''
+<section class="wrap citebox" id="cite" aria-labelledby="cite-h">
+  <h2 id="cite-h">Cite and reuse this page</h2>
+  <p>You’re free to share and adapt this page, including commercially, under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Credit it as below, link to it, and say if you changed anything. For a finding from a linked study or case, cite that source directly: linked sources belong to their owners. The Springhead Data name and logo are not covered by the licence.</p>
+  <div class="cite-grid">
+    <div class="cite-item"><h5>To reference it (Harvard style)</h5><p class="cite-text">{ref}</p><button type="button" class="copy">Copy</button></div>
+    <div class="cite-item"><h5>To credit it when you reuse it</h5><p class="cite-text">{credit}</p><button type="button" class="copy">Copy</button></div>
+  </div>
+  {extra}
+</section>'''
+
+
+CITE_SCRIPT = r"""<script>
+(() => {
+  const d = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+  document.querySelectorAll('.citebox .acc').forEach(n => n.textContent = d);
+  document.querySelectorAll('.citebox .copy').forEach(b => b.addEventListener('click', async () => {
+    const t = b.parentElement.querySelector('.cite-text').innerText.trim();
+    try { await navigator.clipboard.writeText(t); b.textContent = 'Copied'; }
+    catch { b.textContent = 'Select and copy'; }
+    setTimeout(() => b.textContent = 'Copy', 2000);
+  }));
+})();
+</script>"""
+
+
+def shell(filename, title, description, body, script="", extra_css="", credits=""):
     current = ' aria-current="page"'
     nav = "".join(f'<a href="{f}"{current if f == filename else ""}>{e(t)}</a>'
                   for f, t in PAGES if f in BUILT_PAGES or f == filename)
@@ -473,8 +521,10 @@ def shell(filename, title, description, body, script="", extra_css=""):
   <nav class="sitenav" aria-label="Pages">{nav}</nav>
 </div>
 {body}
-{FOOTER.replace("{{repo}}", REPO_URL)}
+{cite_box(filename, title, credits)}
+{FOOTER.replace("{{repo}}", REPO_URL).replace("{{year}}", YEAR).replace("{{author}}", e(AUTHOR)).replace("{{publisher}}", e(PUBLISHER))}
 {script}
+{CITE_SCRIPT}
 </body>
 </html>
 """
@@ -573,11 +623,33 @@ def build_hallucinations(bench, tasks):
     return len(bench["benchmarks"]), len(tasks["tasks"])
 
 
+def build_grilling(briefs, scored):
+    import grilling as gp
+    errors = gp.validate(briefs, scored)
+    if errors:
+        sys.exit("\n".join(errors))
+    body, script, st = gp.render(briefs, scored, {"e": e, "repo": REPO_URL})
+    credits = ('The grilling skill tested here is by Matt Pocock, from '
+               '<a href="https://github.com/mattpocock/skills">mattpocock/skills</a>, used under the MIT licence. '
+               'Our adapted copy and its licence notice are in the '
+               f'<a href="{REPO_URL}/tree/main/experiments/grilling-sim">experiment folder</a>.')
+    html_out = shell("grilling.html", "Does grilling help AI arrive at the right answer?",
+                     "A simulated experiment: Claude Opus 5.5 on twelve vague requests, with plain prompts and with a "
+                     "grilling skill that interviews the user first. Blind-judged. A Springhead Data guide.",
+                     body, script, extra_css=gp.CSS, credits=credits)
+    (OUT.parent / "grilling.html").write_text(html_out, encoding="utf-8")
+    return st
+
+
 if __name__ == "__main__":
     import hallucinations as hp
     bench, tasks = hp.load()
     if bench and tasks:
         BUILT_PAGES.add("hallucinations.html")
+    import grilling as gp
+    briefs, scored = gp.load()
+    if briefs and scored:
+        BUILT_PAGES.add("grilling.html")
     domains, overview, playbook = load()
     OUT.write_text(render(domains, overview, playbook), encoding="utf-8")
     print(f"wrote {OUT.relative_to(ROOT)}: {len(domains)} workflow tabs")
@@ -586,3 +658,9 @@ if __name__ == "__main__":
         print(f"wrote docs/hallucinations.html: {nb} benchmarks, {nt} kinds of work")
     else:
         print("skipped docs/hallucinations.html: research/hallucination/ data not found")
+    if briefs and scored:
+        st = build_grilling(briefs, scored)
+        print(f"wrote docs/grilling.html: {st['n']} briefs; missed plain {st['plain_opus_missed']}/{st['plain_sonnet_missed']}, "
+              f"grill {st['grill_opus_missed']}/{st['grill_sonnet_missed']} of {st['n_req']}")
+    else:
+        print("skipped docs/grilling.html: experiments/grilling-sim/ data not found")

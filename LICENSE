@@ -1,7 +1,12 @@
-Text and data (README.md, research/, docs/) are licensed under Creative Commons
-Attribution 4.0 International (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
+Copyright (c) 2026 Charles Sweetland, Springhead Data Analytics.
 
-Code (build.py, check_links.py) is licensed under the MIT License:
+Text and data (README.md, research/, docs/, experiments/) are licensed under Creative Commons
+Attribution 4.0 International (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
+Credit: "AI at work" by Charles Sweetland, Springhead Data Analytics, CC BY 4.0,
+https://charlessweetland.github.io/ai-at-work/ (and say if you changed anything).
+
+Code (build.py, hallucinations.py, grilling.py, check_links.py and the Python scripts in
+experiments/) is licensed under the MIT License:
 
 MIT License
 
@@ -29,3 +34,7 @@ SOFTWARE.
 
 The Springhead Data name and logo (docs/brand/) are trademarks of Springhead Data Analytics and are
 not licensed under CC BY 4.0 or the MIT licence.
+
+Third-party material keeps its own licence: experiments/grilling-sim/grilling-skill.md is adapted
+from Matt Pocock's skills (MIT); see experiments/grilling-sim/THIRD_PARTY.md. Linked sources
+belong to their owners.
